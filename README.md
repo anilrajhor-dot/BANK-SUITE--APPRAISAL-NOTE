@@ -7,6 +7,7 @@ SWOT, CMA Forms I-VI and bankable DPR for print or PDF.
 
 - **Imports the borrower's Bank Pack** (from the MSME Books app) and fills the historical columns,
   then shows the borrower's annexures (debtors, creditors, stock, fixed assets, loans) for checking
+- **v1.2.1 adds export-finance interest and a DSCR sensitivity.** **v1.2:** Facility, Export & KYC window (MSME category, PC / FBP, LC / BG and fees, KYC and rating details, monitoring, holding-period and MPBF alerts), memo lines in historical accounts, bank name and sign-off on reports, borrower's cash-flow / funds-flow / GST / TDS / BRS / depreciation / MIS statements from the Bank Pack
 - Built-in help, voice, step-by-step lessons, two sample cases (can be deleted and reloaded)
 - Update message appears automatically when a new version is published
 
