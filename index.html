@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1e2a5a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <title>MSME Credit Appraisal, CMA &amp; DPR Suite — Banker</title>
 <style>
 :root{--ink:#1b1f3b;--navy:#1e2a5a;--gold:#b7791f;--bg:#f2f4f8;--card:#fff;--line:#d8dde8;--mut:#5d6785;--red:#b91c1c;--amb:#b45309;--grn:#15803d}
@@ -51,7 +56,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:14px}
 <footer>Developed by Anil Sharma, Former General Manager, Central Bank of India. · anilrajhor@gmail.com<br><span id="verFoot"></span><br>Decision-support tool. Figures are model outputs from the inputs entered; sanction decisions rest with the competent authority under the bank's own policy.</footer>
 <script>
 "use strict";
-const APP_VERSION='1.2.2',APP_DATE='2026-12-09';
+const APP_VERSION='1.3.1',APP_DATE='2026-12-09';
 /* ============ BANKER ENGINE (all amounts in Rs. Lakhs) ============ */
 const BENCH_DEFAULT={
  CR:{n:'Current Ratio (CR)',dir:'min',v:{OTH:1.33,MSME1:1,MSME2:1.1}},
@@ -284,7 +289,7 @@ function newCase(name){
 function facDefaults(){return {
  cls:{projType:'New / Greenfield',purpose:'Term Loan + Working Capital',activity:'Manufacturing',inv:0,udyam:''},
  exp:{sharePct:0,pcLimit:0,fbpLimit:0,leadDays:90,realDays:90,usanceDays:0,fxRate:83,margin:10,pcRate:7.5},
- nfb:{lc:0,bg:0,dpg:0,lcCommPct:1,bgCommPct:1.5,procFeePct:0.5,docChg:0},
+ nfb:{lc:0,bg:0,dpg:0,lcCommPct:1,bgCommPct:1.5,procFeePct:0.5,docChg:0,lcPct:0,lcDays:90,lcMargin:10,bgContract:0,bgPct:5,bgMargin:10},
  kyc:{ids:'',lastAudit:'',sanction:0,outstanding:0,tlRemaining:0,lastRating:'',ratingDue:'',agency:''},
  mon:{stkFreq:'Monthly',instFreq:'Monthly',ews:'Green',intRating:'',holdVarPct:10,wdPolicy:'Up to withdrawal % of PAT (Covenants)'},
  mpbf:{turnPct:25,minMargin:5},
@@ -334,6 +339,16 @@ function facCalc(P,M){
  const wd=n0(P.withdrawal);if(Y.some(y=>y.pat>0&&y.draw>y.pat*wd/100+0.005))out.alerts.push('Drawings exceed the withdrawal policy of '+wd+'% of PAT in at least one projected year');
  if(out.pcInd>0&&n0(f.exp.pcLimit)>out.pcInd*1.05)out.alerts.push('Requested packing-credit limit exceeds the indicative need of ₹ '+out.pcInd.toFixed(2)+' L');
  if(out.fbpInd>0&&n0(f.exp.fbpLimit)>out.fbpInd*1.05)out.alerts.push('Requested bill-purchase / discounting limit exceeds the indicative need of ₹ '+out.fbpInd.toFixed(2)+' L');
+ // ---- automatic assessment of export and non-fund limits ----
+ const nf=f.nfb;
+ out.lcInd=y1.rmc*n0(nf.lcPct)/100/365*n0(nf.lcDays);out.bgInd=n0(nf.bgContract)*n0(nf.bgPct)/100;
+ out.cashMargin=n0(nf.lc)*n0(nf.lcMargin)/100+n0(nf.bg)*n0(nf.bgMargin)/100;out.contingent=n0(nf.lc)+n0(nf.bg)+n0(nf.dpg);
+ const st=(req,ind,hasInput)=>req<=0&&ind<=0?'Not requested':ind<=0?(hasInput?'No need shown':'Need not assessed — enter the basis'):req>ind*1.05?'EXCEEDS indicative need':req<ind*0.95?'Below indicative need':'Within indicative need';
+ out.assess=[['Packing credit (PC / EPC)',n0(f.exp.pcLimit),out.pcInd,st(n0(f.exp.pcLimit),out.pcInd,expAnnual>0)],['Bill purchase / discount (FBP / FBD)',n0(f.exp.fbpLimit),out.fbpInd,st(n0(f.exp.fbpLimit),out.fbpInd,expAnnual>0)],['Letter of credit (LC)',n0(nf.lc),out.lcInd,st(n0(nf.lc),out.lcInd,n0(nf.lcPct)>0)],['Bank guarantee (BG)',n0(nf.bg),out.bgInd,st(n0(nf.bg),out.bgInd,n0(nf.bgContract)>0)],['Deferred payment guarantee (DPG)',n0(nf.dpg),NaN,n0(nf.dpg)>0?'Enter as per the supplier terms (not auto-assessed)':'Not requested']];
+ if(out.lcInd>0&&n0(nf.lc)>out.lcInd*1.05)out.alerts.push('Requested LC limit exceeds the indicative need of ₹ '+out.lcInd.toFixed(2)+' L');
+ if(out.bgInd>0&&n0(nf.bg)>out.bgInd*1.05)out.alerts.push('Requested BG limit exceeds the indicative need of ₹ '+out.bgInd.toFixed(2)+' L');
+ if(n0(nf.lc)>0&&!(n0(nf.lcPct)>0))out.alerts.push('LC limit requested but the share of purchases through LC is not entered — need cannot be verified');
+ if(n0(nf.bg)>0&&!(n0(nf.bgContract)>0))out.alerts.push('BG limit requested but the contract value needing guarantees is not entered — need cannot be verified');
  if(f.kyc.ratingDue&&f.kyc.ratingDue<new Date().toISOString().slice(0,10))out.alerts.push('Rating review date '+f.kyc.ratingDue+' has passed');
  if(['Red','SMA-1','SMA-2'].includes(f.mon.ews))out.alerts.push('EWS status is '+f.mon.ews+' — attention required');
  // memo reconciliation
@@ -386,11 +401,11 @@ const field=(l,h)=>`<div><label>${l}</label>${h}</div>`;
 let M=null;
 function recompute(){try{M=compute(P)}catch(e){M=null;console.error(e)}}
 /* ============ NAV ============ */
-const TABS=[['prof','1 · Profile & Project'],['fac','1b · Facility, Export & KYC'],['hist','2 · Historical'],['drv','3 · Drivers'],['proj','4 · Statements'],['wc','5 · Working Capital'],['loan','6 · Loan & DSCR'],['cov','7 · Covenants & EWS'],['rate','8 · Rating & SWOT'],['rep','9 · CMA & DPR'],['cases','Cases & Import']];
+const TABS=[['prof','1 · Profile & Project'],['fac','1b · Facility, Export & KYC'],['hist','2 · Historical'],['drv','3 · Drivers'],['proj','4 · Statements'],['wc','5 · Working Capital'],['loan','6 · Loan & DSCR'],['cov','7 · Covenants & EWS'],['rate','8 · Rating & SWOT'],['rep','9 · CMA & DPR'],['scen','10 · Scenarios'],['port','Portfolio & Review'],['cases','Cases, Backup & Import']];
 let tab='prof',UI={ps:'op',rep:'cma',histCol:0};
 function renderNav(){$('nav').innerHTML=TABS.map(t=>`<button class="${t[0]===tab?'on':''}" data-tab="${t[0]}">${t[1]}</button>`).join('');
  if(M){const ok=M.maxCF<=0.01&&M.warn.length===0;$('sum').innerHTML=`${esc(P.name)} · Avg DSCR <b>${fx(M.avgDSCR)}</b> · Min DSCR <b>${fx(M.minDSCR)}</b> · Year-1 CR <b>${fx(M.ys[0].cr)}</b> · Model checks: <b>${ok?'✔ clean':'⚠ '+M.warn.length+' warning(s)'}</b>`}}
-function demoBar(){const n=Object.keys(STORE.cases).filter(k=>STORE.cases[k].sample).length;return P&&P.sample?`<div class="demobar noprint">🎓 <b>Sample case</b> — practice data, not a real borrower. <button class="btn sm red" data-act="delSamples">Delete sample cases</button> <button class="btn sm alt" data-act="tour">Step-by-step lessons</button></div>`:''}
+function demoBar(){const n=Object.keys(STORE.cases).filter(k=>STORE.cases[k].sample).length;return remindBar()+(P&&P.sample?`<div class="demobar noprint">🎓 <b>Sample case</b> — practice data, not a real borrower. <button class="btn sm red" data-act="delSamples">Delete sample cases</button> <button class="btn sm alt" data-act="tour">Step-by-step lessons</button></div>`:'')}
 function render(){recompute();renderNav();$('main').innerHTML=demoBar()+VIEW[tab]();window.scrollTo(0,0);if(window.HELP)HELP.refresh()}
 function rerender(){const y=window.scrollY;recompute();renderNav();$('main').innerHTML=demoBar()+VIEW[tab]();window.scrollTo(0,y);if(window.HELP)HELP.refresh()}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(t){tab=t.dataset.tab;render();return}
@@ -515,7 +530,7 @@ function viewProj(){
   const rows=[{sec:'LIABILITIES'},{l:'Net worth',v:g('nw')},{l:'Quasi-equity (unsecured loans)',v:g('usl')},{l:'Term loans (total)',v:g('tl')},{l:'of which due within 12 months',v:g('tlCurr'),s:1},{l:'Working capital bank borrowings',v:g('cc')},{l:'Sundry creditors',v:g('cred')},{l:'Other current liabilities',v:g('ocl')},{l:'TOTAL LIABILITIES',v:tot(all),b:1},
    {sec:'ASSETS'},{l:'Net fixed assets',v:g('nb')},{l:'Intangible / preliminary',v:g('intang')},{l:'Other non-current assets',v:g('nca')},{l:'Raw material',v:g('rm')},{l:'Work-in-progress',v:g('wip')},{l:'Finished goods',v:g('fg')},{l:'Receivables',v:g('rec')},{l:'Other current assets',v:g('oca')},{l:'Cash & bank (balancing — see note)',v:g('cash')},{l:'TOTAL ASSETS',v:ta(all),b:1},
    {l:'Difference',v:tot(all).map((x,i)=>ta(all)[i]-x),s:1}];
-  body=tbl(head,rows)+`<div class="note">Cash &amp; bank is the balancing figure of the projected balance sheet, and is reconciled independently against the cash-flow statement (see <b>Cash flow</b>). A negative cash balance means the plan has a funding gap — more promoter funds, a larger limit, or better working-capital terms are needed.</div>`;
+  body=tbl(head,rows)+contMemo()+`<div class="note">Cash &amp; bank is the balancing figure of the projected balance sheet, and is reconciled independently against the cash-flow statement (see <b>Cash flow</b>). A negative cash balance means the plan has a funding gap — more promoter funds, a larger limit, or better working-capital terms are needed.</div>`;
  }else if(UI.ps==='cf'){
   const P0=M.Y;const nwc=Y.map((y,i)=>{const p=P0[i];return -(y.rm-p.rm)-(y.wip-p.wip)-(y.fg-p.fg)-(y.rec-p.rec)-(y.oca-p.oca)+(y.cred-p.cred)+(y.ocl-p.ocl)});
   const rows=[{sec:'CASH FROM OPERATIONS'},{l:'Profit after tax',v:Y.map(y=>y.pat)},{l:'Add: depreciation',v:Y.map(y=>y.dep)},{l:'Add: preliminary exp. written off',v:Y.map(y=>y.prelimW)},{l:'(Increase) / decrease in net working capital items',v:nwc},{l:'Net cash from operations',v:Y.map(y=>y.cfo),b:1},
@@ -612,9 +627,9 @@ function viewRate(){
 /* ============ VIEW 9: REPORTS ============ */
 function rhead(t){return `<div class="rtitle">${P.fac&&P.fac.sign.bank?`<small>${esc(P.fac.sign.bank)} ${esc(P.fac.sign.branch||'')}</small><br>`:''}<b>${esc(P.entity.name||'Borrower')}</b>${t}<br><small>${esc(P.entity.constitution)} · ${esc(P.entity.industry.split(' — ')[1]||'')} · ₹ in Lakhs</small></div>`}
 function viewRep(){
- const sub=[['cma','CMA data (Forms I–VI)'],['dpr','Bankable DPR']];
+ const sub=[['cma','CMA data (Forms I–VI)'],['dpr','Bankable DPR'],['tc','Sanction terms & conditions']];
  return `<div class="card noprint"><div class="sub">${sub.map(s=>`<button class="${UI.rep===s[0]?'on':''}" data-act="rep" data-arg="${s[0]}">${s[1]}</button>`).join('')}</div><button class="btn gold" data-act="print">Print / Save as PDF</button>
- <p style="font-size:12.5px;color:#5d6785">On iPhone use Print → pinch-out on the preview → Share → Save to Files. On a computer choose "Save as PDF" and landscape.</p></div>${UI.rep==='cma'?repCMA():repDPR()}`;
+ <p style="font-size:12.5px;color:#5d6785">On iPhone use Print → pinch-out on the preview → Share → Save to Files. On a computer choose "Save as PDF" and landscape.</p></div>${UI.rep==='cma'?repCMA():UI.rep==='tc'?repTC():repDPR()}`;
 }
 function repCMA(){
  const H=M.hist,Y=M.ys,y0=M.Y[0],hl=H.map((h,i)=>esc(P.histLabels[i])),yl=Y.map(y=>'Proj. Yr '+y.y);
@@ -630,7 +645,7 @@ function repCMA(){
   {l:'8. SG&A',v:[...hv(h=>h.op.sga),...yv(y=>y.sga)]},{l:'9. Other income',v:[...hv(h=>h.op.oi),...yv(y=>y.oi)]},{l:'10. Interest & finance charges (incl. CGTMSE fee)',v:[...hv(h=>h.op.interest),...yv(y=>y.fin)]},{l:'11. Preliminary exp. written off',v:[...hv(h=>0),...yv(y=>y.prelimW)]},
   {l:'12. Profit before tax',v:[...hv(h=>h.d.pbt),...yv(y=>y.pbt)],b:1},{l:'13. Tax',v:[...hv(h=>h.op.tax),...yv(y=>y.taxAmt)]},{l:'14. Profit after tax',v:[...hv(h=>h.d.pat),...yv(y=>y.pat)],b:1},{l:'15. Cash accrual',v:[...hv(h=>h.d.pat+h.op.dep),...yv(y=>y.accrual)]}])}</div>`;
  const tl=all.map(x=>x.nw+x.usl+x.tl+x.cc+x.cred+x.ocl),ta=all.map(x=>x.nb+x.intang+x.nca+x.rm+x.wip+x.fg+x.rec+x.oca+x.cash);
- const f3=`<div class="pg">${rhead('<br>FORM III — ANALYSIS OF BALANCE SHEET')}${tbl(head,[{sec:'LIABILITIES'},{l:'Net worth',v:g('nw')},{l:'Quasi-equity (unsecured loans)',v:g('usl')},{l:'Term loans (total)',v:g('tl')},{l:'Working capital bank borrowings',v:g('cc')},{l:'Sundry creditors',v:g('cred')},{l:'Other current liabilities',v:g('ocl')},{l:'TOTAL LIABILITIES',v:tl,b:1},{sec:'ASSETS'},{l:'Net fixed assets',v:g('nb')},{l:'Intangible / preliminary',v:g('intang')},{l:'Other non-current assets',v:g('nca')},{l:'Raw material',v:g('rm')},{l:'WIP',v:g('wip')},{l:'Finished goods',v:g('fg')},{l:'Receivables',v:g('rec')},{l:'Other current assets',v:g('oca')},{l:'Cash & bank',v:g('cash')},{l:'TOTAL ASSETS',v:ta,b:1}])}</div>`;
+ const f3=`<div class="pg">${rhead('<br>FORM III — ANALYSIS OF BALANCE SHEET')}${tbl(head,[{sec:'LIABILITIES'},{l:'Net worth',v:g('nw')},{l:'Quasi-equity (unsecured loans)',v:g('usl')},{l:'Term loans (total)',v:g('tl')},{l:'Working capital bank borrowings',v:g('cc')},{l:'Sundry creditors',v:g('cred')},{l:'Other current liabilities',v:g('ocl')},{l:'TOTAL LIABILITIES',v:tl,b:1},{sec:'ASSETS'},{l:'Net fixed assets',v:g('nb')},{l:'Intangible / preliminary',v:g('intang')},{l:'Other non-current assets',v:g('nca')},{l:'Raw material',v:g('rm')},{l:'WIP',v:g('wip')},{l:'Finished goods',v:g('fg')},{l:'Receivables',v:g('rec')},{l:'Other current assets',v:g('oca')},{l:'Cash & bank',v:g('cash')},{l:'TOTAL ASSETS',v:ta,b:1}])}${contMemo()}</div>`;
  const f4=`<div class="pg">${rhead('<br>FORM IV — COMPARATIVE STATEMENT OF CURRENT ASSETS &amp; CURRENT LIABILITIES')}${tbl(head,[{sec:'CURRENT ASSETS'},{l:'Raw material',v:g('rm')},{l:'WIP',v:g('wip')},{l:'Finished goods',v:g('fg')},{l:'Receivables',v:g('rec')},{l:'Other current assets',v:g('oca')},{l:'Cash & bank',v:g('cash')},{l:'TOTAL CURRENT ASSETS',v:all.map(x=>x.rm+x.wip+x.fg+x.rec+x.oca+x.cash),b:1},{sec:'CURRENT LIABILITIES'},{l:'Working capital bank borrowings',v:g('cc')},{l:'Sundry creditors',v:g('cred')},{l:'Other current liabilities',v:g('ocl')},{l:'Term-loan instalments due ≤ 12 months',v:g('tlCurr')},{l:'TOTAL CURRENT LIABILITIES',v:all.map(x=>x.cc+x.cred+x.ocl+x.tlCurr),b:1},{l:'Net working capital',v:all.map(x=>{const r=ratioSet(x);return r.ca-r.cl}),b:1},{l:'Current ratio',v:all.map(x=>ratioSet(x).cr),f:fr}])}</div>`;
  const f5=`<div class="pg">${rhead('<br>FORM V — COMPUTATION OF MAXIMUM PERMISSIBLE BANK FINANCE')}${tbl(yl,[{l:'Total current assets (excl. cash)',v:Y.map(y=>y.rm+y.wip+y.fg+y.rec+y.oca)},{l:'Other current liabilities (excl. bank borrowings)',v:Y.map(y=>y.cred+y.ocl+y.tlCurr)},{l:'Working capital gap',v:Y.map(y=>y.rm+y.wip+y.fg+y.rec+y.oca-y.cred-y.ocl-y.tlCurr),b:1},{l:'MPBF — Turnover (Nayak)',v:Y.map(y=>y.wcNayak)},{l:'MPBF — Tandon first method',v:Y.map(y=>y.wcT1)},{l:'MPBF — Tandon second method',v:Y.map(y=>y.wcT2)},{l:'Assessed bank finance — DP basis',v:Y.map(y=>y.wcABF)},{l:'ASSESSED LIMIT ('+P.wc.method+')',v:Y.map(y=>y.ccLimit),b:1}])}</div>`;
  const f6=`<div class="pg">${rhead('<br>FORM VI — FUNDS FLOW STATEMENT')}${tbl(yl,[{sec:'SOURCES'},{l:'Profit after tax',v:Y.map(y=>y.pat)},{l:'Depreciation & write-offs',v:Y.map(y=>y.dep+y.prelimW)},{l:'Increase in term loans / quasi-equity',v:Y.map(y=>Math.max(0,y.tl-M.Y[y.y-1].tl+y.subApplied)+Math.max(0,y.usl-M.Y[y.y-1].usl))},{l:'Increase in working capital borrowings',v:Y.map(y=>Math.max(0,y.cc-M.Y[y.y-1].cc))},{l:'Increase in creditors & other current liabilities',v:Y.map(y=>Math.max(0,y.cred-M.Y[y.y-1].cred)+Math.max(0,y.ocl-M.Y[y.y-1].ocl))},
@@ -672,9 +687,9 @@ function viewCases(){
  <div class="card"><h2>Import the borrower's Bank Pack (from MSME Books)</h2>
  ${field('Load into historical column',`<select data-ui="histCol">${[0,1,2].map(i=>`<option value="${i}"${UI.histCol==i?' selected':''}>Column ${i+1}${i===0?' (oldest / only year)':''}</option>`).join('')}</select>`)}
  <label class="btn" style="display:inline-block">Choose Bank Pack file<input type="file" accept=".json" style="display:none" onchange="ACT.impPack(this)"></label>
- <div class="note">Accepts Bank Pack versions 1 and 2; version 2 also brings the borrower's annexures for checking. The pack fills the operating statement, balance sheet and the borrower's drawing-power statement for the chosen column, converting rupees to lakhs. Case type is switched from Greenfield to Existing if needed. Review the figures — the pack reflects the books as the borrower keeps them. If the borrower's books cover a part-year, annualise before relying on the projections.</div></div>`+annexCard();
+ <div class="note">Accepts Bank Pack versions 1 and 2; version 2 also brings the borrower's annexures for checking. The pack fills the operating statement, balance sheet and the borrower's drawing-power statement for the chosen column, converting rupees to lakhs. Case type is switched from Greenfield to Existing if needed. Review the figures — the pack reflects the books as the borrower keeps them. If the borrower's books cover a part-year, annualise before relying on the projections.</div></div>`+annexCard()+bakCard();
 }
-const VIEW={prof:viewProf,fac:viewFac,hist:viewHist,drv:viewDrv,proj:viewProj,wc:viewWC,loan:viewLoan,cov:viewCov,rate:viewRate,rep:viewRep,cases:viewCases};
+const VIEW={prof:viewProf,fac:viewFac,hist:viewHist,drv:viewDrv,proj:viewProj,wc:viewWC,loan:viewLoan,cov:viewCov,rate:viewRate,rep:viewRep,scen:viewScen,port:viewPort,cases:viewCases};
 /* ============ ACTIONS ============ */
 const ACT={
  tour(){HELP.open('tour')},
@@ -745,10 +760,17 @@ function viewFac(){
  ${field('Exchange rate ₹ per USD',inp('fac.exp.fxRate',f.exp.fxRate,'n'))}${field('Margin on export finance %',inp('fac.exp.margin',f.exp.margin,'n'))}${field('PC interest % p.a. (reference)',inp('fac.exp.pcRate',f.exp.pcRate,'n'))}</div>
  <div class="tw"><table><tr><th>Indicative export assessment</th><th class="n">₹ L</th></tr><tr><td>Annual export turnover (${X.expAnnual>0?'from history split / share':'none entered'})</td><td class="n">${fmt(X.expAnnual)}</td></tr><tr><td>…in USD (at ₹ ${f.exp.fxRate}/USD)</td><td class="n">${fmt(X.expUsd,0)}</td></tr>
  <tr><td>Indicative packing-credit need (lead days)</td><td class="n">${fmt(X.pcInd)}</td></tr><tr><td>Indicative FBP / FBD need (realisation + usance days)</td><td class="n">${fmt(X.fbpInd)}</td></tr></table></div>
- <div class="note">Indicative figures only — the bank's export-credit policy, FEMA/RBI directions and ECGC norms apply. Export limits are not added to the projected balance sheet; they are shown for the sanction note.</div></div>
+ <div class="note">Indicative figures only — the bank's export-credit policy, FEMA/RBI directions and ECGC norms apply. Export finance (PC / FBP) is assumed to be inside the working-capital borrowings of the projected balance sheet, so it is not shown as a separate line; its interest is shown above as a DSCR sensitivity. LC / BG / DPG are contingent liabilities and are shown as a memo note under the balance sheet, not in its totals.</div></div>
+ <div class="card"><h2>Automatic assessment — export and non-fund-based limits (₹ L)</h2><div class="tw"><table><tr><th>Facility</th><th class="n">Requested</th><th class="n">Indicative need</th><th>Status</th></tr>${X.assess.map(r=>`<tr><td>${r[0]}</td><td class="n">${fmt(r[1])}</td><td class="n">${isFinite(r[2])?fmt(r[2]):'-'}</td><td class="${/EXCEEDS/.test(r[3])?'c-bad':/Within/.test(r[3])?'c-ok':''}">${r[3]}</td></tr>`).join('')}
+ <tr class="tot"><td>Contingent liabilities (LC + BG + DPG)</td><td class="n">${fmt(X.contingent)}</td><td></td><td>Cash margin to be held: ₹ ${fmt(X.cashMargin)} L</td></tr></table></div>
+ <button class="btn alt" data-act="adoptInd">Set requested limits = indicative need</button>
+ <div class="note">The app works out the indicative need itself: PC from export turnover × lead days, FBP / FBD from realisation + usance days, LC from raw-material purchases × LC share × cycle days, BG from contract value × BG %. Enter the basis below; the status shows whether your requested limit is within it. DPG depends on the supplier's deferred terms, so it is entered, not assessed. The final limit is the sanctioning authority's decision.</div></div>
  <div class="card"><h2>Non-fund-based limits &amp; fees</h2><div class="row4">
  ${field('Letter of credit limit ₹ L',inp('fac.nfb.lc',f.nfb.lc,'n'))}${field('LC commission % p.a.',inp('fac.nfb.lcCommPct',f.nfb.lcCommPct,'n'))}${field('Bank guarantee limit ₹ L',inp('fac.nfb.bg',f.nfb.bg,'n'))}${field('Deferred payment guarantee (DPG) limit ₹ L',inp('fac.nfb.dpg',f.nfb.dpg,'n'))}${field('BG commission % p.a.',inp('fac.nfb.bgCommPct',f.nfb.bgCommPct,'n'))}
  ${field('Processing fee % on fund-based limits',inp('fac.nfb.procFeePct',f.nfb.procFeePct,'n'))}${field('Documentation / inspection charges ₹ L',inp('fac.nfb.docChg',f.nfb.docChg,'n'))}</div>
+ <h3 style="margin-top:10px">Basis for automatic assessment</h3><div class="row4">
+ ${field('Share of raw-material purchases through LC %',inp('fac.nfb.lcPct',f.nfb.lcPct,'n'))}${field('LC cycle: usance + transit (days)',inp('fac.nfb.lcDays',f.nfb.lcDays,'n'))}${field('LC cash margin %',inp('fac.nfb.lcMargin',f.nfb.lcMargin,'n'))}
+ ${field('Annual contract / order value needing BG ₹ L',inp('fac.nfb.bgContract',f.nfb.bgContract,'n'))}${field('BG % of contract value (bid / performance)',inp('fac.nfb.bgPct',f.nfb.bgPct,'n'))}${field('BG cash margin %',inp('fac.nfb.bgMargin',f.nfb.bgMargin,'n'))}</div>
  <div class="tw"><table><tr><td>Fund-based exposure (term loan + CC + export)</td><td class="n">${fmt(X.fundBased)}</td></tr><tr><td>Non-fund-based exposure (LC + BG + DPG)</td><td class="n">${fmt(X.nfbTotal)}</td></tr><tr><td>Annual interest on export limits at assumed utilisation (PC + FBP, ₹ L)</td><td class="n">${fmt(X.exportCost)}</td></tr>
  <tr><td>Year-1 DSCR if this export-finance interest is added to debt service (sensitivity)</td><td class="n">${isFinite(X.dscrAdj)?fx(X.dscrAdj):'n/a'}</td></tr>
  <tr class="tot"><td>Total exposure</td><td class="n">${fmt(X.totalExposure)}</td></tr>
@@ -801,11 +823,196 @@ function packExtras(){
  if(A.mfgInventory)h+=T('Manufacturing inventory',A.mfgInventory.rows,[['Category','cat'],['Opening','open',1],['Closing','close',1]]);
  return h+'</div>'}
 
+function contMemo(){const X=facCalc(P,M);if(!(X.contingent>0))return '';return `<div class="note">Contingent liabilities (memo — not included in the balance-sheet totals): Letter of credit ₹ ${fmt(n0(P.fac.nfb.lc))} L · Bank guarantee ₹ ${fmt(n0(P.fac.nfb.bg))} L · Deferred payment guarantee ₹ ${fmt(n0(P.fac.nfb.dpg))} L = ₹ ${fmt(X.contingent)} L (taken as outstanding at the sanctioned limit in every year). Export finance is assumed to be inside working-capital borrowings.</div>`}
+
+/* ===== v1.3 BANKER: portfolio, loan-review checklist, scenarios, backup & install ===== */
+const PT={sort:'name',ews:'',scYear:1};
+const REVIEW=[['stk','Stock / book-debt statement received for the period'],['qis','Quarterly information (QIS) / MIS received'],['fin','Latest audited or provisional financials obtained'],['gst','GST returns / turnover cross-checked with bank account'],['ins','Insurance valid and bank clause noted'],['inspn','Inspection of unit and stocks done'],['stkaud','Stock audit done (where applicable)'],['kyc','KYC / CKYC updated'],['rat','Credit rating reviewed'],['cg','CGTMSE cover / guarantee fee valid'],['chg','Charge / security documents in order'],['end','End-use of funds verified'],['dscr','Repayment and instalments regular — no overdue']];
+function rev(c){c=c||P;c.rvw=c.rvw||{items:{},date:"",by:"",notes:""};return c.rvw}
+function portRow(c){
+ const o={name:c.name,ent:(c.entity&&c.entity.name)||'',mode:c.mode==='GF'?'New unit':'Existing',sample:!!c.sample};
+ try{const m=compute(c),r=ratingScore(c,m),x=facCalc(c,m),y1=m.ys[0];
+  Object.assign(o,{cost:m.pc.cost,tl:m.pc.tl,dscr:m.avgDSCR,min:m.minDSCR,cr:y1.cr,tol:y1.tolAtnw,grade:r.grade,score:r.tot,ews:String(x.autoEws).split(' ')[0],man:c.fac.mon.ews,due:c.fac.kyc.ratingDue||'',alerts:x.alerts.length})}catch(e){o.err=1;o.ews='NA'}
+ const it=rev(c).items;o.rev=Math.round(100*REVIEW.filter(k=>it[k[0]]).length/REVIEW.length);return o}
+function portRows(){return Object.keys(STORE.cases).map(k=>portRow(k===STORE.cur?P:STORE.cases[k]))}
+function viewPort(){
+ let R=portRows();const cnt=k=>R.filter(r=>r.ews===k).length,ok=R.filter(r=>isFinite(r.dscr));
+ const avg=ok.length?ok.reduce((a,r)=>a+r.dscr,0)/ok.length:NaN;
+ if(PT.ews)R=R.filter(r=>r.ews===PT.ews);
+ const ord={RED:0,AMBER:1,GREEN:2,NA:3};
+ R.sort((a,b)=>PT.sort==='dscr'?(a.dscr||99)-(b.dscr||99):PT.sort==='score'?(b.score||0)-(a.score||0):PT.sort==='ews'?(ord[a.ews]-ord[b.ews]):PT.sort==='rev'?a.rev-b.rev:a.name.localeCompare(b.name));
+ const cls=r=>r.ews==='GREEN'?'c-ok':r.ews==='AMBER'?'c-warn':r.ews==='RED'?'c-bad':'c-na',dc=v=>!isFinite(v)?'c-na':v>=1.25?'c-ok':v>=1?'c-warn':'c-bad';
+ const today=new Date().toISOString().slice(0,10);
+ const it=rev().items,pct=Math.round(100*REVIEW.filter(k=>it[k[0]]).length/REVIEW.length);
+ return `<div class="card"><h2>Portfolio — all cases at a glance</h2><div class="grid"><div class="kpi"><span>Cases</span><b>${Object.keys(STORE.cases).length}</b></div><div class="kpi"><span>Average DSCR (all)</span><b>${fx(avg)}</b></div><div class="kpi"><span>Green</span><b>${cnt('GREEN')}</b></div><div class="kpi"><span>Amber</span><b>${cnt('AMBER')}</b></div><div class="kpi"><span>Red</span><b>${cnt('RED')}</b></div></div>
+ <div class="row3" style="margin-top:8px"><div><label>Sort by</label><select onchange="PT.sort=this.value;rerender()">${opt([['name','Case name'],['dscr','Average DSCR (lowest first)'],['score','Rating score (highest first)'],['ews','EWS (red first)'],['rev','Review progress (least first)']],PT.sort)}</select></div>
+ <div><label>Show EWS</label><select onchange="PT.ews=this.value;rerender()">${opt([['','All'],['GREEN','Green'],['AMBER','Amber'],['RED','Red']],PT.ews)}</select></div></div>
+ <div class="tw"><table><tr><th>Case</th><th>Type</th><th class="n">Project cost</th><th class="n">Term loan</th><th class="n">Avg DSCR</th><th class="n">Min DSCR</th><th class="n">Y1 CR</th><th class="n">TOL/ATNW</th><th>Rating</th><th>EWS (calc.)</th><th>EWS (set)</th><th>Rating due</th><th class="n">Review %</th><th></th></tr>
+ ${R.map(r=>`<tr><td>${esc(r.name)}${r.name===STORE.cur?' <b>(open)</b>':''}${r.sample?' <small>(sample)</small>':''}<br><small>${esc(r.ent)}</small></td><td>${r.mode}</td><td class="n">${r.err?'-':fmt(r.cost)}</td><td class="n">${r.err?'-':fmt(r.tl)}</td><td class="n ${dc(r.dscr)}">${fx(r.dscr)}</td><td class="n ${dc(r.min)}">${fx(r.min)}</td><td class="n">${fx(r.cr)}</td><td class="n">${fx(r.tol)}</td><td>${r.grade||'-'}${r.score?' ('+r.score.toFixed(0)+')':''}</td><td class="${cls(r)}">${r.ews}</td><td>${esc(r.man||'')}</td><td class="${r.due&&r.due<today?'c-bad':''}">${esc(r.due||'-')}</td><td class="n">${r.rev}%</td><td><button class="btn sm" data-act="portOpen" data-arg="${esc(r.name)}">Open</button></td></tr>`).join('')||'<tr><td colspan=14>No cases match.</td></tr>'}</table></div>
+ <button class="btn alt" data-act="portCsv">Download table (CSV)</button>
+ <div class="note">Every figure is recalculated from each case's own inputs (amounts in ₹ Lakhs). EWS (calc.) follows the workbook test: average DSCR ≥ 1.25, Year-1 current ratio ≥ 1.33 and TOL/ATNW ≤ 3. The rating is the illustrative scorecard — not your bank's approved model.</div></div>
+ <div class="card"><h2>Loan review checklist — ${esc(P.name)}</h2><div style="height:10px;background:#e2e8f0;border-radius:6px;overflow:hidden"><div style="height:10px;width:${pct}%;background:${pct>=100?'#16a34a':'#2563eb'}"></div></div><p><b>${pct}%</b> complete</p>
+ ${REVIEW.map(k=>`<label style="display:block;padding:4px 0"><input type="checkbox" style="width:auto;margin-right:8px" ${it[k[0]]?'checked':''} onchange="ACT.revSet('${k[0]}',this.checked)"> ${k[1]}</label>`).join('')}
+ <div class="row2"><div><label>Review date</label><input type="date" value="${esc(rev().date)}" onchange="ACT.revText('date',this.value)"></div><div><label>Reviewed by</label><input value="${esc(rev().by)}" onchange="ACT.revText('by',this.value)"></div></div>
+ <label>Remarks</label><textarea rows="2" style="width:100%" onchange="ACT.revText('notes',this.value)">${esc(rev().notes)}</textarea>
+ <button class="btn alt" data-act="revReset">Clear checklist for a new review</button></div>`}
+/* ---- scenarios ---- */
+function scenDef(){P.scen=P.scen||{best:{sales:10,rm:-1,sga:0,rate:-0.5,debt:-5},worst:{sales:-15,rm:2,sga:0,rate:1.5,debt:15}};return P.scen}
+function scenCase(src,s){
+ const c=JSON.parse(JSON.stringify(src)),D=c.drivers,sh=(a,f)=>{for(let i=0;i<a.length;i++)a[i]=f(a[i])};
+ if(s.sales){if(c.mode==='GF')sh(D.sales,v=>v*(1+s.sales/100));else D.sales[0]=((1+D.sales[0]/100)*(1+s.sales/100)-1)*100}
+ if(s.rm)sh(D.rm,v=>v+s.rm);if(s.sga)sh(D.sga,v=>v+s.sga);if(s.debt)sh(D.debD,v=>Math.max(0,v+s.debt));
+ if(s.rate){c.project.rateTL=n0(c.project.rateTL)+s.rate;c.wc.rateCC=n0(c.wc.rateCC)+s.rate;c.existing.rate=n0(c.existing.rate)+s.rate}
+ return c}
+function scenRun(s){const m=compute(scenCase(P,s)),r=ratingScore(scenCase(P,s),m),ys=m.ys,l=ys[ys.length-1],y1=ys[0];
+ const ta=ys.filter(y=>isFinite(y.tolAtnw));return {m,grade:r.grade,dscr:m.avgDSCR,min:m.minDSCR,s1:y1.sales,sN:l.sales,patN:l.pat,cr1:y1.cr,tol:ta.length?ta.reduce((a,y)=>a+y.tolAtnw,0)/ta.length:NaN,bep:y1.bepPct,gap:m.warn.some(w=>/Funding gap/.test(w)),ds:ys.map(y=>y.dscr)}}
+function absorb(target){ // largest sales fall (%) with average DSCR still >= target
+ const f=s=>compute(scenCase(P,{sales:s})).avgDSCR;if(!(f(0)>=target))return null;
+ let lo=-95,hi=0;if(f(lo)>=target)return lo;for(let i=0;i<30;i++){const mid=(lo+hi)/2;if(f(mid)>=target)hi=mid;else lo=mid}return hi}
+function svgLines(series,xl,w,h,refs){
+ const all=series.flatMap(s=>s.v).filter(isFinite).concat(refs.map(r=>r.v));const mx=Math.max(...all,1.5)*1.08,mn=Math.min(0,...all);
+ const X=i=>40+i*(w-60)/Math.max(1,xl.length-1),Y=v=>h-24-(v-mn)/(mx-mn)*(h-44);
+ let g=`<svg viewBox="0 0 ${w} ${h}" style="width:100%;max-width:640px;background:#fff;border:1px solid #e2e8f0;border-radius:8px">`;
+ refs.forEach(r=>{g+=`<line x1="40" x2="${w-20}" y1="${Y(r.v)}" y2="${Y(r.v)}" stroke="${r.c}" stroke-dasharray="4 3"/><text x="${w-18}" y="${Y(r.v)+3}" font-size="9" fill="${r.c}">${r.t}</text>`});
+ xl.forEach((t,i)=>{g+=`<text x="${X(i)}" y="${h-8}" font-size="10" text-anchor="middle" fill="#64748b">${t}</text>`});
+ series.forEach(s=>{const pts=s.v.map((v,i)=>isFinite(v)?X(i)+','+Y(v):null).filter(Boolean).join(' ');g+=`<polyline fill="none" stroke="${s.c}" stroke-width="2.5" points="${pts}"/>`;s.v.forEach((v,i)=>{if(isFinite(v))g+=`<circle cx="${X(i)}" cy="${Y(v)}" r="3" fill="${s.c}"/>`})});
+ g+=`<text x="4" y="12" font-size="10" fill="#64748b">DSCR (times)</text>`;
+ g+=series.map((s,i)=>`<text x="${60+i*100}" y="${h-30}" font-size="10" fill="${s.c}">■ ${s.n}</text>`).join('')+'</svg>';return g}
+function svgBE(y){
+ const w=640,h=250,vc=y.rmc+y.pow,fx_=y.lab+y.omf+y.sga+y.dep+y.prelimW+y.fin-y.oi,mx=y.sales*1.5;
+ const X=v=>40+v/mx*(w-60),Mx=Math.max(mx,mx*(vc/y.sales)+fx_),Y=v=>h-24-v/Mx*(h-44);
+ const tc=v=>fx_+vc/y.sales*v;
+ let g=`<svg viewBox="0 0 ${w} ${h}" style="width:100%;max-width:640px;background:#fff;border:1px solid #e2e8f0;border-radius:8px">`;
+ g+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(mx)}" y2="${Y(mx)}" stroke="#16a34a" stroke-width="2.5"/><line x1="${X(0)}" y1="${Y(tc(0))}" x2="${X(mx)}" y2="${Y(tc(mx))}" stroke="#dc2626" stroke-width="2.5"/><line x1="${X(0)}" y1="${Y(fx_)}" x2="${X(mx)}" y2="${Y(fx_)}" stroke="#94a3b8" stroke-dasharray="4 3"/>`;
+ if(isFinite(y.bep)&&y.bep<=mx)g+=`<circle cx="${X(y.bep)}" cy="${Y(y.bep)}" r="5" fill="#1e2a5a"/><text x="${X(y.bep)+8}" y="${Y(y.bep)+14}" font-size="11" fill="#1e2a5a">Break-even ${fmt(y.bep)} L (${(y.bepPct*100).toFixed(0)}% of sales)</text>`;
+ g+=`<line x1="${X(y.sales)}" x2="${X(y.sales)}" y1="${Y(0)}" y2="${Y(tc(y.sales))-20}" stroke="#2563eb" stroke-dasharray="3 3"/><text x="${X(y.sales)+4}" y="${Y(tc(y.sales))-24}" font-size="10" fill="#2563eb">Projected sales ${fmt(y.sales)}</text>`;
+ g+=`<text x="${w-200}" y="${h-8}" font-size="10" fill="#16a34a">■ Sales</text><text x="${w-140}" y="${h-8}" font-size="10" fill="#dc2626">■ Total cost</text><text x="${w-70}" y="${h-8}" font-size="10" fill="#64748b">- - Fixed cost</text><text x="4" y="12" font-size="10" fill="#64748b">₹ Lakhs</text></svg>`;return g}
+function viewScen(){
+ const sc=scenDef(),base=scenRun({}),best=scenRun(sc.best),worst=scenRun(sc.worst);
+ const inp=(k,f,lbl)=>`<div><label>${lbl}</label><input type="number" step="0.1" value="${sc[k][f]}" onchange="ACT.scSet('${k}','${f}',this.value)"></div>`;
+ const dc=v=>!isFinite(v)?'c-na':v>=1.25?'c-ok':v>=1?'c-warn':'c-bad';
+ const col=(r,t)=>`<td class="n ${dc(r.dscr)}">${fx(r.dscr)}</td>`;
+ const rows=[['Average DSCR',r=>`<td class="n ${dc(r.dscr)}">${fx(r.dscr)}</td>`],['Minimum DSCR',r=>`<td class="n ${dc(r.min)}">${fx(r.min)}</td>`],['Year-1 sales (₹ L)',r=>`<td class="n">${fmt(r.s1)}</td>`],['Final-year sales (₹ L)',r=>`<td class="n">${fmt(r.sN)}</td>`],['Final-year PAT (₹ L)',r=>`<td class="n ${r.patN<0?'c-bad':''}">${fmt(r.patN)}</td>`],['Year-1 current ratio',r=>`<td class="n ${r.cr1>=1.33?'c-ok':'c-warn'}">${fx(r.cr1)}</td>`],['Average TOL / ATNW',r=>`<td class="n ${r.tol<=3?'c-ok':'c-warn'}">${fx(r.tol)}</td>`],['Break-even (% of sales, Year 1)',r=>`<td class="n">${isFinite(r.bep)?(r.bep*100).toFixed(0)+'%':'n/a'}</td>`],['Indicative rating',r=>`<td>${r.grade}</td>`],['Funding gap (negative cash)',r=>`<td class="${r.gap?'c-bad':'c-ok'}">${r.gap?'YES':'No'}</td>`]];
+ const N=base.ds.length,xl=base.ds.map((_,i)=>'Y'+(i+1));
+ const yi=Math.min(Math.max(1,PT.scYear),N),by=base.m.ys[yi-1];
+ const a1=absorb(1),a125=absorb(1.25);
+ return `<div class="card"><h2>Scenarios — best, base and worst case</h2><p>Test how the loan behaves if sales, raw-material cost, interest rate or collection period move. Change the shocks below; the base case is your case as entered.</p>
+ <h3>Best case</h3><div class="row3">${inp('best','sales','Sales change %')}${inp('best','rm','Raw material cost (percentage points)')}${inp('best','rate','Interest rate (points)')}${inp('best','debt','Debtor days (+/-)')}${inp('best','sga','Admin &amp; selling (points)')}</div>
+ <h3>Worst case</h3><div class="row3">${inp('worst','sales','Sales change %')}${inp('worst','rm','Raw material cost (percentage points)')}${inp('worst','rate','Interest rate (points)')}${inp('worst','debt','Debtor days (+/-)')}${inp('worst','sga','Admin &amp; selling (points)')}</div>
+ <div class="note">For a new unit the sales change is applied to the capacity-utilisation path; for an existing unit it shifts the first-year growth, and the lower (or higher) level continues in later years. Cost shocks are added to the % of sales drivers for every year.</div></div>
+ <div class="card"><h2>Results</h2><div class="tw"><table><tr><th></th><th class="n">Worst</th><th class="n">Base</th><th class="n">Best</th></tr>${rows.map(r=>`<tr><td>${r[0]}</td>${r[1](worst)}${r[1](base)}${r[1](best)}</tr>`).join('')}</table></div>
+ <h3>DSCR by year</h3>${svgLines([{n:'Worst',c:'#dc2626',v:worst.ds},{n:'Base',c:'#1e2a5a',v:base.ds},{n:'Best',c:'#16a34a',v:best.ds}],xl,640,230,[{v:1,c:'#dc2626',t:'1.00'},{v:1.25,c:'#d97706',t:'1.25'}])}
+ <div class="grid" style="margin-top:8px"><div class="kpi"><span>Sales fall the loan can absorb (average DSCR stays ≥ 1.25)</span><b>${a125==null?'already below':fmt(-a125,1)+'%'}</b></div><div class="kpi"><span>Sales fall before average DSCR drops below 1.00</span><b>${a1==null?'already below':fmt(-a1,1)+'%'}</b></div></div></div>
+ <div class="card"><h2>Break-even chart</h2><div><label>Year</label><select onchange="PT.scYear=+this.value;rerender()">${opt(base.ds.map((_,i)=>[i+1,'Year '+(i+1)]),yi)}</select></div>${svgBE(by)}
+ <div class="note">Break-even sales = fixed cost ÷ contribution margin (sales less raw material and power). Where the red cost line crosses the green sales line is the break-even point of the base case.</div></div>`}
+/* ---- backup, reminders bar, install ---- */
+function lastBak(){try{return localStorage.getItem('bankercases_lastbackup')||''}catch(e){return ''}}
+function markBak(){try{localStorage.setItem('bankercases_lastbackup',new Date().toISOString().slice(0,10))}catch(e){}}
+function remindBar(){
+ if(tab!=='prof'&&tab!=='cases')return '';let h='';const t0=new Date().toISOString().slice(0,10);
+ try{const R=portRows().filter(r=>!r.sample),red=R.filter(r=>r.ews==='RED').length,od=R.filter(r=>r.due&&r.due<t0).length;
+  if(red||od)h+=`<div class="note noprint" style="background:#fff7ed;border-color:#fdba74">⚠️ ${red?red+' case(s) show a RED early-warning status. ':''}${od?od+' case(s) have a rating review date that has passed. ':''}<button class="btn sm alt" data-act="goPort">Open portfolio</button></div>`}catch(e){}
+ const lb=lastBak(),real=Object.keys(STORE.cases).some(k=>!STORE.cases[k].sample);
+ if(real&&(!lb||(Date.parse(t0)-Date.parse(lb))/864e5>7))h+=`<div class="note noprint" style="background:#ecfeff;border-color:#67e8f9">💾 ${lb?'Last backup: '+lb+'.':'No backup taken yet.'} <button class="btn sm" data-act="bakShare">Back up now</button></div>`;
+ return h}
+function bakCard(){
+ const ios=/iphone|ipad/i.test(navigator.userAgent),lb=lastBak();
+ const inst=window.__bip?`<button class="btn" data-act="installApp">📲 Install on home screen</button>`:`<p>${ios?'On iPhone: open this page in Safari → Share → <b>Add to Home Screen</b>.':'On Android Chrome: menu (⋮) → <b>Install app</b> / Add to Home screen. This works once the app is opened from its web address.'}</p>`;
+ return `<div class="card"><h2>💾 Backup all cases &amp; share</h2><p>Last backup: <b>${lb||'never'}</b></p><button class="btn" data-act="bakShare">Back up now — share to Google Drive / WhatsApp / email</button>
+ <label class="btn alt" style="display:inline-block">Restore from backup file<input type="file" accept=".json" style="display:none" onchange="ACT.bakRestore(this)"></label>
+ <div class="note">One file holds every case. The phone's share sheet opens — choose <b>Drive</b> (Save to Drive) to keep it in your own Google account; if sharing is not offered the file is downloaded for you to upload. Restoring adds the cases in the file (same names are kept as copies); nothing is overwritten. The app never signs in to Google, so case data stays private.</div></div>
+ <div class="card"><h2>📲 Install as an app</h2>${inst}<div class="note">Installed, the suite opens full-screen from your home screen and works without internet.</div></div>`}
+Object.assign(ACT,{
+ goPort(){tab='port';render()},portOpen(n){ACT.openCase(n);tab='prof';render()},
+ portCsv(){const R=portRows(),H=['Case','Borrower','Type','Project cost','Term loan','Avg DSCR','Min DSCR','Y1 CR','TOL/ATNW','Rating','Score','EWS calc','EWS set','Rating due','Review %'];
+  const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"',n=v=>isFinite(v)?(+v).toFixed(2):'';
+  download('Portfolio_'+new Date().toISOString().slice(0,10)+'.csv',[H.map(q).join(',')].concat(R.map(r=>[r.name,r.ent,r.mode,n(r.cost),n(r.tl),n(r.dscr),n(r.min),n(r.cr),n(r.tol),r.grade||'',n(r.score),r.ews,r.man,r.due,r.rev].map(q).join(','))).join('\r\n'),'text/csv')},
+ revSet(k,v){const r=rev();r.items[k]=v;persist();rerender()},revText(k,v){rev()[k]=v;persist()},
+ revReset(){if(!confirm('Clear all ticks for a fresh review?'))return;const r=rev();r.items={};r.date='';r.notes='';persist();rerender()},
+ scSet(k,f,v){scenDef()[k][f]=parseFloat(v)||0;persist();rerender()},
+ bakShare(){persist();const txt=JSON.stringify(STORE),name='BankerSuite_backup_'+new Date().toISOString().slice(0,10)+'.json';let f=null;try{f=new File([txt],name,{type:'application/json'})}catch(e){}
+  if(f&&navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:'Banker Suite backup'}).then(()=>{markBak();toast('Backup shared');rerender()}).catch(()=>{});
+  else{download(name,txt);markBak();toast('Backup downloaded — upload it to Google Drive from your Files app');rerender()}},
+ bakRestore(el){const f=el.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||!d.cases)throw 0;persist();let n=0;for(const k in d.cases){const c=d.cases[k];migrateCase(c);let nm=k;while(STORE.cases[nm])nm+=' (restored)';c.name=nm;STORE.cases[nm]=c;n++}persist();render();toast(n+' case(s) restored')}catch(e){toast('Not a Banker Suite backup file',1)}};r.readAsText(f)},
+ installApp(){const p=window.__bip;if(!p)return;p.prompt();p.userChoice.finally(()=>{window.__bip=null;rerender()})}
+});
+window.pwaRefresh=function(){if(tab==='cases')rerender()};
+
+/* ===== v1.3.1 SANCTION TERMS & CONDITIONS ===== */
+function tcClauses(){
+ const pr=P.project,X=facCalc(P,M),f=P.fac,seg=P.entity.segment,ccl=M.ys[0].ccLimit,L=v=>'₹ '+fmt(v)+' lakh';
+ const bn=f.sign.bank||'the Bank',B=(k)=>{const b=P.bench[k]&&P.bench[k][seg];return b>0?b:0};
+ const g=[];const add=(sec,k,t,on)=>g.push({sec,k,t,on:on!==false});
+ // A. facilities
+ if(M.pc.tl>0)add('A. Facilities sanctioned','tl',`Term loan of ${L(M.pc.tl)} for the project, repayable in ${pr.tenorM} months including a moratorium of ${pr.morM} months, by ${pr.repay==='EMI'?'equated monthly instalments':'monthly instalments as per the repayment schedule'}. Interest at ${pr.rateTL}% p.a. (indicative) linked to the Bank's applicable benchmark rate plus spread, with reset as per the Bank's policy. Interest during the moratorium is to be serviced monthly.`);
+ if(ccl>0)add('A. Facilities sanctioned','cc',`Cash credit (hypothecation) limit of ${L(ccl)} for working capital, interest at ${P.wc.rateCC}% p.a. (indicative) linked to the Bank's benchmark rate plus spread. Drawing power will be computed on the stock and receivables statements as per the Bank's margins (${P.wc.mStk}% on stocks, ${P.wc.mRec}% on book debts). Limit to be renewed annually.`);
+ if(n0(f.exp.pcLimit)>0)add('A. Facilities sanctioned','pc',`Packing credit (PC / EPC) limit of ${L(n0(f.exp.pcLimit))}, to be liquidated out of export proceeds within the prescribed period, as per RBI / FEDAI directions and the Bank's export-credit policy. ECGC cover to be obtained where applicable.`);
+ if(n0(f.exp.fbpLimit)>0)add('A. Facilities sanctioned','fbp',`Foreign bill purchase / discounting (FBP / FBD) limit of ${L(n0(f.exp.fbpLimit))} against export bills, within the usance and realisation periods allowed by FEMA / RBI directions.`);
+ if(n0(f.nfb.lc)>0)add('A. Facilities sanctioned','lc',`Letter of credit limit of ${L(n0(f.nfb.lc))}, commission ${f.nfb.lcCommPct}% p.a., with cash margin of ${f.nfb.lcMargin}% (${L(n0(f.nfb.lc)*n0(f.nfb.lcMargin)/100)}). Devolved LCs, if any, will be treated as demand loans at the Bank's penal rate.`);
+ if(n0(f.nfb.bg)>0)add('A. Facilities sanctioned','bg',`Bank guarantee limit of ${L(n0(f.nfb.bg))}, commission ${f.nfb.bgCommPct}% p.a., cash margin ${f.nfb.bgMargin}%. Guarantees only for the purposes approved, with a stated expiry and claim period, and not for financial obligations to other lenders.`);
+ if(n0(f.nfb.dpg)>0)add('A. Facilities sanctioned','dpg',`Deferred payment guarantee limit of ${L(n0(f.nfb.dpg))} for purchase of plant and machinery as per the supplier's approved terms.`);
+ add('A. Facilities sanctioned','fees',`Processing fee ${f.nfb.procFeePct}% on fund-based limits, documentation / inspection charges of ${L(n0(f.nfb.docChg))}, and other charges as per the Bank's schedule of charges, payable by the borrower.`);
+ // B. security
+ add('B. Security','prim',`Primary security: hypothecation of all current assets (stocks, book debts, stores) for the cash credit, and first charge by way of hypothecation / mortgage on all fixed assets created out of the term loan.`);
+ if(n0(pr.collateral)>0)add('B. Security','coll',`Collateral security: ${L(n0(pr.collateral))} by way of equitable / registered mortgage of immovable property acceptable to the Bank, valued by an empanelled valuer, with a clear legal opinion.`);
+ if(pr.cgMode!=='None')add('B. Security','cg',`The facility will be covered under the credit guarantee scheme (CGTMSE) ${pr.cgMode==='Hybrid'?'for the portion not covered by collateral, ':''}with ${pr.cgCover}% guarantee cover; the guarantee fee (${pr.cgFee}% p.a.) is payable by the borrower and the cover must be kept alive for the full tenor.`);
+ add('B. Security','guar',`Personal guarantee of the promoters / directors for the full amount of the facilities, and joint and several liability of partners (where applicable).`);
+ // C. before disbursement
+ add('C. Conditions before first disbursement','margin',`Promoters' contribution of ${L(M.pc.promoter+M.pc.equity)} (margin / equity and unsecured loans as per the project means of finance) to be brought in first, before any disbursement by the Bank.`);
+ add('C. Conditions before first disbursement','docs',`Execution of all loan, security and guarantee documents; registration of charge with CERSAI (and with the Registrar of Companies, where applicable); and satisfactory legal and valuation reports.`);
+ add('C. Conditions before first disbursement','reg',`Valid Udyam registration, GST registration, PAN and KYC of the firm and promoters; all statutory licences and approvals for the unit to be obtained before commencement.`);
+ add('C. Conditions before first disbursement','ins',`Insurance of all assets and stocks against fire and allied perils (and other risks as advised) for their full value, with the Bank's interest noted as mortgagee / hypothecatee; renewed on or before each due date.`);
+ add('C. Conditions before first disbursement','proj',`Disbursement of the term loan in stages against progress of the project, verified by the Bank's inspection and the borrower's bills / invoices, and not in advance of need.`);
+ // D. covenants
+ const cv=[];if(B('DSCR'))cv.push(`DSCR not below ${B('DSCR')}`);if(B('CR'))cv.push(`current ratio not below ${B('CR')}`);if(B('TOLATNW'))cv.push(`TOL / ATNW not above ${B('TOLATNW')}`);if(B('TOLTNW'))cv.push(`TOL / TNW not above ${B('TOLTNW')}`);if(B('DER'))cv.push(`debt-equity ratio not above ${B('DER')}`);if(B('ISCR'))cv.push(`interest service coverage not below ${B('ISCR')}`);if(B('ACR'))cv.push(`asset coverage not below ${B('ACR')}`);
+ if(cv.length)add('D. Financial covenants','cov',`The borrower shall maintain, throughout the currency of the facilities: ${cv.join('; ')}. A breach will be treated as an early-warning event and may lead to review of limits and pricing.`);
+ add('D. Financial covenants','draw',`Withdrawals / drawings by promoters, dividends and repayment of unsecured loans shall not exceed ${P.withdrawal}% of the profit after tax of the year, and only if all covenants are met and no instalment is overdue.`);
+ add('D. Financial covenants','nwc',`The borrower shall not undertake capital expenditure, make investments or advances to group concerns, or incur further borrowings or create any charge on assets without the Bank's prior written consent.`);
+ // E. monitoring
+ add('E. Monitoring and reporting','stk',`Submission of ${String(f.mon.stkFreq).toLowerCase()} stock and book-debt statements by the 7th–10th of the following period, and ${String(f.mon.instFreq).toLowerCase()} servicing of interest and instalments. Drawing power will be based on these statements.`);
+ add('E. Monitoring and reporting','fin',`Submission of quarterly information (QIS / MIS), annual projections for the next year, and audited balance sheet and profit and loss account within six months of the close of each financial year, along with the CMA data where the Bank requires it.`);
+ add('E. Monitoring and reporting','insp',`The Bank may inspect the unit, stocks, books and security at any time, appoint a stock auditor / valuer at the borrower's cost, and obtain credit reports on the borrower and promoters.`);
+ add('E. Monitoring and reporting','rat',`The account will be rated and reviewed annually${f.kyc.ratingDue?' (next review due '+f.kyc.ratingDue+')':''}; the borrower shall furnish information needed for the review in time.`);
+ add('E. Monitoring and reporting','route',`All sales proceeds and business receipts shall be routed through the account with the Bank; no diversion of funds and no use of funds for any purpose other than that sanctioned (end-use certificate / CA certificate to be given when asked).`);
+ // F. general
+ add('F. General','const',`No change in the constitution, ownership, management or business of the borrower, or any merger, takeover or sale of a substantial part of the assets, without the Bank's prior written consent.`);
+ add('F. General','stat',`Timely payment of all statutory dues (GST, TDS, PF / ESI, taxes, electricity and others); the borrower shall give proof of payment when asked.`);
+ add('F. General','pen',`Penal interest / charges will apply on overdue instalments, irregularity in the account, delay in submission of statements and non-compliance with any condition, as per the Bank's policy.`);
+ add('F. General','recall',`The Bank may reduce, suspend or cancel the facilities, or recall the dues, at its discretion where any condition is breached, the account turns irregular, or the Bank considers its security or recovery at risk, as stated in the loan documents. Interest rates and charges may be revised as per the Bank's policy.`);
+ add('F. General','valid',`This sanction is valid for ${P.tc&&P.tc.valid?P.tc.valid:'three'} months from the date of the sanction letter. The borrower shall acknowledge acceptance of these terms and conditions in writing.`);
+ return g}
+function tcState(){P.tc=P.tc||{ov:{},off:{},extra:'',valid:'3',ref:'',date:''};return P.tc}
+function tcFinal(){const s=tcState();return tcClauses().filter(c=>!s.off[c.k]).map(c=>({...c,t:s.ov[c.k]!=null?s.ov[c.k]:c.t}))}
+function repTC(){
+ const s=tcState(),cl=tcFinal(),X=facCalc(P,M),f=P.fac,sg=f.sign,secs=[...new Set(cl.map(c=>c.sec))];let n=0;
+ const rows=[['Term loan',M.pc.tl,pr_(P.project.tenorM)+' months',P.project.rateTL+'%'],['Cash credit',M.ys[0].ccLimit,'Renewable yearly',P.wc.rateCC+'%'],['Packing credit',n0(f.exp.pcLimit),'Per export cycle',f.exp.pcRate+'%'],['FBP / FBD',n0(f.exp.fbpLimit),'Per bill',P.wc.rateCC+'%'],['Letter of credit',n0(f.nfb.lc),'Per LC cycle',f.nfb.lcCommPct+'% comm.'],['Bank guarantee',n0(f.nfb.bg),'Per guarantee',f.nfb.bgCommPct+'% comm.'],['Deferred payment guarantee',n0(f.nfb.dpg),'As per supplier terms','-']].filter(r=>r[1]>0);
+ const edit=`<div class="card noprint"><h2>Edit clauses</h2><p>Untick a clause to leave it out; change the wording where your bank's sanction policy differs. The clauses are drafted from this case's figures — the sanctioning authority must review them.</p>
+ <div class="row3"><div><label>Sanction ref. no.</label><input value="${esc(s.ref)}" onchange="ACT.tcSet('ref',this.value)"></div><div><label>Sanction date</label><input type="date" value="${esc(s.date)}" onchange="ACT.tcSet('date',this.value)"></div><div><label>Sanction validity (months)</label><input value="${esc(s.valid)}" onchange="ACT.tcSet('valid',this.value)"></div></div>
+ ${tcClauses().map(c=>`<div style="border-top:1px solid #e2e8f0;padding:6px 0"><label style="display:block"><input type="checkbox" style="width:auto;margin-right:6px" ${s.off[c.k]?'':'checked'} onchange="ACT.tcOn('${c.k}',this.checked)"><b>${esc(c.sec.slice(3))}</b></label><textarea rows="3" style="width:100%" onchange="ACT.tcText('${c.k}',this.value)">${esc(s.ov[c.k]!=null?s.ov[c.k]:c.t)}</textarea>${s.ov[c.k]!=null?`<button class="btn sm alt" data-act="tcRestore" data-arg="${c.k}">Restore drafted wording</button>`:''}</div>`).join('')}
+ <label>Additional conditions (one per line)</label><textarea rows="4" style="width:100%" onchange="ACT.tcSet('extra',this.value)">${esc(s.extra)}</textarea></div>`;
+ const extra=s.extra.split('\n').map(x=>x.trim()).filter(Boolean);
+ const page=`<div class="pg">${rhead('<br>SANCTION — TERMS AND CONDITIONS')}
+ <table style="width:100%"><tr><td>Sanction ref.</td><td>${esc(s.ref||'-')}</td><td>Date</td><td>${esc(s.date||'-')}</td></tr><tr><td>Borrower</td><td>${esc(P.entity.name||'-')}</td><td>Constitution</td><td>${esc(P.entity.constitution)}</td></tr><tr><td>Promoter(s)</td><td>${esc(P.entity.promoter||'-')}</td><td>Purpose</td><td>${esc(f.cls.purpose)}</td></tr></table>
+ <h3>Facilities sanctioned</h3><table><tr><th>Facility</th><th class="n">Limit (₹ lakh)</th><th>Tenor / period</th><th>Interest / commission (indicative)</th></tr>${rows.map(r=>`<tr><td>${r[0]}</td><td class="n">${fmt(r[1])}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}<tr class="tot"><td>Total exposure</td><td class="n">${fmt(X.totalExposure)}</td><td colspan=2>Fund-based ${fmt(X.fundBased)} · Non-fund-based ${fmt(X.nfbTotal)}</td></tr></table>
+ ${secs.map(sec=>`<h3>${esc(sec)}</h3><table>${cl.filter(c=>c.sec===sec).map(c=>`<tr><td style="width:34px">${++n}.</td><td style="white-space:normal">${esc(c.t)}</td></tr>`).join('')}</table>`).join('')}
+ ${extra.length?`<h3>G. Additional conditions</h3><table>${extra.map(x=>`<tr><td style="width:34px">${++n}.</td><td style="white-space:normal">${esc(x)}</td></tr>`).join('')}</table>`:''}
+ <h3>Acceptance by the borrower</h3><p>We have read and understood the above terms and conditions and accept them. We shall execute all documents required by the Bank.</p>
+ <table><tr><td style="height:70px;white-space:normal">Signature of the borrower / authorised signatory<br><br>Name: ____________________ Designation: ____________________</td><td style="height:70px;white-space:normal">Signature of guarantor(s)<br><br>Name: ____________________</td></tr><tr><td style="white-space:normal">Place: ${esc(sg.place||'__________')}</td><td style="white-space:normal">Date: ${esc(sg.date||s.date||'__________')}</td></tr>
+ <tr><td colspan=2 style="white-space:normal">Sanctioned by: <b>${esc(sg.sanctioning||'____________________')}</b> · ${esc(sg.bank||'')} ${esc(sg.branch||'')}<br><small>Decision-support draft prepared with the Credit Appraisal Suite — terms are subject to the Bank's sanction policy and the sanction letter issued by the competent authority.</small></td></tr></table></div>`;
+ return edit+`<div class="card" style="overflow-x:auto">${page}</div>`}
+const pr_=x=>x;
+Object.assign(ACT,{adoptInd(){const X=facCalc(P,M),r=v=>Math.round(v*100)/100,f=P.fac;if(!confirm('Replace the PC, FBP, LC and BG limits with the indicative need?'))return;f.exp.pcLimit=r(X.pcInd);f.exp.fbpLimit=r(X.fbpInd);f.nfb.lc=r(X.lcInd);f.nfb.bg=r(X.bgInd);persist();rerender();toast('Limits set to indicative need')},tcSet(k,v){tcState()[k]=v;persist();rerender()},tcOn(k,on){tcState().off[k]=!on;persist();rerender()},tcText(k,v){tcState().ov[k]=v;persist();rerender()},tcRestore(k){delete tcState().ov[k];persist();rerender()}});
+/* ---- installable app (PWA) ---- */
+(function(){try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__bip=e;try{if(window.pwaRefresh)window.pwaRefresh()}catch(x){}});
+window.addEventListener('appinstalled',function(){window.__bip=null})})();
+
+
 /* ===== Banker Suite: help content ===== */
 window.HELP_CFG={
  key:'bankersuite',name:'MSME Credit Appraisal, CMA & DPR Suite',version:APP_VERSION,date:APP_DATE,versionUrl:'banker-suite-version.json',
  byline:'Developed by Anil Sharma, Former General Manager, Central Bank of India.',email:'anilrajhor@gmail.com',
- changelog:[{v:'1.2.2',d:APP_DATE,n:'DPG limit, total non-fund exposure, working-capital gap and automatic EWS and withdrawal-eligibility status, as in the CMA workbook.'},{v:'1.2.1',d:APP_DATE,n:'Export-finance interest cost and a Year-1 DSCR sensitivity on the Facility tab.'},{v:'1.2.0',d:APP_DATE,n:'Facility, Export & KYC window: MSME category, export finance (PC / FBP), LC / BG limits and fees, KYC and rating metadata, monitoring frequencies, holding-period variance alert, MPBF margin check, withdrawal policy, live key-metrics summary, memo lines in historical accounts (domestic / export sales, employee cost, capital subsidy, CWIP, advances), bank name and sign-off on reports, and borrower statements from the Bank Pack (cash flow, funds flow, GST, TDS, BRS, depreciation, MIS).'},{v:'1.1.0',d:APP_DATE,n:'Imports Bank Pack version 2 and shows the borrower\'s annexures (debtors, creditors, stock, fixed assets, loans) for checking.'},{v:'1.0.0',d:'2026-12-09',n:'First release: project cost and means, driver-based projections, three-method working capital, monthly term-loan schedule, DSCR, covenants and EWS, rating, SWOT, CMA Forms I-VI, DPR, Bank Pack import, built-in help, voice and sample cases.'}],
+ changelog:[{v:'1.3.1',d:APP_DATE,n:'Automatic assessment of PC, FBP, LC and BG limits against indicative need, contingent-liabilities note under the balance sheet, and a printable Sanction Terms & Conditions page.'},{v:'1.3.0',d:APP_DATE,n:'Portfolio view of all cases with loan-review checklist, best / base / worst scenarios with break-even chart, backup sharing to Google Drive and installable offline app.'},{v:'1.2.2',d:APP_DATE,n:'DPG limit, total non-fund exposure, working-capital gap and automatic EWS and withdrawal-eligibility status, as in the CMA workbook.'},{v:'1.2.1',d:APP_DATE,n:'Export-finance interest cost and a Year-1 DSCR sensitivity on the Facility tab.'},{v:'1.2.0',d:APP_DATE,n:'Facility, Export & KYC window: MSME category, export finance (PC / FBP), LC / BG limits and fees, KYC and rating metadata, monitoring frequencies, holding-period variance alert, MPBF margin check, withdrawal policy, live key-metrics summary, memo lines in historical accounts (domestic / export sales, employee cost, capital subsidy, CWIP, advances), bank name and sign-off on reports, and borrower statements from the Bank Pack (cash flow, funds flow, GST, TDS, BRS, depreciation, MIS).'},{v:'1.1.0',d:APP_DATE,n:'Imports Bank Pack version 2 and shows the borrower\'s annexures (debtors, creditors, stock, fixed assets, loans) for checking.'},{v:'1.0.0',d:'2026-12-09',n:'First release: project cost and means, driver-based projections, three-method working capital, monthly term-loan schedule, DSCR, covenants and EWS, rating, SWOT, CMA Forms I-VI, DPR, Bank Pack import, built-in help, voice and sample cases.'}],
  getTab:()=>tab,goTab:t=>{tab=t;render()},
  guide:{
  fac:{title:'1b · Facility, Export & KYC — proposal details',intro:'Everything about the facilities beyond the term loan and cash credit: how the borrower is classified, export finance, LC / BG limits and fees, KYC and rating particulars, monitoring settings and the sign-off printed on reports.',
@@ -894,6 +1101,10 @@ window.HELP_CFG={
  {t:'Who made this',k:['developer','author','contact','who','created','made'],a:'Developed by Anil Sharma, Former General Manager, Central Bank of India. Contact: anilrajhor@gmail.com.'}
  ]
 };
+HELP_CFG.guide.scen={title:'Scenarios — best, base and worst case',intro:'Stress the proposal: change sales, raw-material cost, interest rate and debtor days, and see DSCR, profit, current ratio, break-even and rating side by side.',fields:[['Sales change %','Moves the sales path up or down. For a new unit it scales capacity utilisation.','-15'],['Raw material cost','Percentage points added to raw material % of sales in every year.','+2'],['Interest rate','Points added to term-loan and cash-credit interest.','+1.5'],['Debtor days','Days added to or taken from the collection period.','+15'],['Sales fall the loan can absorb','The largest fall in sales after which average DSCR is still 1.25 (or 1.00).','']],tips:['A good proposal keeps average DSCR above 1.0 even in the worst case.','The break-even chart shows how far sales can fall before the unit makes a loss.']};
+HELP_CFG.guide.port={title:'Portfolio & Review',intro:'All your cases in one table with DSCR, rating, early-warning status and review progress, plus a loan-review checklist for the open case.',fields:[['Avg / Min DSCR','Green at 1.25 or more, amber from 1.00, red below 1.00.',''],['EWS (calc.)','Worked out from DSCR, Year-1 current ratio and TOL/ATNW. EWS (set) is the status you chose under Monitoring.',''],['Rating due','Turns red when the review date has passed.',''],['Checklist','Tick each post-sanction review item; the percentage shows in the table. Clear it when you start the next review.','']],tips:['Use the CSV button to send the table to your branch head or auditor.']};
+HELP_CFG.kb.unshift({t:'Portfolio and review',k:['portfolio','all cases','review','checklist','ews','early warning'],a:'Open <b>Portfolio & Review</b> to see every case with DSCR, rating and EWS, sort by weakest first, and tick the loan-review checklist for the open case.'},{t:'Scenarios',k:['scenario','best case','worst case','stress','sensitivity','break even','break-even'],a:'Open <b>10 · Scenarios</b>, set the best and worst shocks, and read the DSCR, profit and break-even for each. The tool also shows how much sales can fall before DSCR drops to 1.25 and 1.00.'},{t:'Backup to Google Drive',k:['drive','google drive','backup','share backup','restore'],a:'Cases, Backup & Import → Back up now. Choose Drive in the share sheet. Restore adds the cases from a backup file without overwriting.'},{t:'Install the app',k:['install','home screen','pwa','offline app'],a:'Open the suite from its web address, then Cases, Backup & Import → Install (Android) or Safari Share → Add to Home Screen (iPhone).'});
+HELP_CFG.kb.unshift({t:'Sanction terms and conditions',k:['terms','conditions','sanction','sanction letter','t&c','covenants','security'],a:'Open <b>9 · CMA & DPR</b> and choose <b>Sanction terms & conditions</b>. Clauses are drafted from the case (facilities, security, covenants, monitoring). Untick or reword any clause, add your own, then Print / Save as PDF. The sanctioning authority must review the draft.'},{t:'Export and LC / BG assessment',k:['export','pc','packing credit','fbp','lc','letter of credit','bg','guarantee','non fund','nfb'],a:'On <b>1b · Facility, Export & KYC</b> enter the basis (export turnover and days, share of purchases through LC, contract value for BG). The app works out the indicative need for PC, FBP, LC and BG, compares it with the requested limit, and flags any excess. LC / BG / DPG show as a contingent-liabilities note under the balance sheet.'});
 
 /* ===== Shared Help / Learn / Ask / Voice / Version module ===== */
 (function(){

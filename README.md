@@ -1,4 +1,6 @@
 # MSME Credit Appraisal, CMA & DPR Suite (Banker edition)
+- **v1.3.1 adds:** automatic assessment of export (PC, FBP) and LC / BG limits against indicative need, contingent-liabilities note, and a printable Sanction Terms & Conditions page.
+- **v1.3.0 adds:** Portfolio & Review (all cases, DSCR / rating / EWS, loan-review checklist, CSV), Scenarios (best / base / worst, break-even chart, sales-fall the loan can absorb), backup sharing to Google Drive, installable offline app.
 
 Offline appraisal workbench for bankers and consultants (amounts in Rs lakhs): project cost and means of
 finance, driver-based projections, working capital (Nayak / Tandon I and II / drawing-power basis),
@@ -16,7 +18,7 @@ Decision-support tool: sanction decisions rest with the competent authority unde
 Developed by Anil Sharma, Former General Manager, Central Bank of India. anilrajhor@gmail.com
 
 ## Publishing (GitHub Pages)
-1. Upload `index.html` and `banker-suite-version.json` to the repository root.
+1. Upload ALL files (`index.html`, `banker-suite-version.json`, `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png`) to the repository root.
 2. Settings -> Pages -> Deploy from branch `main` / root.
 3. New release: replace `index.html`, then raise `version` in `banker-suite-version.json`.
 
