@@ -1,4 +1,6 @@
 # MSME Credit Appraisal, CMA & DPR Suite (Banker edition)
+
+**v1.6.3** – see in-app Help > What is new.
 - **v1.3.1 adds:** automatic assessment of export (PC, FBP) and LC / BG limits against indicative need, contingent-liabilities note, and a printable Sanction Terms & Conditions page.
 - **v1.3.0 adds:** Portfolio & Review (all cases, DSCR / rating / EWS, loan-review checklist, CSV), Scenarios (best / base / worst, break-even chart, sales-fall the loan can absorb), backup sharing to Google Drive, installable offline app.
 
@@ -23,3 +25,6 @@ Developed by Anil Sharma, Former General Manager, Central Bank of India. anilraj
 3. New release: replace `index.html`, then raise `version` in `banker-suite-version.json`.
 
 Try it: Cases and Import -> Choose Bank Pack file -> `sample/Sample_Bank_Pack.json`.
+
+## v1.4.0
+New tools added; see the in-app Help > What is new.

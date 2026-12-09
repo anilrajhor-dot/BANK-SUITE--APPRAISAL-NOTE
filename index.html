@@ -56,7 +56,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:14px}
 <footer>Developed by Anil Sharma, Former General Manager, Central Bank of India. · anilrajhor@gmail.com<br><span id="verFoot"></span><br>Decision-support tool. Figures are model outputs from the inputs entered; sanction decisions rest with the competent authority under the bank's own policy.</footer>
 <script>
 "use strict";
-const APP_VERSION='1.3.1',APP_DATE='2026-12-09';
+const APP_VERSION='1.6.3',APP_DATE='2026-12-09';
 /* ============ BANKER ENGINE (all amounts in Rs. Lakhs) ============ */
 const BENCH_DEFAULT={
  CR:{n:'Current Ratio (CR)',dir:'min',v:{OTH:1.33,MSME1:1,MSME2:1.1}},
@@ -401,7 +401,7 @@ const field=(l,h)=>`<div><label>${l}</label>${h}</div>`;
 let M=null;
 function recompute(){try{M=compute(P)}catch(e){M=null;console.error(e)}}
 /* ============ NAV ============ */
-const TABS=[['prof','1 · Profile & Project'],['fac','1b · Facility, Export & KYC'],['hist','2 · Historical'],['drv','3 · Drivers'],['proj','4 · Statements'],['wc','5 · Working Capital'],['loan','6 · Loan & DSCR'],['cov','7 · Covenants & EWS'],['rate','8 · Rating & SWOT'],['rep','9 · CMA & DPR'],['scen','10 · Scenarios'],['port','Portfolio & Review'],['cases','Cases, Backup & Import']];
+const TABS=[['prof','1 · Profile & Project'],['fac','1b · Facility, Export & KYC'],['hist','2 · Historical'],['drv','3 · Drivers'],['proj','4 · Statements'],['wc','5 · Working Capital'],['loan','6 · Loan & DSCR'],['cov','7 · Covenants & EWS'],['rate','8 · Rating & SWOT'],['rep','9 · CMA & DPR'],['scen','10 · Scenarios'],['mon','11 · Monitor & Cross-check'],['sch','12 · Schemes'],['fi','13 · Financial Intelligence'],['port','Portfolio & Review'],['cases','Cases, Backup & Import']];
 let tab='prof',UI={ps:'op',rep:'cma',histCol:0};
 function renderNav(){$('nav').innerHTML=TABS.map(t=>`<button class="${t[0]===tab?'on':''}" data-tab="${t[0]}">${t[1]}</button>`).join('');
  if(M){const ok=M.maxCF<=0.01&&M.warn.length===0;$('sum').innerHTML=`${esc(P.name)} · Avg DSCR <b>${fx(M.avgDSCR)}</b> · Min DSCR <b>${fx(M.minDSCR)}</b> · Year-1 CR <b>${fx(M.ys[0].cr)}</b> · Model checks: <b>${ok?'✔ clean':'⚠ '+M.warn.length+' warning(s)'}</b>`}}
@@ -498,7 +498,7 @@ function viewDrv(){
 function viewProj(){
  const H=M.hist,Y=M.ys,y0=M.Y[0];
  const hl=H.map((h,i)=>esc(P.histLabels[i].split(' ')[0]+' '+(P.histLabels[i].split(' ')[1]||'')).trim()),yl=Y.map(y=>'Year '+y.y);
- const sub=[['op','Operating statement'],['bs','Balance sheet'],['cf','Cash flow'],['rt','Ratios']];
+ const sub=[['op','Operating statement'],['bs','Balance sheet'],['cf','Cash flow'],['rt','Ratios'],['ins','Ratio insights']];
  let body='';
  if(UI.ps==='op'){
   const hv=(f)=>H.map(h=>f(h)),yv=(f)=>Y.map(f);
@@ -531,6 +531,7 @@ function viewProj(){
    {sec:'ASSETS'},{l:'Net fixed assets',v:g('nb')},{l:'Intangible / preliminary',v:g('intang')},{l:'Other non-current assets',v:g('nca')},{l:'Raw material',v:g('rm')},{l:'Work-in-progress',v:g('wip')},{l:'Finished goods',v:g('fg')},{l:'Receivables',v:g('rec')},{l:'Other current assets',v:g('oca')},{l:'Cash & bank (balancing — see note)',v:g('cash')},{l:'TOTAL ASSETS',v:ta(all),b:1},
    {l:'Difference',v:tot(all).map((x,i)=>ta(all)[i]-x),s:1}];
   body=tbl(head,rows)+contMemo()+`<div class="note">Cash &amp; bank is the balancing figure of the projected balance sheet, and is reconciled independently against the cash-flow statement (see <b>Cash flow</b>). A negative cash balance means the plan has a funding gap — more promoter funds, a larger limit, or better working-capital terms are needed.</div>`;
+ }else if(UI.ps==='ins'){body=insHtml();
  }else if(UI.ps==='cf'){
   const P0=M.Y;const nwc=Y.map((y,i)=>{const p=P0[i];return -(y.rm-p.rm)-(y.wip-p.wip)-(y.fg-p.fg)-(y.rec-p.rec)-(y.oca-p.oca)+(y.cred-p.cred)+(y.ocl-p.ocl)});
   const rows=[{sec:'CASH FROM OPERATIONS'},{l:'Profit after tax',v:Y.map(y=>y.pat)},{l:'Add: depreciation',v:Y.map(y=>y.dep)},{l:'Add: preliminary exp. written off',v:Y.map(y=>y.prelimW)},{l:'(Increase) / decrease in net working capital items',v:nwc},{l:'Net cash from operations',v:Y.map(y=>y.cfo),b:1},
@@ -627,9 +628,9 @@ function viewRate(){
 /* ============ VIEW 9: REPORTS ============ */
 function rhead(t){return `<div class="rtitle">${P.fac&&P.fac.sign.bank?`<small>${esc(P.fac.sign.bank)} ${esc(P.fac.sign.branch||'')}</small><br>`:''}<b>${esc(P.entity.name||'Borrower')}</b>${t}<br><small>${esc(P.entity.constitution)} · ${esc(P.entity.industry.split(' — ')[1]||'')} · ₹ in Lakhs</small></div>`}
 function viewRep(){
- const sub=[['cma','CMA data (Forms I–VI)'],['dpr','Bankable DPR'],['tc','Sanction terms & conditions']];
+ const sub=[['cma','CMA data (Forms I–VI)'],['dpr','Bankable DPR'],['tc','Sanction terms & conditions'],['note','Appraisal note']];
  return `<div class="card noprint"><div class="sub">${sub.map(s=>`<button class="${UI.rep===s[0]?'on':''}" data-act="rep" data-arg="${s[0]}">${s[1]}</button>`).join('')}</div><button class="btn gold" data-act="print">Print / Save as PDF</button>
- <p style="font-size:12.5px;color:#5d6785">On iPhone use Print → pinch-out on the preview → Share → Save to Files. On a computer choose "Save as PDF" and landscape.</p></div>${UI.rep==='cma'?repCMA():UI.rep==='tc'?repTC():repDPR()}`;
+ <p style="font-size:12.5px;color:#5d6785">On iPhone use Print → pinch-out on the preview → Share → Save to Files. On a computer choose "Save as PDF" and landscape.</p></div>${UI.rep==='cma'?repCMA():UI.rep==='tc'?repTC():UI.rep==='note'?repNote():repDPR()}`;
 }
 function repCMA(){
  const H=M.hist,Y=M.ys,y0=M.Y[0],hl=H.map((h,i)=>esc(P.histLabels[i])),yl=Y.map(y=>'Proj. Yr '+y.y);
@@ -689,7 +690,7 @@ function viewCases(){
  <label class="btn" style="display:inline-block">Choose Bank Pack file<input type="file" accept=".json" style="display:none" onchange="ACT.impPack(this)"></label>
  <div class="note">Accepts Bank Pack versions 1 and 2; version 2 also brings the borrower's annexures for checking. The pack fills the operating statement, balance sheet and the borrower's drawing-power statement for the chosen column, converting rupees to lakhs. Case type is switched from Greenfield to Existing if needed. Review the figures — the pack reflects the books as the borrower keeps them. If the borrower's books cover a part-year, annualise before relying on the projections.</div></div>`+annexCard()+bakCard();
 }
-const VIEW={prof:viewProf,fac:viewFac,hist:viewHist,drv:viewDrv,proj:viewProj,wc:viewWC,loan:viewLoan,cov:viewCov,rate:viewRate,rep:viewRep,scen:viewScen,port:viewPort,cases:viewCases};
+const VIEW={prof:viewProf,fac:viewFac,hist:viewHist,drv:viewDrv,proj:viewProj,wc:viewWC,loan:viewLoan,cov:viewCov,rate:viewRate,rep:viewRep,scen:viewScen,mon:viewMon,sch:viewSch,fi:viewFI,port:viewPort,cases:viewCases};
 /* ============ ACTIONS ============ */
 const ACT={
  tour(){HELP.open('tour')},
@@ -1008,11 +1009,567 @@ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();win
 window.addEventListener('appinstalled',function(){window.__bip=null})})();
 
 
+/* ===== shared file helpers: read CSV / TSV / Excel (.xlsx) offline; write CSV and .xlsx ===== */
+const FX={
+ unx:s=>s.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&#(\d+);/g,(m,d)=>String.fromCharCode(+d)).replace(/&amp;/g,'&'),
+ async inflate(u8){const ds=new DecompressionStream('deflate-raw');const w=ds.writable.getWriter();w.write(u8);w.close();return new Uint8Array(await new Response(ds.readable).arrayBuffer())},
+ unzip(buf){const u=new Uint8Array(buf),dv=new DataView(buf);let e=-1;for(let i=u.length-22;i>=Math.max(0,u.length-66000);i--)if(dv.getUint32(i,true)===0x06054b50){e=i;break}
+  if(e<0)throw new Error('This is not a valid .xlsx file');const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const out={};
+  for(let k=0;k<n;k++){if(dv.getUint32(p,true)!==0x02014b50)break;const meth=dv.getUint16(p+10,true),csz=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),el=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true);
+   const name=new TextDecoder().decode(u.subarray(p+46,p+46+nl));p+=46+nl+el+cl;const ds=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true);out[name]={meth,raw:u.subarray(ds,ds+csz)}}
+  return out},
+ async get(z,n){const f=z[n];if(!f)return null;return new TextDecoder().decode(f.meth===0?f.raw:await FX.inflate(f.raw))},
+ col(r){let n=0;for(const ch of r.replace(/[^A-Z]/gi,'').toUpperCase())n=n*26+ch.charCodeAt(0)-64;return n-1},
+ async xlsx(buf){
+  const z=FX.unzip(buf),ss=[],sx=await FX.get(z,'xl/sharedStrings.xml');
+  if(sx)(sx.match(/<si>[\s\S]*?<\/si>|<si\/>/g)||[]).forEach(s=>ss.push(FX.unx(((s.replace(/<rPh[\s\S]*?<\/rPh>/g,'')).match(/<t[^>]*>[\s\S]*?<\/t>/g)||[]).map(t=>t.replace(/<[^>]+>/g,'')).join(''))));
+  const st=await FX.get(z,'xl/styles.xml'),fm={};
+  if(st){(st.match(/<numFmt [^>]*>/g)||[]).forEach(t=>{const i=t.match(/numFmtId="(\d+)"/),c=t.match(/formatCode="([^"]*)"/);if(i&&c)fm[i[1]]=c[1]})}
+  const xfs=[];if(st){const cx=(st.match(/<cellXfs[\s\S]*?<\/cellXfs>/)||[''])[0];(cx.match(/<xf [^>]*>/g)||[]).forEach(t=>{const m=t.match(/numFmtId="(\d+)"/);xfs.push(m?+m[1]:0)})}
+  const isD=s=>{const id=xfs[s];if(id===undefined)return false;if((id>=14&&id<=22)||(id>=45&&id<=47))return true;const c=fm[id];if(!c)return false;const q=c.replace(/"[^"]*"/g,'').replace(/\[[^\]]*\]/g,'').replace(/\\./g,'');return /[dy]/i.test(q)&&!/^general/i.test(q)};
+  let path='xl/worksheets/sheet1.xml';const wb=await FX.get(z,'xl/workbook.xml'),rl=await FX.get(z,'xl/_rels/workbook.xml.rels');
+  if(wb&&rl){const m=wb.match(/<sheet [^>]*r:id="([^"]+)"/);if(m){const t=(rl.match(new RegExp('<Relationship [^>]*Id="'+m[1]+'"[^>]*>'))||[''])[0].match(/Target="([^"]+)"/);if(t)path=t[1].replace(/^\//,'');if(t&&!/^xl\//.test(path))path='xl/'+path}}
+  const sh=await FX.get(z,path);if(!sh)throw new Error('The first sheet could not be read');
+  const rows=[];(sh.match(/<row[ >][\s\S]*?<\/row>/g)||[]).forEach(r=>{const out=[];(r.match(/<c [^>]*?(?:\/>|>[\s\S]*?<\/c>)/g)||[]).forEach(c=>{
+   const a=c.match(/ r="([A-Z]+)\d+"/),t=(c.match(/ t="(\w+)"/)||[])[1],s=(c.match(/ s="(\d+)"/)||[])[1],v=(c.match(/<v>([\s\S]*?)<\/v>/)||[])[1];let val='';
+   if(t==='s')val=ss[+v]||'';else if(t==='inlineStr')val=FX.unx((c.match(/<t[^>]*>[\s\S]*?<\/t>/g)||[]).map(x=>x.replace(/<[^>]+>/g,'')).join(''));else if(v!==undefined){val=FX.unx(v);if(t!=='str'&&t!=='b'&&t!=='e'&&isFinite(+val)&&s!==undefined&&isD(+s)&&+val>20000&&+val<80000)val=new Date(Date.UTC(1899,11,30)+(+val)*864e5).toISOString().slice(0,10)}
+   if(a)out[FX.col(a[1])]=val});for(let i=0;i<out.length;i++)if(out[i]===undefined)out[i]='';if(out.some(x=>String(x).trim()!==''))rows.push(out)});
+  return rows},
+ split(line,d){const o=[];let cur='',q=false;for(let i=0;i<line.length;i++){const ch=line[i];if(ch==='"'){if(q&&line[i+1]==='"'){cur+='"';i++}else q=!q}else if(ch===d&&!q){o.push(cur);cur=''}else cur+=ch}o.push(cur);return o.map(x=>x.trim())},
+ csv(text){text=text.replace(/^﻿/,'');const lines=text.split(/\r?\n/).filter(l=>l.trim());if(!lines.length)return [];
+  const cnt=c=>lines.filter(l=>l.includes(c)).length;const d=cnt('\t')>=lines.length/2?'\t':cnt(';')>cnt(',')&&cnt(';')>=lines.length/2?';':cnt('|')>=lines.length/2&&!cnt(',')?'|':',';return lines.map(l=>FX.split(l,d))},
+ /* file -> {rows, text}; text is tab-separated so existing parsers keep working */
+ async read(file){
+  const head=new Uint8Array(await file.slice(0,4).arrayBuffer());let rows;
+  if(head[0]===0x50&&head[1]===0x4b)rows=await FX.xlsx(await file.arrayBuffer());
+  else if(head[0]===0xD0&&head[1]===0xCF)throw new Error('This is an old .xls file. Open it in Excel and use Save As → .xlsx or .csv, then choose it again.');
+  else rows=FX.csv(await file.text());
+  if(!rows.length)throw new Error('The file is empty');
+  return {rows,text:rows.map(r=>r.map(c=>String(c).replace(/[\t\r\n]+/g,' ')).join('\t')).join('\n')}},
+ csvOut(rows){return '﻿'+rows.map(r=>r.map(c=>{c=c==null?'':String(c);return /[",\n\r]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(',')).join('\r\n')},
+ crc(u8){if(!FX._t){FX._t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;FX._t[n]=c>>>0}}let c=0xFFFFFFFF;for(let i=0;i<u8.length;i++)c=FX._t[(c^u8[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0},
+ colL(i){let s='';i++;while(i>0){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s},
+ esc:s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,''),
+ /* sheets: [{name, rows:[[...]]}] -> Blob (.xlsx, stored without compression) */
+ make(sheets){const enc=new TextEncoder(),files=[];const add=(n,t)=>files.push({n,d:enc.encode(t)});
+  const names=sheets.map((s,i)=>(s.name||'Sheet'+(i+1)).replace(/[\[\]:*?\/\\]/g,' ').slice(0,31));
+  add('[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'+sheets.map((s,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')+'</Types>');
+  add('_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>');
+  add('xl/workbook.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'+names.map((n,i)=>`<sheet name="${FX.esc(n)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')+'</sheets></workbook>');
+  add('xl/_rels/workbook.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+sheets.map((s,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')+'</Relationships>');
+  sheets.forEach((s,i)=>add(`xl/worksheets/sheet${i+1}.xml`,'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>'+s.rows.map((r,ri)=>`<row r="${ri+1}">`+r.map((c,ci)=>{const ref=FX.colL(ci)+(ri+1);if(c===null||c===undefined||c==='')return '';return typeof c==='number'&&isFinite(c)?`<c r="${ref}"><v>${c}</v></c>`:`<c r="${ref}" t="inlineStr"><is><t xml:space="preserve">${FX.esc(c)}</t></is></c>`}).join('')+'</row>').join('')+'</sheetData></worksheet>'));
+  const parts=[],cd=[];let off=0;const u16=v=>[v&255,v>>8&255],u32=v=>[v&255,v>>8&255,v>>16&255,v>>>24&255];
+  files.forEach(f=>{const nm=enc.encode(f.n),crc=FX.crc(f.d);const lh=new Uint8Array([0x50,0x4b,3,4,20,0,0,0,0,0,0,0,0,0,...u32(crc),...u32(f.d.length),...u32(f.d.length),...u16(nm.length),0,0]);parts.push(lh,nm,f.d);
+   cd.push(new Uint8Array([0x50,0x4b,1,2,20,0,20,0,0,0,0,0,0,0,0,0,...u32(crc),...u32(f.d.length),...u32(f.d.length),...u16(nm.length),0,0,0,0,0,0,0,0,0,0,0,0,...u32(off)]),nm);off+=lh.length+nm.length+f.d.length});
+  const cds=cd.reduce((a,b)=>a+b.length,0);parts.push(...cd,new Uint8Array([0x50,0x4b,5,6,0,0,0,0,...u16(files.length),...u16(files.length),...u32(cds),...u32(off),0,0]));
+  return new Blob(parts,{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})},
+ save(name,blobOrText,type){const b=blobOrText instanceof Blob?blobOrText:new Blob([blobOrText],{type:type||'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+};
+
+FX.SAMPLES={
+ tb:{name:'Sample_Trial_Balance',rows:[["Particulars", "Debit", "Credit"], ["Capital Account", "", 420000.0], ["Reserves & Surplus", "", 500000.0], ["Term Loan - SBI", "", 1500000.0], ["Cash Credit - SBI", "", 1800000.0], ["Unsecured Loan from Promoter", "", 300000.0], ["Sundry Creditors", "", 900000.0], ["Outstanding Expenses", "", 120000.0], ["GST Payable", "", 60000.0], ["Sales - Domestic", "", 12000000.0], ["Interest Received", "", 40000.0], ["Plant & Machinery", 3800000.0, ""], ["Furniture & Fixtures", 150000.0, ""], ["Sundry Debtors", 1900000.0, ""], ["Advances to Suppliers", 200000.0, ""], ["Security Deposit Paid", 100000.0, ""], ["Cash in Hand", 50000.0, ""], ["HDFC Bank A/c", 250000.0, ""], ["Purchase of Raw Material", 7000000.0, ""], ["Opening Stock", 900000.0, ""], ["Wages", 900000.0, ""], ["Electricity Charges", 400000.0, ""], ["Factory Expenses", 250000.0, ""], ["Office & Admin Expenses", 800000.0, ""], ["Depreciation", 400000.0, ""], ["Interest on Term Loan", 190000.0, ""], ["Interest on Cash Credit", 230000.0, ""], ["Provision for Income Tax", 120000.0, ""], ["Raw Material Stock (closing)", 600000.0, ""], ["Finished Goods - Closing Stock", 800000.0, ""]]},
+ stmt:{name:'Sample_Bank_Statement',rows:[["Date", "Narration", "Debit", "Credit", "Balance"], ["01/10/2026", "NEFT-ABC INDUSTRIES", "", 250000.0, 670000.0], ["03/10/2026", "CHQ 004512 TO STEEL TRADERS", 180000.0, "", 490000.0], ["05/10/2026", "TERM LOAN EMI SBI", 23072.0, "", 466928.0], ["06/10/2026", "RTGS-NORTHERN AGRO", "", 420000.0, 886928.0], ["09/10/2026", "SALARY OCT", 160000.0, "", 726928.0], ["12/10/2026", "UPI-RAMESH TRADERS", "", 38500.0, 765428.0], ["14/10/2026", "CHQ RETURN UNPAID 004398 - INSUFFICIENT FUNDS", "", 95000.0, 860428.0], ["15/10/2026", "CHQ RETURN CHARGES", 590.0, "", 859838.0], ["18/10/2026", "NEFT-GUPTA HARDWARE", "", 100000.0, 959838.0], ["22/10/2026", "ELECTRICITY BILL", 64000.0, "", 895838.0], ["25/10/2026", "CASH DEPOSIT", "", 150000.0, 1045838.0], ["28/10/2026", "GST PAYMENT", 54000.0, "", 991838.0], ["02/11/2026", "NEFT-ABC INDUSTRIES", "", 300000.0, 1291838.0], ["04/11/2026", "CHQ 004530 TO RM SUPPLIER", 210000.0, "", 1081838.0], ["05/11/2026", "TERM LOAN EMI SBI", 23072.0, "", 1058766.0], ["09/11/2026", "RTGS-NORTHERN AGRO", "", 500000.0, 1558766.0], ["13/11/2026", "SALARY NOV", 162000.0, "", 1396766.0], ["16/11/2026", "UPI-SHARMA STORES", "", 47200.0, 1443966.0], ["19/11/2026", "CASH DEPOSIT", "", 200000.0, 1643966.0], ["21/11/2026", "ELECTRICITY BILL", 58000.0, "", 1585966.0], ["25/11/2026", "NEFT-PATEL AGENCIES", "", 125000.0, 1710966.0], ["27/11/2026", "GST PAYMENT", 49000.0, "", 1661966.0], ["02/12/2026", "TERM LOAN EMI SBI", 23072.0, "", 1638894.0], ["05/12/2026", "RTGS-NORTHERN AGRO", "", 350000.0, 1988894.0], ["07/12/2026", "CHQ 004561 TO STEEL TRADERS", 240000.0, "", 1748894.0], ["09/12/2026", "CHQ RETURN UNPAID 004470 - FUNDS INSUFFICIENT", "", 60000.0, 1808894.0], ["11/12/2026", "SALARY DEC", 165000.0, "", 1643894.0], ["14/12/2026", "UPI-KUMAR WHOLESALE", "", 41800.0, 1685694.0], ["19/12/2026", "NEFT-ABC INDUSTRIES", "", 275000.0, 1960694.0]]},
+ contacts:{name:'Sample_Contacts',rows:[['Code','Name','Mobile','Email'],['2303','Gupta Hardware Stores','9876543210','accounts@guptahardware.example'],['','Ramesh Traders','9812345678','ramesh@example.com'],['1402','Steel Traders','','steel@example.com']]},
+ mstmt:{name:'Sample_Bank_Statement',rows:[['Date','Narration','Withdrawal','Deposit','Balance'],['03/12/2026','NEFT-CUSTOMER PAYMENT','',50000,''],['05/12/2026','CHQ 004512 TO SUPPLIER',25000,'',''],['06/12/2026','BANK CHARGES',590,'',''],['08/12/2026','INTEREST CREDIT','',1200,'']]}
+};
+FX.sample=function(k,f){const s=FX.SAMPLES[k];if(f==='xlsx')FX.save(s.name+'.xlsx',FX.make([{name:'Sheet1',rows:s.rows}]));else FX.save(s.name+'.csv',FX.csvOut(s.rows))};
+FX.sbtn=function(k){return `<div style="margin:6px 0"><small>Not sure of the format? Download a sample, replace the figures with yours and upload it:</small> <button class="btn sm alt" onclick="FX.sample('${k}','xlsx')">Sample Excel</button> <button class="btn sm alt" onclick="FX.sample('${k}','csv')">Sample CSV</button></div>`};
+/* ===== Government scheme finder (shared by both apps). Amounts in ₹ lakh. Editable defaults — verify with current guidelines. ===== */
+const SCH_PAR={pmegpMfg:50,pmegpSvc:20,mudra:20,suiMin:10,suiMax:100,cgMax:500,fmeCap:10};
+const SCH_CATS=['General','SC','ST','OBC','Minority','Ex-servicemen','Physically handicapped'];
+function schemeEval(i){
+ const R=[],cost=+i.cost||0,loan=+i.loan||0,sp=i.cat!=='General'||!!i.women;
+ const fm=v=>(Math.round(v*100)/100).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+ const add=(n,st,why,ben,sub)=>R.push({n,st,why,ben:ben||'',sub:sub||0});
+ const cap=i.act==='Manufacturing'?SCH_PAR.pmegpMfg:SCH_PAR.pmegpSvc;
+ if(i.act==='Trading')add('PMEGP','Not eligible','Trading activity is not covered.');
+ else if(!i.newUnit)add('PMEGP','Not eligible','Only new units qualify (not units already running or already subsidised).');
+ else if(cost>cap)add('PMEGP','Not eligible','Project cost is above the scheme ceiling for this activity (₹ '+cap+' lakh).');
+ else if(cost<=0)add('PMEGP','Possibly','Enter the project cost to see the subsidy.');
+ else{const pct=sp?(i.area==='Rural'?35:25):(i.area==='Rural'?25:15);add('PMEGP','Eligible','New manufacturing / service unit within the cost ceiling; promoter must be 18+ and have the required education for larger projects.','Margin-money subsidy about ₹ '+fm(cost*pct/100)+' lakh ('+pct+'%); own contribution '+(sp?5:10)+'% (₹ '+fm(cost*(sp?5:10)/100)+' lakh)',cost*pct/100)}
+ const tier=loan<=0.5?'Shishu':loan<=5?'Kishor':loan<=10?'Tarun':'Tarun Plus';
+ if(loan<=0)add('MUDRA (PMMY)','Possibly','Enter the loan needed to see the category.');
+ else if(loan<=SCH_PAR.mudra)add('MUDRA (PMMY)','Eligible','Non-farm income-generating activity, including trading and services.','Category '+tier+'; loan up to ₹ '+SCH_PAR.mudra+' lakh; no collateral for loans under the scheme');
+ else add('MUDRA (PMMY)','Not eligible','Loan needed is above ₹ '+SCH_PAR.mudra+' lakh.');
+ if(loan<=0)add('CGTMSE (collateral-free cover)','Possibly','Enter the loan needed.');
+ else if(loan<=SCH_PAR.cgMax)add('CGTMSE (collateral-free cover)','Eligible','Micro and small units can get credit without collateral or a third-party guarantee.','Guarantee cover 75% (higher for women / micro units); one-time fee and yearly fee payable');
+ else add('CGTMSE (collateral-free cover)','Possibly','Cover is limited to ₹ '+SCH_PAR.cgMax+' lakh; the rest needs collateral.');
+ const sui=(i.cat==='SC'||i.cat==='ST'||i.women);
+ if(!sui)add('Stand-Up India','Not eligible','For SC / ST and women entrepreneurs only.');
+ else if(!i.newUnit)add('Stand-Up India','Not eligible','Only new (greenfield) units qualify.');
+ else if(loan>0&&(loan<SCH_PAR.suiMin||loan>SCH_PAR.suiMax))add('Stand-Up India','Not eligible','Loan must be between ₹ '+SCH_PAR.suiMin+' lakh and ₹ '+SCH_PAR.suiMax+' lakh.');
+ else add('Stand-Up India','Eligible','New unit by an SC / ST or woman entrepreneur in manufacturing, services or trading.','Composite loan of ₹ '+SCH_PAR.suiMin+' lakh to ₹ '+SCH_PAR.suiMax+' lakh; at least one such borrower per bank branch');
+ if(i.food)add('PM FME (food processing)','Possibly','For micro food-processing units (existing units upgrading, and new ones in the same cluster).','Credit-linked subsidy about 35% of cost, up to ₹ '+SCH_PAR.fmeCap+' lakh'+(cost>0?' (about ₹ '+fm(Math.min(cost*.35,SCH_PAR.fmeCap))+' lakh)':''));
+ if(i.shg)add('DAY-NRLM / SHG bank linkage','Possibly','Members of a self-help group can borrow through the SHG, village organisation or cluster federation, and enterprises can get support under the mission.','Interest subvention and community funds vary by state — ask the block mission office');
+ add('State MSME policy','Possibly','Most states give capital subsidy, interest subvention, stamp-duty or power concessions to new units.','Check your state industries department / DIC');
+ return R}
+/* ===== v1.4 BANKER: monitoring vs projections, cross-check, statement analyser, schemes, appraisal note ===== */
+const MN={sub:'trk'};
+const SC14={cat:'General',women:false,area:'Urban',shg:false,food:false};
+const daysB=(a,b)=>Math.round((Date.UTC(...b.split('-').map((x,i)=>i===1?+x-1:+x))-Date.UTC(...a.split('-').map((x,i)=>i===1?+x-1:+x)))/864e5);
+const L5=v=>v/1e5;
+/* ---- tracking snapshots ---- */
+function trackFromPack(d){
+ const o=d.opStmt,b=d.balanceSheet,from=d.period.from,to=d.period.asOf||d.period.to,mo=Math.min(12,Math.max(1,daysB(from,to)/30.4375));
+ const gm=d.annexures&&d.annexures.gstSummary,gstT=gm?gm.months.reduce((a,m)=>a+(m.outT||0),0):null;
+ const ca=b.rm+b.wip+b.fg+b.receivables+b.otherCA+b.cash,cl=b.cc+b.creditors+b.otherCL+b.tlCurrent;
+ return {id:Date.now(),label:'Up to '+to,from,to,mo,sales:L5(o.sales),gp:L5(o.grossProfit),pat:L5(o.pat),int:L5(o.interest),dep:L5(o.depreciation),rec:L5(b.receivables),stk:L5(b.rm+b.wip+b.fg),cash:L5(b.cash),tl:L5(b.tl),cc:L5(b.cc),cr:cl>0?ca/cl:NaN,tolAtnw:d.ratios&&d.ratios.tolAtnw,gstT:gstT==null?null:L5(gstT),ag:d.drawingPower&&d.drawingPower.debtorsAgeing||null,ent:d.entity.name}}
+function trackCompare(s){
+ const y=M.ys[0],f=Math.min(1,s.mo/12),tol=n0(P.fac.mon.holdVarPct)||10,rows=[];
+ const flow=(n,act,proj,low)=>{const v=proj>0?(act-proj)/proj*100:NaN;rows.push({n,act,proj,v,bad:low?v<-tol:v>tol,type:low?'Shortfall':'Higher than projected'})};
+ flow('Sales (period to date)',s.sales,y.sales*f,true);flow('Gross profit',s.gp,y.gp*f,true);flow('Profit after tax',s.pat,y.pat*f,true);flow('Interest paid',s.int,y.fin*f,false);
+ flow('Receivables (level)',s.rec,y.rec,false);flow('Stock (level)',s.stk,y.rm+y.wip+y.fg,false);
+ const dsc=(s.int+0)>=0?(s.pat+s.dep+s.int)/Math.max(1e-9,s.int+y.tlPrinc*f):NaN;
+ rows.push({n:'DSCR (period, estimated)',act:dsc,proj:y.dscr,v:y.dscr>0?(dsc-y.dscr)/y.dscr*100:NaN,bad:dsc<1,type:'Below 1.00',ratio:1});
+ rows.push({n:'Current ratio',act:s.cr,proj:y.cr,v:y.cr>0?(s.cr-y.cr)/y.cr*100:NaN,bad:s.cr<y.cr*(1-tol/100),type:'Lower than projected',ratio:1});
+ rows.push({n:'Sales run-rate (annualised)',act:s.sales/Math.max(.25,s.mo)*12,proj:y.sales,v:y.sales>0?(s.sales/Math.max(.25,s.mo)*12-y.sales)/y.sales*100:NaN,bad:s.sales/Math.max(.25,s.mo)*12<y.sales*(1-tol/100),type:'Shortfall'});
+ return rows}
+function viewMon(){
+ const nav=`<div class="sub noprint">${[['trk','Actual vs projected'],['xc','Cross-check'],['stm','Bank statement analyser']].map(x=>`<button class="${MN.sub===x[0]?'on':''}" data-act="monGo" data-arg="${x[0]}">${x[1]}</button>`).join('')}</div>`;
+ return nav+({trk:monTrack,xc:monCross,stm:monStmt}[MN.sub]||monTrack)()}
+function monTrack(){
+ P.track=P.track||[];const T=P.track,s=T[T.length-1],rows=s?trackCompare(s):[];
+ const fm=(r,v)=>!isFinite(v)?'-':r.ratio?fx(v):fmt(v),bad=rows.filter(r=>r.bad);
+ return `<div class="card"><h2>Monitoring — actual vs projected</h2><p>Add the borrower's latest Bank Pack from MSME Books. The app compares the period's actuals with the first projected year and flags shortfalls. Amounts in ₹ Lakhs.</p>
+ <label class="btn" style="display:inline-block">+ Add Bank Pack snapshot<input type="file" accept=".json" style="display:none" onchange="ACT.trkAdd(this)"></label></div>
+ ${s?`<div class="card"><h2>${esc(s.label)} — ${s.mo.toFixed(1)} months of the year</h2>${bad.length?`<div class="note bad">⚠ ${bad.length} item(s) off track: ${bad.map(r=>esc(r.n)).join(', ')}</div>`:'<div class="note">All tracked items are within the tolerance of '+(n0(P.fac.mon.holdVarPct)||10)+'%.</div>'}
+ <div class="tw"><table><tr><th>Item</th><th class="n">Actual</th><th class="n">Projected</th><th class="n">Variance %</th><th>Status</th></tr>${rows.map(r=>`<tr><td>${r.n}</td><td class="n">${fm(r,r.act)}</td><td class="n">${fm(r,r.proj)}</td><td class="n ${r.bad?'c-bad':'c-ok'}">${isFinite(r.v)?r.v.toFixed(1):'-'}</td><td class="${r.bad?'c-bad':'c-ok'}">${r.bad?r.type:'On track'}</td></tr>`).join('')}</table></div>
+ <div class="note">Projected flows are the first projected year × the share of the year elapsed; receivables and stock are compared at their year-end level. Set the tolerance under Monitoring on 1b (holding variance %). A part-period pack is not audited — treat the status as a pointer for follow-up.</div></div>
+ <div class="card"><h2>Trend across snapshots</h2><div class="tw"><table><tr><th>Snapshot</th><th class="n">Sales</th><th class="n">PAT</th><th class="n">Margin %</th><th class="n">Receivables</th><th class="n">Current ratio</th><th></th></tr>${T.map(x=>`<tr><td>${esc(x.label)}</td><td class="n">${fmt(x.sales)}</td><td class="n">${fmt(x.pat)}</td><td class="n">${x.sales>0?(x.pat/x.sales*100).toFixed(1):'-'}</td><td class="n">${fmt(x.rec)}</td><td class="n">${fx(x.cr)}</td><td><button class="btn sm red" data-act="trkDel" data-arg="${x.id}">✕</button></td></tr>`).join('')}</table></div></div>`:'<div class="card">No snapshots yet.</div>'}`}
+/* ---- bank statement ---- */
+function splitCSV(line,d){const out=[];let cur='',q=false;for(const ch of line){if(ch==='"')q=!q;else if(ch===d&&!q){out.push(cur);cur=''}else cur+=ch}out.push(cur);return out.map(x=>x.trim())}
+function pDate(s){s=String(s).trim();let m;
+ if(m=s.match(/^(\d{4})-(\d{2})-(\d{2})/))return m[0];
+ if(m=s.match(/^(\d{1,2})[\/\-. ](\d{1,2})[\/\-. ](\d{2,4})/)){let y=+m[3];if(y<100)y+=2000;return y+'-'+('0'+m[2]).slice(-2)+'-'+('0'+m[1]).slice(-2)}
+ if(m=s.match(/^(\d{1,2})[\- ]([A-Za-z]{3})[A-Za-z]*[\- ,]+(\d{2,4})/)){const mo='jan feb mar apr may jun jul aug sep oct nov dec'.split(' ').indexOf(m[2].toLowerCase())+1;if(mo){let y=+m[3];if(y<100)y+=2000;return y+'-'+('0'+mo).slice(-2)+'-'+('0'+m[1]).slice(-2)}}return ''}
+const pNum=s=>{const t=String(s||'').replace(/[,₹\s]/g,'').replace(/(cr|dr)$/i,'');const v=parseFloat(t);return isFinite(v)?v:0};
+function parseStmt(text){
+ const lines=text.split(/\r?\n/).filter(l=>l.trim());if(lines.length<3)return null;
+ const dl=lines.filter(l=>l.includes('\t')).length>=lines.length/2?'\t':[',',';','|'].map(x=>[x,lines.slice(0,15).reduce((a,l)=>a+l.split(x).length,0)]).sort((a,b)=>b[1]-a[1])[0][0];
+ const hi=lines.findIndex(l=>/date/i.test(l)&&/(credit|deposit|\bcr\b|amount)/i.test(l));if(hi<0)return null;
+ const H=splitCSV(lines[hi],dl).map(x=>x.toLowerCase()),ix=re=>H.findIndex(h=>re.test(h));
+ const iD=ix(/date/),iN=ix(/narr|desc|particular|remark|detail/),iDr=ix(/debit|withdraw|\bdr\b/),iCr=ix(/credit|deposit|\bcr\b/),iB=ix(/balance|\bbal\b/),iA=ix(/^amount/);
+ const mon={},bounce=[];let cr=0,dr=0,n=0,rc=0,rcN=0,dmin='9999',dmax='0000',big=0;
+ for(let k=hi+1;k<lines.length;k++){const c=splitCSV(lines[k],dl),d=pDate(c[iD]||'');if(!d)continue;
+  let a=iCr>=0?pNum(c[iCr]):0,b=iDr>=0?pNum(c[iDr]):0;if(iCr<0&&iDr<0&&iA>=0){const v=pNum(c[iA]);if(/dr/i.test(c[iA]||'')||v<0)b=Math.abs(v);else a=Math.abs(v)}
+  const t=iN>=0?c[iN]:'',bal=iB>=0?pNum(c[iB]):NaN,ym=d.slice(0,7);
+  const m=mon[ym]=mon[ym]||{m:ym,cr:0,dr:0,n:0,bs:0,bn:0};m.cr+=a;m.dr+=b;m.n++;if(isFinite(bal)&&iB>=0){m.bs+=bal;m.bn++}
+  cr+=a;dr+=b;n++;if(d<dmin)dmin=d;if(d>dmax)dmax=d;
+  if(a>0){if(a>=50000&&a%10000===0){rc+=a;rcN++}if(a>big)big=a}
+  if(/(return|rtn|bounce|dishon|insufficient|chq ret|chq\.? ret|nach ret|ecs ret|unpaid|inward ret)/i.test(t)&&(a>0||b>0))bounce.push({d,amt:a||b,t:t.slice(0,60)})}
+ if(!n)return null;const ms=Object.values(mon).sort((x,y)=>x.m<y.m?-1:1);ms.forEach(m=>m.avg=m.bn?m.bs/m.bn:NaN);
+ const av=ms.filter(m=>isFinite(m.avg));
+ return {from:dmin,to:dmax,months:ms,n,cr,dr,abb:av.length?av.reduce((a,m)=>a+m.avg,0)/av.length:NaN,bounce,roundShare:cr>0?rc/cr:0,roundN:rcN,big,span:Math.max(1,daysB(dmin,dmax)/30.4375)}}
+function monStmt(){
+ const s=P.stmt,tx=MN.txt||'';
+ const sm=s?`<div class="card"><h2>Result — ${esc(s.from)} to ${esc(s.to)} (${s.span.toFixed(1)} months, ${s.n} entries)</h2><div class="grid"><div class="kpi"><span>Total credits ₹ L</span><b>${fmt(L5(s.cr))}</b></div><div class="kpi"><span>Total debits ₹ L</span><b>${fmt(L5(s.dr))}</b></div><div class="kpi"><span>Average monthly credits ₹ L</span><b>${fmt(L5(s.cr)/s.span)}</b></div><div class="kpi"><span>Average balance ₹ L</span><b>${isFinite(s.abb)?fmt(L5(s.abb)):'n/a'}</b></div><div class="kpi"><span>Cheque / ECS returns</span><b class="${s.bounce.length>2?'bad':''}">${s.bounce.length}</b></div><div class="kpi"><span>Round-figure credits (≥ ₹ 50,000, multiples of ₹ 10,000)</span><b>${(s.roundShare*100).toFixed(0)}%</b></div></div>
+ <div class="tw"><table><tr><th>Month</th><th class="n">Credits ₹</th><th class="n">Debits ₹</th><th class="n">Entries</th><th class="n">Average balance ₹</th></tr>${s.months.map(m=>`<tr><td>${m.m}</td><td class="n">${fmt(m.cr)}</td><td class="n">${fmt(m.dr)}</td><td class="n">${m.n}</td><td class="n">${isFinite(m.avg)?fmt(m.avg):'-'}</td></tr>`).join('')}</table></div>
+ ${s.bounce.length?`<h3>Returned items</h3><ul>${s.bounce.slice(0,12).map(b=>`<li>${esc(b.d)} · ₹ ${fmt(b.amt)} · ${esc(b.t)}</li>`).join('')}</ul>`:''}
+ <div class="note">Average balance is the mean of the balances shown on each entry of the month — an approximation of the daily average. Use the Cross-check tab to compare these credits with the books and GST.</div></div>`:'';
+ return `<div class="card"><h2>Bank statement analyser</h2><p>Upload the borrower's statement as an Excel (.xlsx) or CSV file from net-banking, or paste the rows. It needs columns for date, narration, debit, credit and balance. Nothing leaves your phone.</p>
+ <label class="btn" style="display:inline-block">Choose Excel / CSV file<input type="file" accept=".xlsx,.csv,.txt,.tsv" style="display:none" onchange="ACT.stmFile(this)"></label>
+ ${FX.sbtn('stmt')}<textarea rows="4" style="width:100%;margin-top:8px" placeholder="…or paste statement rows here" oninput="MN.txt=this.value">${esc(tx)}</textarea><button class="btn alt" data-act="stmRun">Analyse pasted rows</button> ${s?'<button class="btn sm red" data-act="stmClear">Clear result</button>':''}</div>${sm}`}
+/* ---- cross-check ---- */
+function xcheck(){
+ P.xc=P.xc||{gst:'',bank:''};const T=P.track||[],s=T[T.length-1],st=P.stmt,f=[],info=[];
+ const hl=M.hist.length?M.hist[M.hist.length-1].op.sales:0;
+ const books=s?s.sales:hl,bm=s?Math.max(.25,s.mo):12,bookMo=books/bm;
+ const gst=P.xc.gst!==''?+P.xc.gst:(s&&s.gstT!=null?s.gstT:null);
+ const bank=P.xc.bank!==''?+P.xc.bank:(st?L5(st.cr)/st.span*bm:null);
+ if(gst!=null&&books>0){const d=(gst-books)/books*100;info.push(['GST outward turnover vs books sales',gst,books,d]);if(Math.abs(d)>5)f.push(`GST turnover differs from books sales by ${d.toFixed(1)}% — ${d>0?'sales may be under-recorded in the books':'sales in books exceed GST declared; check unbilled or unreported supplies'}.`)}
+ if(bank!=null&&books>0){const d=(bank-books)/books*100;info.push(['Bank credits vs books sales (same period)',bank,books,d]);if(bank<books*.7)f.push(`Bank credits are only ${(bank/books*100).toFixed(0)}% of books sales — receipts may be in cash or another bank, or sales may be overstated.`);if(bank>books*1.3)f.push(`Bank credits are ${(bank/books*100).toFixed(0)}% of books sales — check non-sales credits, loans from outside and possible round-tripping.`)}
+ if(st){if(st.roundShare>.3)f.push(`${(st.roundShare*100).toFixed(0)}% of credits are large round-figure amounts — verify the source of these credits.`);if(st.bounce.length>=3)f.push(`${st.bounce.length} cheque / ECS returns in the statement — conduct of the account needs review.`);else if(st.bounce.length)info.push(['Returned items in statement',st.bounce.length,0,NaN])}
+ if(s&&s.ag){const t=Object.values(s.ag).reduce((a,v)=>a+v,0),old=(s.ag['>180']||0)+(s.ag['91-180']||0);if(t>0&&old/t>.25)f.push(`${(old/t*100).toFixed(0)}% of debtors are older than 90 days — collection and quality of receivables need attention.`)}
+ if(s&&s.cr<1.0)f.push('Current ratio in the latest snapshot is below 1.00.');
+ return {f,info,books,gst,bank,s}}
+function monCross(){
+ const X=xcheck(),xc=P.xc;
+ return `<div class="card"><h2>Cross-check — books, GST and bank</h2><p>Compares the borrower's books with GST turnover and bank credits. GST and bank figures come from the latest Bank Pack and the statement analyser; you can also type them (₹ Lakhs, for the same period as the books).</p>
+ <div class="row3">${field('GST outward turnover ₹ L (override)',`<input type="number" step="0.01" value="${esc(xc.gst)}" onchange="ACT.xcSet('gst',this.value)">`)}${field('Bank credits ₹ L (override)',`<input type="number" step="0.01" value="${esc(xc.bank)}" onchange="ACT.xcSet('bank',this.value)">`)}</div>
+ ${X.info.length?`<div class="tw"><table><tr><th>Comparison</th><th class="n">Figure 1</th><th class="n">Books</th><th class="n">Difference %</th></tr>${X.info.map(r=>`<tr><td>${r[0]}</td><td class="n">${fmt(r[1])}</td><td class="n">${r[2]?fmt(r[2]):'-'}</td><td class="n ${isFinite(r[3])&&Math.abs(r[3])>10?'c-bad':'c-ok'}">${isFinite(r[3])?r[3].toFixed(1):'-'}</td></tr>`).join('')}</table></div>`:'<div class="note">No GST or bank-statement figures yet — add a Bank Pack snapshot, analyse a statement or type the figures above.</div>'}
+ ${X.f.length?`<h3>Points to examine</h3>${X.f.map(x=>`<div class="note bad">⚠ ${esc(x)}</div>`).join('')}`:(X.info.length?'<div class="note">No red flags from these checks.</div>':'')}
+ <div class="note">These are screening checks, not proof of any wrongdoing. Differences have many innocent causes (timing, advances, GST on exempt supplies, own transfers). Use them to ask better questions during the visit.</div></div>`}
+/* ---- schemes ---- */
+function viewSch(){
+ const s=SC14,i={cat:s.cat,women:s.women,area:s.area,act:P.fac.cls.activity==='Services'?'Services':P.fac.cls.activity==='Trading'?'Trading':'Manufacturing',cost:M.pc.cost,loan:M.pc.tlGross+M.ys[0].ccLimit,newUnit:P.mode==='GF',shg:s.shg,food:s.food};
+ const R=schemeEval(i),col=x=>x==='Eligible'?'#dcfce7':x==='Possibly'?'#fef3c7':'#fee2e2';
+ const sel=(k,arr)=>`<select onchange="SC14.${k}=this.value;rerender()">${arr.map(a=>`<option${s[k]===a?' selected':''}>${a}</option>`).join('')}</select>`;
+ const chk=(k,l)=>`<label style="display:block;padding:3px 0"><input type="checkbox" style="width:auto;margin-right:8px" ${s[k]?'checked':''} onchange="SC14.${k}=this.checked;rerender()">${l}</label>`;
+ return `<div class="card"><h2>Government scheme finder — ${esc(P.name)}</h2><p>Project cost ₹ ${fmt(i.cost)} L · limits sought ₹ ${fmt(i.loan)} L · ${i.newUnit?'new unit':'existing unit'} · ${i.act}</p><div class="row3">${field('Promoter category',sel('cat',SCH_CATS))}${field('Location of unit',sel('area',['Urban','Rural']))}</div>${chk('women','Woman entrepreneur')}${chk('food','Food-processing unit')}${chk('shg','Member of a self-help group')}</div>
+ <div class="card"><h2>Schemes</h2>${R.map(x=>`<div style="border-left:6px solid ${col(x.st)};background:#fff;padding:8px 10px;margin:8px 0;border-radius:6px;box-shadow:0 0 0 1px #e2e8f0"><b>${x.n}</b> — ${x.st}<br>${x.why}${x.ben?`<br><b>${x.ben}</b>`:''}${x.n==='PMEGP'&&x.sub>0?`<br><button class="btn sm" data-act="schApply" data-arg="${x.sub}">Use as back-ended subsidy in this project</button>`:''}</div>`).join('')}
+ <div class="note">Scheme limits and rates are editable defaults in the app code and change with government notifications — confirm with the latest guidelines. Applying the subsidy fills the Subsidy fields on the Profile tab (back-ended, 3-year lock-in).</div></div>`}
+/* ---- appraisal note ---- */
+function noteSecs(){
+ const X=facCalc(P,M),r=ratingScore(P,M),pr=P.project,y1=M.ys[0],yl=M.ys[M.ys.length-1],e=P.entity,f=P.fac,g=covGrid(),bn=f.sign.bank||'the Bank';
+ const L=v=>'₹ '+fmt(v)+' lakh',seg=e.segment,DB=(P.bench.DSCR&&P.bench.DSCR[seg])||1.25;
+ const br=Object.keys(g.res).filter(k=>g.res[k].cells.some(c=>c.st==='Not Complied')).map(k=>BENCH_DEFAULT[k].n);
+ const S=[];const add=(k,h,t)=>S.push({k,h,t});
+ const ex=[];if(M.pc.tl>0)ex.push('term loan '+L(M.pc.tl));if(y1.ccLimit>0)ex.push('cash credit '+L(y1.ccLimit));if(n0(f.exp.pcLimit)>0)ex.push('packing credit '+L(n0(f.exp.pcLimit)));if(n0(f.exp.fbpLimit)>0)ex.push('FBP/FBD '+L(n0(f.exp.fbpLimit)));if(n0(f.nfb.lc)>0)ex.push('LC '+L(n0(f.nfb.lc)));if(n0(f.nfb.bg)>0)ex.push('BG '+L(n0(f.nfb.bg)));
+ add('prop','1. Borrower and proposal',`${e.name||'The borrower'} is a ${e.constitution.toLowerCase()}${e.industry?' engaged in '+(e.industry.split(' — ')[1]||e.industry).toLowerCase():''}${e.promoter?', promoted by '+e.promoter:''}. It is classified as ${X.cat} (indicative). The proposal (${f.cls.projType.toLowerCase()}) is for ${ex.join(', ')||'the facilities proposed'}, taking the total exposure to ${L(X.totalExposure)} (fund-based ${L(X.fundBased)}, non-fund-based ${L(X.nfbTotal)}).`);
+ add('proj','2. Project and means of finance',M.pc.hasProject?`Project cost is ${L(M.pc.cost)}. Means of finance: term loan ${L(M.pc.tl)}${M.pc.subFront>0?', front-ended subsidy '+L(M.pc.subFront):''}, promoter's contribution ${L(M.pc.promoter)} (${M.pc.cost>0?(M.pc.promoter/M.pc.cost*100).toFixed(0):0}% of cost)${M.pc.subBack>0?'. A back-ended subsidy of '+L(M.pc.subBack)+' is expected after the lock-in':''}. Term loan tenor ${pr.tenorM} months with moratorium of ${pr.morM} months at ${pr.rateTL}% p.a. (indicative).`:'No term-loan project is proposed; the proposal is for working capital.');
+ if(M.hist.length){const h0=M.hist[0],hl=M.hist[M.hist.length-1],gr=h0.op.sales>0?(Math.pow(hl.op.sales/h0.op.sales,1/Math.max(1,M.hist.length-1))-1)*100:NaN;
+  add('hist','3. Financial performance (past)',`Net sales moved from ${L(h0.op.sales)} to ${L(hl.op.sales)} over ${M.hist.length} years${isFinite(gr)&&M.hist.length>1?' (compound growth '+gr.toFixed(1)+'% a year)':''}. Latest-year net worth is ${L(hl.bs.nw)}, with a current ratio of ${fx(X.metrics[M.hist.length-1].cr)} and TOL/ATNW of ${fx(X.metrics[M.hist.length-1].tolAtnw)}.`)}
+ add('fut','4. Projections and repayment capacity',`Sales are projected at ${L(y1.sales)} in year 1 rising to ${L(yl.sales)} in year ${yl.y}; PAT is ${L(y1.pat)} in year 1. The average DSCR is ${fx(M.avgDSCR)} and the minimum ${fx(M.minDSCR)} against the benchmark of ${DB}. Interest cover in year 1 is ${fx(y1.iscr)} and break-even is at ${isFinite(y1.bepPct)?(y1.bepPct*100).toFixed(0)+'% of sales':'n/a'}.${isFinite(X.dscrAdj)&&X.exportCost>0?' With export-finance interest added to debt service, year-1 DSCR is '+fx(X.dscrAdj)+'.':''}`);
+ add('wc','5. Working capital',`Working-capital requirement is assessed by the ${P.wc.method} method. Year-1 current assets are ${L(X.wc.ca)} against current liabilities of ${L(X.wc.cl)}, a working-capital gap of ${L(X.wc.gap)}; the cash-credit limit is ${L(y1.ccLimit)}. Projected current ratio is ${fx(y1.cr)}.`);
+ if(X.fundBased>0&&(n0(f.exp.pcLimit)+n0(f.exp.fbpLimit)+X.contingent>0))add('exp','6. Export and non-fund-based limits',X.assess.filter(a=>a[1]>0).map(a=>`${a[0]}: requested ${L(a[1])}${isFinite(a[2])&&a[2]>0?' vs indicative need '+L(a[2])+' ('+a[3].toLowerCase()+')':''}`).join('; ')+`. Contingent liabilities ${L(X.contingent)}; cash margin to be held ${L(X.cashMargin)}.`);
+ add('sec','7. Security and guarantee',`Primary security is hypothecation of current assets and a first charge on assets created. ${n0(pr.collateral)>0?'Collateral of '+L(n0(pr.collateral))+' is offered. ':'No collateral is offered. '}${pr.cgMode!=='None'?'Credit-guarantee cover (CGTMSE) is proposed with '+pr.cgCover+'% cover. ':''}Effective asset coverage in year 1 is ${fx(y1.acrEff)} and fixed-asset coverage ${fx(y1.facrEff)}.`);
+ add('rat','8. Rating, covenants and early-warning status',`The indicative scorecard grade is ${r.grade} (${r.tot.toFixed(0)}/100; not the bank's approved model). Computed EWS status: ${X.autoEws}. ${br.length?'Covenant breaches projected in: '+br.join(', ')+'.':'All projected covenants are met.'} ${X.alerts.length?'Alerts: '+X.alerts.join('; ')+'.':''}`);
+ const swo=[P.swot.s&&'Strengths: '+P.swot.s,P.swot.w&&'Weaknesses: '+P.swot.w,P.swot.o&&'Opportunities: '+P.swot.o,P.swot.t&&'Threats: '+P.swot.t].filter(Boolean);
+ add('swot','9. Strengths and risks',swo.length?swo.join(' '):'Strengths and risks have not been entered; add them on the Rating & SWOT tab or edit this paragraph.');
+ {const I=insights().obs.filter(o=>o.s!=='info').slice(0,5);add('ins','10. Ratio observations',I.length?I.map(o=>o.t).join(' '):'The ratios, read together, show no combined warning signals.')}
+ const xc=xcheck();add('xc','11. Cross-verification',xc.f.length?'Screening points: '+xc.f.join(' '):(xc.info.length?'Books, GST and bank-credit comparisons show no red flags.':'GST and bank-statement cross-checks have not been run.'));
+ const ok=M.avgDSCR>=DB&&M.minDSCR>=1&&!X.alerts.length&&!br.length,mid=M.avgDSCR>=1.0&&M.minDSCR>=1.0;
+ add('rec','12. Recommendation',ok?`The proposal meets the repayment and ratio benchmarks. It is recommended for sanction of ${L(X.totalExposure)} subject to the terms and conditions of sanction.`:mid?`The repayment capacity is adequate but some benchmarks or alerts need attention (${[...br,...X.alerts].slice(0,3).join('; ')||'see above'}). It may be considered for sanction subject to compliance of the points noted and the terms and conditions.`:`Repayment capacity is weak (average DSCR ${fx(M.avgDSCR)}, minimum ${fx(M.minDSCR)}). The proposal is not recommended in the present form; revisit the project cost, tenor, promoter's contribution or sales assumptions.`);
+ return S}
+function ntState(){P.nt=P.nt||{ov:{},off:{}};return P.nt}
+function repNote(){
+ const s=ntState(),sec=noteSecs(),fin=sec.filter(x=>!s.off[x.k]).map(x=>({...x,t:s.ov[x.k]!=null?s.ov[x.k]:x.t})),sg=P.fac.sign;
+ const edit=`<div class="card noprint"><h2>Edit the note</h2><p>The paragraphs are drafted from the case. Reword any paragraph or untick it to leave it out. The recommendation is a computed suggestion — the appraising officer decides.</p>${sec.map(x=>`<div style="border-top:1px solid #e2e8f0;padding:6px 0"><label style="display:block"><input type="checkbox" style="width:auto;margin-right:6px" ${s.off[x.k]?'':'checked'} onchange="ACT.ntOn('${x.k}',this.checked)"><b>${esc(x.h)}</b></label><textarea rows="4" style="width:100%" onchange="ACT.ntText('${x.k}',this.value)">${esc(s.ov[x.k]!=null?s.ov[x.k]:x.t)}</textarea>${s.ov[x.k]!=null?`<button class="btn sm alt" data-act="ntRestore" data-arg="${x.k}">Restore drafted text</button>`:''}</div>`).join('')}</div>`;
+ const page=`<div class="pg">${rhead('<br>APPRAISAL NOTE')}${fin.map(x=>`<h3>${esc(x.h)}</h3><p style="white-space:normal">${esc(x.t)}</p>`).join('')}
+ <table style="width:100%"><tr><td style="height:60px;white-space:normal">Prepared by: ${esc(sg.prepared||'____________________')}<br>${esc(sg.designation||'')}</td><td style="white-space:normal">Sanctioning authority: ${esc(sg.sanctioning||'____________________')}<br>Place: ${esc(sg.place||'________')} · Date: ${esc(sg.date||'________')}</td></tr></table><small>Decision-support draft from the Credit Appraisal Suite. Figures are model outputs from the inputs entered; the decision rests with the competent authority.</small></div>`;
+ return edit+`<div class="card" style="overflow-x:auto">${page}</div>`}
+Object.assign(ACT,{
+ monGo(a){MN.sub=a;rerender()},
+ trkAdd(el){const f=el.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(d.schema!=='MSMEPACK-1'&&d.schema!=='MSMEPACK-2')throw 0;P.track=P.track||[];P.track.push(trackFromPack(d));persist();rerender();toast('Snapshot added')}catch(e){toast('Not a valid Bank Pack file',1)}};r.readAsText(f);el.value=''},
+ trkDel(id){P.track=(P.track||[]).filter(x=>x.id!=id);persist();rerender()},
+ stmFile(el){const f=el.files[0];if(!f)return;el.value='';FX.read(f).then(t=>{MN.txt=t.text;ACT.stmRun()}).catch(e=>toast(e.message||'Could not read the file',1))},
+ stmRun(){const t=MN.txt||'';const res=parseStmt(t);if(!res)return toast('Could not read the statement — it needs date, credit and debit columns',1);P.stmt=res;persist();rerender();toast('Statement analysed')},
+ stmClear(){delete P.stmt;MN.txt='';persist();rerender()},
+ xcSet(k,v){P.xc=P.xc||{};P.xc[k]=v;persist();rerender()},
+ schApply(v){const s=+v;if(!confirm('Set a back-ended subsidy of ₹ '+fmt(s)+' lakh (3-year lock-in) in this project?'))return;P.project.subType='Back';P.project.subAmt=Math.round(s*100)/100;P.project.subLock=3;persist();render();toast('Subsidy set in the project')},
+ ntOn(k,on){ntState().off[k]=!on;persist();rerender()},ntText(k,v){ntState().ov[k]=v;persist();rerender()},ntRestore(k){delete ntState().ov[k];persist();rerender()}
+});
+/* ===== v1.4.1 BANKER: ratio insights (impact + correlations + observations), usability layer ===== */
+const RINFO={
+ growth:{n:'Sales growth',f:'p',dir:'up',what:'Year-on-year change in net sales.',why:'Shows whether the business is expanding or shrinking. Growth must be backed by profit and cash, or it strains working capital.',up:'Higher demand or prices; also needs more stock and debtors, so watch working capital.',down:'Lower demand or pricing power; fixed costs weigh more, so margins and DSCR can fall.',link:'Read with net margin, debtor days and current ratio.'},
+ gpm:{n:'Gross profit margin',f:'p',dir:'up',what:'Gross profit as a share of sales.',why:'Reflects pricing and the cost of raw material, labour and power.',up:'Better pricing or cost control; more room to cover overheads and interest.',down:'Input-cost pressure or discounting; this feeds straight into net margin and DSCR.',link:'Read with net margin and break-even.'},
+ npm:{n:'Net profit margin',f:'p',dir:'up',what:'Profit after tax as a share of sales.',why:'The cushion left after all costs, interest and tax; it builds net worth.',up:'Stronger retained earnings, so net worth and leverage ratios improve.',down:'Less internal accrual; repayment leans more on depreciation and borrowing.',link:'Read with gross margin, interest cover and TOL/TNW.'},
+ cr:{n:'Current ratio',f:'r',dir:'up',bk:'CR',what:'Current assets ÷ current liabilities.',why:'Short-term liquidity: can the unit meet its next-12-month obligations from its current assets.',up:'More liquidity cushion — unless it comes from stuck stock or old debtors.',down:'Tighter liquidity; more reliance on bank limits and supplier credit.',link:'Read with debtor days, stock days and creditor days.'},
+ tolTnw:{n:'TOL / TNW',f:'r',dir:'down',bk:'TOLTNW',what:'Total outside liabilities ÷ tangible net worth.',why:'Overall gearing: how much the outsiders have lent against each rupee of the owner\'s own funds.',up:'Higher gearing; less safety for lenders, more interest burden.',down:'Stronger owner stake and safer lending.',link:'Read with DSCR, interest cover and net margin.'},
+ der:{n:'Debt-equity (TL / ATNW)',f:'r',dir:'down',bk:'DER',what:'Term liabilities ÷ adjusted tangible net worth.',why:'Long-term leverage from the project and existing term loans.',up:'More term debt per rupee of equity; instalments grow relative to earnings.',down:'Equity base stronger relative to term debt.',link:'Read with DSCR and interest cover.'},
+ dscr:{n:'DSCR',f:'r',dir:'up',bk:'DSCR',what:'Cash available for debt service ÷ (term-loan principal + interest).',why:'The main test of repayment capacity.',up:'More headroom for instalments; room to absorb a sales or margin shock.',down:'Instalments take most of the cash generated; a small shock can cause default.',link:'Read with net margin, break-even and interest cover.'},
+ iscr:{n:'Interest cover',f:'r',dir:'up',bk:'ISCR',what:'PBDIT ÷ interest and finance charges.',why:'Can operating profit pay the interest comfortably.',up:'Interest is easily met from operations.',down:'Interest absorbs most of the operating profit.',link:'Read with DSCR and TOL/TNW.'},
+ recD:{n:'Debtor days',f:'d',dir:'down',what:'Receivables ÷ sales × 365.',why:'How long customers take to pay; slow collection locks up working capital.',up:'Cash is stuck with customers; more bank finance needed; risk of bad debts.',down:'Faster collection; lower borrowing need.',link:'Read with current ratio and sales growth.'},
+ stkD:{n:'Stock days',f:'d',dir:'down',what:'(Raw material + WIP + finished goods) ÷ cost of sales × 365.',why:'How long money stays in inventory.',up:'Slower stock movement or build-up ahead of demand; more funding needed.',down:'Leaner inventory and faster cycle.',link:'Read with current ratio and sales growth.'},
+ credD:{n:'Creditor days',f:'d',dir:'neutral',what:'Creditors ÷ raw material consumed × 365.',why:'How long suppliers fund the business. Useful, but stretched creditors can mean cash stress.',up:'More supplier funding; flatters the current ratio but raises payment risk.',down:'Paying suppliers faster; needs more own or bank funds.',link:'Read with current ratio and debtor days.'},
+ bep:{n:'Break-even % of sales',f:'p',dir:'down',what:'Sales needed to cover fixed cost and interest ÷ actual sales.',why:'The margin of safety: how far sales can fall before losses.',up:'Smaller safety margin; thinner DSCR in a downturn.',down:'Larger safety margin.',link:'Read with DSCR and gross margin.'},
+ bexp:{n:'Bank exposure / TNW',f:'r',dir:'down',bk:'BEXP',what:'Term loans plus working-capital borrowing ÷ tangible net worth.',why:'How much the banking system has lent against the owner\'s funds.',up:'More dependence on bank funds.',down:'Lower dependence on bank funds.',link:'Read with TOL/TNW and DSCR.'},
+ roe:{n:'Return on net worth',f:'p',dir:'up',what:'Profit after tax ÷ tangible net worth.',why:'How well owners\' funds are working.',up:'Better returns, but check whether it is from leverage rather than margin.',down:'Weaker returns or a growing equity base.',link:'Read with net margin and TOL/TNW.'}
+};
+function insSeries(){
+ const H=M.hist,Y=M.ys,P_=[],pts=[];
+ H.forEach((h,i)=>{const o=h.op,b=h.bs,d=h.d,r=ratioSet(b),pv=H[i-1];
+  const purchD=o.rmc>0?b.cred/o.rmc*365:NaN;
+  pts.push({lab:(P.histLabels[i]||'Hist '+(i+1)).split(' ')[0]+' '+((P.histLabels[i]||'').split(' ')[1]||''),growth:pv&&pv.op.sales>0?o.sales/pv.op.sales-1:NaN,gpm:o.sales>0?d.gp/o.sales:NaN,npm:o.sales>0?d.pat/o.sales:NaN,cr:r.cr,tolTnw:r.tolTnw,der:r.der,dscr:NaN,iscr:o.interest>0?(d.pbt+o.interest+o.dep)/o.interest:NaN,recD:o.sales>0?b.rec/o.sales*365:NaN,stkD:d.cos>0?(b.rm+b.wip+b.fg)/d.cos*365:NaN,credD:purchD,bep:NaN,bexp:r.bexp,roe:r.tnw>0?d.pat/r.tnw:NaN,hist:true})});
+ Y.forEach(y=>{pts.push({lab:'Proj. yr '+y.y,growth:y.growth,gpm:y.sales>0?y.gp/y.sales:NaN,npm:y.netMargin,cr:y.cr,tolTnw:y.tolTnw,der:y.der,dscr:y.dscr,iscr:y.iscr,recD:y.sales>0?y.rec/y.sales*365:NaN,stkD:y.cos>0?(y.rm+y.wip+y.fg)/y.cos*365:NaN,credD:y.rmc>0?y.cred/y.rmc*365:NaN,bep:y.bepPct,bexp:y.bexp,roe:y.tnw>0?y.pat/y.tnw:NaN})});
+ return pts}
+const fin_=a=>a.filter(v=>isFinite(v));
+function trendOf(vals,rel=.05){const a=fin_(vals);if(a.length<2)return 0;const f=a[0],l=a[a.length-1],base=Math.max(Math.abs(f),1e-6),ch=(l-f)/base;return Math.abs(ch)<rel?0:ch>0?1:-1}
+function insights(){
+ const pts=insSeries(),g=pts.length?covGrid():null,col=k=>pts.map(p=>p[k]);
+ const T={};Object.keys(RINFO).forEach(k=>T[k]=trendOf(col(k),k==='growth'?.5:.05));
+ const lastOf=k=>{const a=fin_(col(k));return a.length?a[a.length-1]:NaN},minOf=k=>{const a=fin_(col(k));return a.length?Math.min(...a):NaN},maxOf=k=>{const a=fin_(col(k));return a.length?Math.max(...a):NaN};
+ const obs=[],add=(s,t,k)=>obs.push({s,t,k:k||''});
+ if(T.cr<0&&T.recD>0)add('bad','Current ratio is falling while debtor days are rising: liquidity is being squeezed by slower collections. Tighten credit terms and review the ageing of debtors.','cr + debtor days');
+ if(T.cr<0&&T.stkD>0)add('bad','Current ratio is falling while stock days are rising: inventory is absorbing cash. Check for slow-moving stock before enhancing the limit.','cr + stock days');
+ if(T.tolTnw>0&&T.dscr<0)add('bad','Gearing (TOL/TNW) is rising while DSCR is falling: debt is growing faster than repayment capacity. A smaller loan or a higher promoter contribution may be needed.','TOL/TNW + DSCR');
+ if(T.tolTnw>0&&T.npm<=0)add('warn','Gearing is rising but net margin is flat or falling: net worth is not being built from profits, so the owner\'s stake is thinning.','TOL/TNW + margin');
+ const gr=fin_(col('growth')).filter(v=>v>0.1);if(gr.length&&T.npm<0)add('warn','Sales are growing at over 10% a year but net margin is falling: growth is being bought at the cost of profitability.','growth + margin');
+ if(T.growth!==0&&fin_(col('growth')).some(v=>v>.15)&&T.recD>0&&T.cr<0)add('bad','Fast sales growth with rising debtor days and a falling current ratio suggests over-trading: expansion is being funded by stretching working capital.','growth + debtors + cr');
+ if(lastOf('dscr')>=1.5&&lastOf('iscr')<2)add('warn','DSCR looks comfortable but interest cover is low: repayment depends on depreciation and not on operating profit. Check cash accrual, not only the DSCR.','DSCR + interest cover');
+ if(T.gpm<0&&T.npm<0)add('warn','Gross and net margins are both falling: cost pressure or price discounting is reaching the bottom line. Review the raw-material and power cost drivers.','margins');
+ if(T.gpm<0&&T.npm>=0)add('info','Gross margin is falling but net margin holds, so savings are coming from overheads or other income. Confirm these are sustainable.','margins');
+ if(T.credD>0&&T.cr>0)add('warn','Current ratio is improving partly because creditor days are lengthening, which is lower-quality liquidity: supplier payments are being delayed.','cr + creditor days');
+ if(T.bep>0&&T.dscr<0)add('bad','Break-even is moving closer to actual sales while DSCR is falling: the margin of safety is shrinking. Test a sales fall in the Scenarios tab.','break-even + DSCR');
+ if(T.der>0&&T.iscr<0)add('bad','Term debt is rising against equity while interest cover is falling: the debt burden is growing faster than earnings.','debt-equity + interest cover');
+ if(T.roe>0&&T.tolTnw>0&&T.npm<=0)add('warn','Return on net worth is rising only because gearing is rising, not because margins improve. This is leveraged, not operating, improvement.','ROE + gearing');
+ if(T.cr>0&&T.dscr>0&&T.tolTnw<0)add('good','Liquidity and repayment capacity are strengthening while gearing falls: the financial position is improving on all three fronts.','cr + DSCR + TOL/TNW');
+ if(T.recD<0&&T.stkD<=0&&T.cr>=0)add('good','Debtor and stock days are falling: the working-capital cycle is getting shorter, which lowers the bank finance needed.','cycle');
+ if(g){Object.keys(g.res).forEach(k=>{const c=g.res[k].cells,bad=c.filter(x=>x.st==='Not Complied').length;if(bad)add('bad',`${BENCH_DEFAULT[k].n} does not meet the benchmark in ${bad} projected year(s). ${RINFO[Object.keys(RINFO).find(r=>RINFO[r].bk===k)]?RINFO[Object.keys(RINFO).find(r=>RINFO[r].bk===k)].down:''}`,'benchmark')})}
+ if(M.warn&&M.warn.length)add('info','Model checks: '+M.warn.join('; '),'checks');
+ const rank={bad:0,warn:1,info:2,good:3};obs.sort((a,b)=>rank[a.s]-rank[b.s]);
+ return {pts,T,obs,g}}
+function fmtR(k,v){if(!isFinite(v))return '-';const t=RINFO[k].f;return t==='p'?(v*100).toFixed(1)+'%':t==='d'?Math.round(v)+' d':v.toFixed(2)}
+function insHtml(){
+ const I=insights(),pts=I.pts,arrow=k=>{const t=I.T[k],d=RINFO[k].dir,good=d==='neutral'?null:(t===0?null:(d==='up'?t>0:t<0));return t===0?'<span>→ flat</span>':`<span class="${good===null?'':good?'c-ok':'c-bad'}">${t>0?'▲ rising':'▼ falling'}</span>`};
+ const cls={bad:'bad',warn:'warn',info:'',good:''},ico={bad:'🔴',warn:'🟠',info:'ℹ️',good:'🟢'};
+ const head=`<div class="card"><h2>Ratio insights — what the numbers say together</h2><p>The app reads the ratios against each other and writes its observations. These are screening comments: verify with the borrower before relying on them.</p>
+ ${I.obs.length?I.obs.map(o=>`<div class="note ${cls[o.s]}" style="margin:6px 0">${ico[o.s]} ${esc(o.t)}${o.k?` <small style="color:#64748b">[${esc(o.k)}]</small>`:''}</div>`).join(''):'<div class="note">No combined warning signals found. Individual ratios are still shown below.</div>'}</div>`;
+ const tb=`<div class="card"><h2>Ratio trend</h2><div class="tw"><table><tr><th>Ratio</th>${pts.map(p=>`<th class="n">${esc(p.lab)}</th>`).join('')}<th>Trend</th></tr>${Object.keys(RINFO).map(k=>`<tr><td>${RINFO[k].n}</td>${pts.map(p=>`<td class="n">${fmtR(k,p[k])}</td>`).join('')}<td>${arrow(k)}</td></tr>`).join('')}</table></div></div>`;
+ const ex=`<div class="card"><h2>What each ratio means and how it links to the others</h2>${Object.keys(RINFO).map(k=>{const r=RINFO[k],bm=r.bk&&I.g?I.g.res[r.bk].b:0;return `<details style="border-top:1px solid #e2e8f0;padding:6px 0"><summary><b>${r.n}</b> — latest ${fmtR(k,(fin_(pts.map(p=>p[k])).slice(-1)[0]))}${bm>0?' · benchmark '+(I.g.res[r.bk].dir==='min'?'≥ ':'≤ ')+bm:''} · ${arrow(k)}</summary><p style="white-space:normal"><b>What:</b> ${r.what}<br><b>Why the bank cares:</b> ${r.why}<br><b>If it rises:</b> ${r.up}<br><b>If it falls:</b> ${r.down}<br><b>Linked to:</b> ${r.link}</p></details>`}).join('')}</div>`;
+ return head+tb+ex}
+/* ---- usability layer ---- */
+const UX={big:false,undo:[],last:'',savedAt:0};
+try{UX.big=localStorage.getItem('ux_big')==='1'}catch(e){}
+function uxApply(){document.body.classList.toggle('uxbig',UX.big)}
+(function(){const st=document.createElement('style');st.textContent='body.uxbig #main{zoom:1.22}body.uxbig .card{border-color:#334155}body.uxbig,body.uxbig td,body.uxbig p{color:#0f172a}#uxchip{position:fixed;left:8px;bottom:8px;background:#ffffffd9;color:#166534;font-size:11px;padding:3px 8px;border-radius:10px;z-index:60;box-shadow:0 0 0 1px #bbf7d0}.uxbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0;font-size:12.5px}.uxbar .btn{padding:5px 10px}.uxprog{height:8px;border-radius:6px;background:#e2e8f0;flex:1;min-width:90px;overflow:hidden}.uxprog i{display:block;height:100%;background:#16a34a}.tour{position:fixed;inset:0;background:#0009;z-index:90;display:flex;align-items:center;justify-content:center;padding:16px}.tour>div{background:#fff;border-radius:14px;max-width:420px;padding:18px;box-shadow:0 8px 30px #0006}.tour h3{margin:0 0 6px}.tour .dots{margin:10px 0;color:#94a3b8}';document.head.appendChild(st)})();
+const TOURB=[['Welcome','This app takes a loan proposal from the borrower\'s past figures to a printable CMA, DPR, appraisal note and sanction terms. Everything stays on your phone.'],['Work left to right','Use the tabs at the top in order: Profile, Historical, Drivers, then check Statements, Working Capital and Loan & DSCR.'],['Follow the progress bar','The bar under the header shows how complete the case is and the next step. Tap it to jump there.'],['Read the ratios','In Statements → Ratio insights, the app explains every ratio and how the ratios affect each other.'],['Finish and print','Tab 9 prints the CMA and DPR, the appraisal note and the sanction terms. Use Cases, Backup & Import to save a backup.']];
+function tourOpen(i){i=i||0;let d=document.getElementById('uxtour');if(!d){d=document.createElement('div');d.id='uxtour';d.className='tour';document.body.appendChild(d)}const t=TOURB[i];d.innerHTML=`<div><small>Step ${i+1} of ${TOURB.length}</small><h3>${t[0]}</h3><p>${t[1]}</p><div class="dots">${TOURB.map((_,j)=>j===i?'●':'○').join(' ')}</div><button class="btn alt" onclick="tourEnd()">Skip</button> ${i<TOURB.length-1?`<button class="btn" onclick="tourOpen(${i+1})">Next ▶</button>`:`<button class="btn" onclick="tourEnd();ACT.openSampleTour&&0">Start</button>`}</div>`}
+function tourEnd(){const d=document.getElementById('uxtour');if(d)d.remove();try{localStorage.setItem('tour_banker_v1','1')}catch(e){}}
+function steps(){const e=P.entity,H=M.hist,f=P.fac,sg=f.sign||{};
+ const hasHist=P.mode==='GF'||H.some(h=>h.op.sales>0);
+ return [['prof','Profile & project',!!(e.name&&e.industry&&e.promoter)],['hist','Historical figures',hasHist],['drv','Drivers (assumptions)',!!(P.drivers&&P.drivers.debD)],['fac','Facilities, export & KYC',!!(f.cls.activity||f.cls.projType)],['loan','Loan & DSCR reviewed',M.ys[0]&&isFinite(M.ys[0].dscr)||M.pc.tl===0],['rate','Rating & SWOT',!!(P.swot&&(P.swot.s||P.swot.w))],['rep','Report signatories',!!(sg.bank||sg.prepared)]]}
+function uxBar(){const st=steps(),done=st.filter(x=>x[2]).length,nx=st.find(x=>!x[2]);
+ return `<div class="uxbar noprint"><div class="uxprog" title="Case progress"><i style="width:${done/st.length*100}%"></i></div><span>${done}/${st.length}</span>${nx?`<button class="btn sm" data-act="uxGo" data-arg="${nx[0]}">Next: ${nx[1]} ▶</button>`:'<span class="c-ok">✔ All steps done</span>'}<button class="btn sm alt" onclick="ACT.uxUndo()">↶ Undo</button><button class="btn sm alt" onclick="ACT.uxBig()">${UX.big?'Normal text':'Big text'}</button><button class="btn sm alt" onclick="tourOpen(0)">Tour</button></div>`}
+const _rb=remindBar;remindBar=function(){return uxBar()+_rb()};
+function uxChip(){let c=document.getElementById('uxchip');if(!c){c=document.createElement('div');c.id='uxchip';document.body.appendChild(c)}const d=new Date();c.textContent='Saved ✓ '+d.toTimeString().slice(0,5)}
+const _pp=persist;persist=function(){let s='';try{s=JSON.stringify(P)}catch(e){}if(UX.last&&s!==UX.last){UX.undo.push(UX.last);if(UX.undo.length>12)UX.undo.shift()}UX.last=s;_pp();uxChip()};
+try{UX.last=JSON.stringify(P)}catch(e){}
+Object.assign(ACT,{uxGo(t){tab=t;render()},uxBig(){UX.big=!UX.big;try{localStorage.setItem('ux_big',UX.big?'1':'0')}catch(e){}uxApply();rerender()},
+ uxUndo(){const s=UX.undo.pop();if(!s)return toast('Nothing to undo');UX.last=s;P=JSON.parse(s);STORE.cases[STORE.cur]=P;_pp();render();toast('Last change undone')}});
+uxApply();
+try{if(!localStorage.getItem('tour_banker_v1'))setTimeout(()=>tourOpen(0),600)}catch(e){}
+/* ---- plain-language fix list with "take me there" ---- */
+function fixList(){const e=P.entity,H=M.hist,f=P.fac,y1=M.ys[0],o=[];const A=(t,x,l)=>o.push({t,x,l});
+ if(!e.name)A('prof','Enter the borrower\'s name.','Profile');
+ if(!e.industry)A('prof','Choose the industry so benchmarks and drivers can be suggested.','Profile');
+ if(!e.promoter)A('prof','Enter the promoter\'s name — it prints on the CMA and the appraisal note.','Profile');
+ if(P.mode!=='GF'&&!H.some(h=>h.op.sales>0))A('hist','No historical sales entered. Enter at least one year of the borrower\'s results, or switch to a new unit.','Historical');
+ H.forEach((h,i)=>{if(Math.abs(h.d.diff)>0.5)A('hist',`${(P.histLabels[i]||'Year '+(i+1))}: the balance sheet does not tally (difference ₹ ${fmt(h.d.diff)} L). Check the figures you typed.`,'Historical')});
+ if(M.pc.hasProject&&M.pc.cost>0&&M.pc.cost&&M.pc.promoter/M.pc.cost<.2)A('prof',`Promoter's contribution is only ${(M.pc.promoter/M.pc.cost*100).toFixed(0)}% of project cost; banks usually look for 20–25%.`,'Profile');
+ if(y1&&isFinite(M.minDSCR)&&M.minDSCR<1)A('loan','The minimum DSCR is below 1.00 — the unit cannot meet its instalments from cash generated. Reduce the loan, lengthen the tenor or raise sales.','Loan & DSCR');
+ else if(y1&&isFinite(M.avgDSCR)&&M.avgDSCR<1.25)A('loan','The average DSCR is below the usual 1.25 benchmark.','Loan & DSCR');
+ if(y1&&y1.cr<1.0)A('wc','Year-1 current ratio is below 1.00; check the working-capital limit and the stock and debtor days.','Working Capital');
+ if(n0(f.nfb.lc)>0&&!n0(f.nfb.lcPct))A('fac','LC limit is requested but the share of purchases through LC is blank, so the need cannot be checked.','Facility');
+ if(n0(f.nfb.bg)>0&&!n0(f.nfb.bgContract))A('fac','BG limit is requested but the contract value needing guarantees is blank.','Facility');
+ if(!(f.sign&&f.sign.bank))A('rep','Enter the bank and branch name for the report header.','Facility');
+ return o}
+function wizCard(){const L=fixList(),st=steps(),d=st.filter(x=>x[2]).length;
+ return `<div class="card noprint"><h2>Case guide — ${d} of ${st.length} steps done</h2>${st.map(s=>`<button class="btn sm ${s[2]?'alt':''}" style="margin:2px" data-act="uxGo" data-arg="${s[0]}">${s[2]?'✔':'○'} ${s[1]}</button>`).join('')}
+ ${L.length?`<h3 style="margin-top:12px">Things to fix (${L.length})</h3>${L.map(x=>`<div class="note" style="display:flex;gap:8px;align-items:center;justify-content:space-between"><span style="white-space:normal">${esc(x.x)}</span><button class="btn sm" data-act="uxGo" data-arg="${x.t}">Go to ${x.l} ▶</button></div>`).join('')}`:'<div class="note">✔ Nothing needs fixing right now.</div>'}</div>`}
+{const _v=VIEW.prof;VIEW.prof=function(){return wizCard()+_v.apply(this,arguments)}}
+/* ===== v1.5 BANKER: Financial Intelligence supplement (outside the bank-approved CMA) ===== */
+const FI={sub:'sum'};
+const fd=v=>isFinite(v)?Math.round(v)+' d':'n/a';
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function fiPts(){
+ const H=M.hist,Y=M.ys,out=[];
+ const mk=(lab,o)=>{o.lab=lab;o.ca=o.rm+o.wip+o.fg+o.rec+o.oca+o.cash;o.cl=o.cc+o.cred+o.ocl+o.tlCurr;o.ta=o.nb+o.intang+o.nca+o.ca;o.tnw=o.nw-o.intang;o.tol=o.cc+o.cred+o.ocl+o.tl;o.gm=o.sales>0?o.gp/o.sales:NaN;o.stk=o.rm+o.wip+o.fg;out.push(o)};
+ H.forEach((h,i)=>{const o=h.op,b=h.bs,d=h.d;mk((P.histLabels[i]||'Hist '+(i+1)).split(' ').slice(0,2).join(' '),{sales:o.sales,cos:d.cos,gp:d.gp,pat:d.pat,pbt:d.pbt,int:o.interest,dep:o.dep,sga:o.sga,oi:o.oi,rmc:o.rmc,mc:d.mc,draw:NaN,cfo:NaN,rm:b.rm,wip:b.wip,fg:b.fg,rec:b.rec,oca:b.oca,cash:b.cash,cc:b.cc,cred:b.cred,ocl:b.ocl,tlCurr:b.tlCurr,tl:b.tl,nw:b.nw,usl:b.usl,nb:b.nb,intang:b.intang,nca:b.nca,dscr:NaN,iscr:o.interest>0?(d.pbt+o.interest+o.dep)/o.interest:NaN,hist:1})});
+ Y.forEach(y=>mk('Proj. yr '+y.y,{sales:y.sales,cos:y.cos,gp:y.gp,pat:y.pat,pbt:y.pbt,int:y.fin,dep:y.dep,sga:y.sga,oi:y.oi,rmc:y.rmc,mc:y.mc,draw:y.draw,cfo:y.cfo,rm:y.rm,wip:y.wip,fg:y.fg,rec:y.rec,oca:y.oca,cash:y.cash,cc:y.cc,cred:y.cred,ocl:y.ocl,tlCurr:y.tlCurr,tl:y.tl,nw:y.nw,usl:y.usl,nb:y.nb,intang:y.intang,nca:y.nca,dscr:y.dscr,iscr:y.iscr}));
+ out.forEach((o,i)=>{const p=out[i-1];
+  /* balance-sheet accruals (works for every period) */
+  o.accr=p?((o.ca-o.cash)-(p.ca-p.cash))-((o.cl-o.tlCurr-o.cc)-(p.cl-p.tlCurr-p.cc))-o.dep:NaN;
+  o.cfoEst=p?o.pat-o.accr:NaN;
+  const avg=(a,b)=>p?(a+b)/2:a;
+  o.taAvg=avg(o.ta,p?p.ta:0);o.nwAvg=avg(o.tnw,p?p.tnw:0);
+  o.npm=o.sales>0?o.pat/o.sales:NaN;o.tat=o.taAvg>0?o.sales/o.taAvg:NaN;o.em=o.nwAvg>0?o.taAvg/o.nwAvg:NaN;o.roe=o.npm*o.tat*o.em;
+  o.stkD=o.cos>0?o.stk/o.cos*365:NaN;o.recD=o.sales>0?o.rec/o.sales*365:NaN;o.credD=o.rmc>0?o.cred/o.rmc*365:NaN;o.oc=o.stkD+o.recD;o.ccc=o.oc-(isFinite(o.credD)?o.credD:0);
+  o.ebit=o.pbt+o.int;
+ });return out}
+/* ---- 1a Altman Z'' (non-manufacturing / emerging-market form, book values) ---- */
+function altman(o){if(!(o.ta>0&&o.tol>0))return null;const x1=(o.ca-o.cl)/o.ta,x2=o.nw/o.ta,x3=o.ebit/o.ta,x4=o.tnw/o.tol,z=6.56*x1+3.26*x2+6.72*x3+1.05*x4;return {z,x1,x2,x3,x4,zone:z>2.6?'Safe':z>1.1?'Grey':'Distress'}}
+/* ---- 1b Beneish 8-variable M-score ---- */
+function beneish(o,p){if(!p||!(o.sales>0&&p.sales>0&&o.ta>0&&p.ta>0&&o.gm>0&&p.gm>0))return null;
+ const dsri=(o.rec/o.sales)/(p.rec/p.sales||1e-9),gmi=p.gm/o.gm,aq=x=>1-(x.ca+x.nb)/x.ta,aqi=aq(p)!==0?aq(o)/aq(p):1,sgi=o.sales/p.sales,
+ dp=x=>x.dep/(x.dep+x.nb||1),depi=dp(o)>0?dp(p)/dp(o):1,sgai=(o.sga/o.sales)/((p.sga/p.sales)||1e-9),lv=x=>(x.cl+x.tl)/x.ta,lvgi=lv(p)>0?lv(o)/lv(p):1,tata=o.accr/o.ta;
+ const m=-4.84+.920*dsri+.528*gmi+.404*aqi+.892*sgi+.115*depi-.172*sgai+4.679*tata-.327*lvgi;
+ return {m,dsri,gmi,aqi,sgi,depi,sgai,lvgi,tata,flag:m>-1.78?'Flag':'No flag'}}
+/* ---- 6 weighted score ---- */
+const FIW0={liq:20,sol:25,prof:10,eff:5,debt:25,cash:15};
+const FIWK=Object.keys(FIW0);
+function fiw(){const w={};let t=0;FIWK.forEach(k=>{let v=P.fiw&&P.fiw[k]!==undefined&&P.fiw[k]!==''?parseFloat(P.fiw[k]):FIW0[k];if(!isFinite(v)||v<0)v=0;w[k]=v;t+=v});if(t<=0)return Object.assign({},FIW0);return w}
+const FIW=new Proxy({},{get:(_,k)=>fiw()[k]});
+const sc=(v,bad,good,hi=true)=>{if(!isFinite(v))return NaN;const t=hi?(v-bad)/(good-bad):(bad-v)/(bad-good);return clamp(t,0,1)*100};
+const bnch=k=>{try{const v=P.bench[k][P.entity.segment];return v>0?v:0}catch(e){return 0}};
+/* score against the master benchmark: 0 at 0.7x (or 1.3x), 60 at the norm, 100 at 1.5x (or 0.6x) */
+function scB(v,b,hi,fb){if(!isFinite(v))return NaN;if(!(b>0))return fb;if(hi)return v<=b?clamp((v-.7*b)/(.3*b),0,1)*60:60+clamp((v-b)/(.5*b),0,1)*40;return v>=b?clamp((1.3*b-v)/(.3*b),0,1)*60:60+clamp((b-v)/(.4*b),0,1)*40}
+function fiScore(o){const avg=a=>{a=a.filter(isFinite);return a.length?a.reduce((s,v)=>s+v,0)/a.length:NaN};
+ const qr=o.cl>0?(o.ca-o.stk)/o.cl:NaN,cr=o.cl>0?o.ca/o.cl:NaN,atnw=o.tnw+o.usl,ta=atnw>0?o.tol/atnw:NaN,der=atnw>0?o.tl/atnw:NaN,prop=o.ta>0?o.tnw/o.ta:NaN,roce=(o.tnw+o.usl+o.tl+o.cc)>0?o.ebit/(o.tnw+o.usl+o.tl+o.cc):NaN,debt=o.tl+o.cc,cd=debt>0?(o.pat+o.dep)/debt:NaN;
+ const g={liq:avg([scB(cr,bnch('CR'),true,sc(cr,1,1.5)),sc(qr,.6,1)]),sol:avg([scB(ta,bnch('TOLATNW'),false,sc(ta,4,1.5,false)),scB(der,bnch('DER'),false,sc(der,3,1,false)),sc(prop,.15,.4)]),prof:avg([sc(o.npm,0,.08),sc(roce,.05,.18)]),eff:avg([sc(o.ccc,150,45,false),sc(o.tat,.8,2)]),debt:avg([scB(o.dscr,bnch('DSCR'),true,sc(o.dscr,1,1.8)),scB(o.iscr,bnch('ISCR'),true,sc(o.iscr,1.2,3))]),cash:avg([sc(cd,.1,.35),sc(o.pat>0?(o.pat+o.dep)/o.sales:NaN,0,.1)])};
+ const W_=fiw(),WT=FIWK.reduce((a,k)=>a+W_[k],0);let n=0,d=0;Object.keys(g).forEach(k=>{if(isFinite(g[k])){n+=g[k]*W_[k];d+=W_[k]}});
+ return {g,total:d>=.5*WT?n/d:NaN,cov:d}}
+const bandOf=s=>!isFinite(s)?'Insufficient data':s>=70?'Satisfactory':s>=55?'Satisfactory with some weaknesses':s>=40?'Needs close monitoring':'High financial risk';
+/* ---- UI ---- */
+function viewFI(){
+ const T=fiPts(),sub=[['sum','Summary'],['z','Distress & manipulation tests'],['dp','DuPont & earnings quality'],['cy','Working-capital cycle'],['sg','Sustainable growth'],['sc','Weighted score'],['ap','Corrective actions']];
+ const nav=`<div class="sub noprint">${sub.map(s=>`<button class="${FI.sub===s[0]?'on':''}" data-act="fiGo" data-arg="${s[0]}">${s[1]}</button>`).join('')}</div>`;
+ const bn=`<div class="note">📎 <b>Supplementary analysis.</b> These tests are additional information for the appraising officer. They are not part of the bank-approved CMA (Forms I–VI) and are not printed in it. They use the same figures as the rest of the case.</div>`;
+ return nav+bn+({sum:fiSum,z:fiZ,dp:fiDP,cy:fiCY,sg:fiSG,sc:fiSC,ap:fiAP}[FI.sub]||fiSum)(T)+`<div class="noprint"><button class="btn alt" onclick="window.print()">Print this page</button></div>`}
+const H_=T=>T.map(o=>o.lab);
+function fiSum(T){const l=T[T.length-1],S=T.map(fiScore),sl=S[S.length-1],z=altman(l),b=T.length>1?beneish(l,T[T.length-2]):null,c=[];
+ c.push(`<b>Weighted score ${isFinite(sl.total)?sl.total.toFixed(0)+'/100 — '+bandOf(sl.total):'not available'}</b> for ${esc(l.lab)}.`);
+ if(z)c.push(`Altman Z″ is ${z.z.toFixed(2)} (${z.zone}).`);if(b)c.push(`Beneish M-score is ${b.m.toFixed(2)} (${b.flag==='Flag'?'above the −1.78 caution line':'below the −1.78 caution line'}).`);
+ c.push(`ROE ${fp(l.roe)} — mostly driven by ${duDriver(l,T[T.length-2])}.`);c.push(`Cash conversion cycle ${fd(l.ccc)}.`);
+ return fiMaster()+`<div class="card"><h2>Financial intelligence — summary</h2>${c.map(x=>`<p style="margin:6px 0">${x}</p>`).join('')}<p>Open each tab for the figures, the formula and the officer's comment.</p></div>`+fiAP(T,1)}
+function duDriver(o,p){if(!p)return 'margin, asset turnover and gearing together';const d={margin:o.npm-p.npm,'asset turnover':(o.tat-p.tat)/(p.tat||1),'gearing':(o.em-p.em)/(p.em||1)};const rel={margin:Math.abs((o.npm-p.npm)/(Math.abs(p.npm)||1)),'asset turnover':Math.abs(d['asset turnover']),gearing:Math.abs(d.gearing)};const k=Object.keys(rel).sort((a,b)=>rel[b]-rel[a])[0];return k}
+function fiZ(T){
+ const A=T.map(altman),B=T.map((o,i)=>i?beneish(o,T[i-1]):null),la=A[A.length-1],lb=B[B.length-1],c=[];
+ const rows=[{l:'Working capital ÷ total assets (X1)',v:A.map(a=>a?a.x1:NaN),f:fr},{l:'Net worth ÷ total assets (X2)',v:A.map(a=>a?a.x2:NaN),f:fr},{l:'EBIT ÷ total assets (X3)',v:A.map(a=>a?a.x3:NaN),f:fr},{l:'Tangible net worth ÷ outside liabilities (X4)',v:A.map(a=>a?a.x4:NaN),f:fr},{l:'Altman Z″ score',v:A.map(a=>a?a.z:NaN),f:fr,b:1}];
+ const zone=A.map(a=>a?a.zone:'-');
+ if(la){c.push(`Z″ is ${la.z.toFixed(2)}, in the <b>${la.zone}</b> zone (above 2.6 is safe, 1.1 to 2.6 is grey, below 1.1 is distress).`);
+  const w=[['X1',la.x1,'working capital is thin relative to assets'],['X3',la.x3,'operating profit is small relative to assets'],['X4',la.x4,'outsiders fund most of the assets']].sort((x,y)=>x[1]-y[1])[0];c.push(`The weakest component is ${w[0]}: ${w[2]}.`);
+  const zs=A.filter(Boolean).map(a=>a.z);if(zs.length>1)c.push(zs[zs.length-1]<zs[0]?'The score is weaker than in the first year shown, so the credit profile is slipping.':'The score is better than in the first year shown, so the credit profile is strengthening.')}
+ const mr=[{l:'Debtors index (DSRI)',k:'dsri'},{l:'Gross-margin index (GMI)',k:'gmi'},{l:'Asset-quality index (AQI)',k:'aqi'},{l:'Sales-growth index (SGI)',k:'sgi'},{l:'Depreciation index (DEPI)',k:'depi'},{l:'SG&A index (SGAI)',k:'sgai'},{l:'Leverage index (LVGI)',k:'lvgi'},{l:'Accruals ÷ assets (TATA)',k:'tata'}].map(r=>({l:r.l,v:B.map(b=>b?b[r.k]:NaN),f:fr}));
+ mr.push({l:'Beneish M-score',v:B.map(b=>b?b.m:NaN),f:fr,b:1});
+ if(lb){c.push(`Beneish M-score is ${lb.m.toFixed(2)}: ${lb.flag==='Flag'?'<b>above −1.78</b>, so the accounts show some pattern seen in companies that flatter their profits. This is a prompt to examine, not proof.':'below −1.78, so no manipulation pattern is signalled.'}`);
+  const hi=[['debtors growing faster than sales',lb.dsri>1.3],['margin falling',lb.gmi>1.1],['assets of doubtful quality rising',lb.aqi>1.25],['profit not backed by cash (accruals)',lb.tata>.03]].filter(x=>x[1]).map(x=>x[0]);if(hi.length)c.push('Drivers to examine: '+hi.join('; ')+'.')}
+ else c.push('The Beneish test needs at least two years of figures.');
+ return `<div class="card"><h2>Altman Z″ — financial distress</h2>${tbl(H_(T),rows)}<div class="note">Formula: Z″ = 6.56·X1 + 3.26·X2 + 6.72·X3 + 1.05·X4. Retained earnings are not captured separately in this app, so total net worth is used for X2; this flatters young or recently capitalised units. Built for non-listed, non-manufacturing and emerging-market firms; treat as indicative.</div></div>
+ <div class="card"><h2>Beneish M-score — earnings manipulation</h2>${tbl(H_(T),mr)}<div class="note">Formula: −4.84 + 0.920·DSRI + 0.528·GMI + 0.404·AQI + 0.892·SGI + 0.115·DEPI − 0.172·SGAI + 4.679·TATA − 0.327·LVGI. Accruals are worked out from the balance-sheet movements (no cash-flow statement needed). It was calibrated on listed US firms, so use it only as a screening pointer for small borrowers.</div></div>
+ <div class="card"><h2>Officer's comments</h2>${c.map(x=>`<p style="margin:6px 0;white-space:normal">${x}</p>`).join('')}</div>`}
+function fiDP(T){
+ const rows=[{l:'Net profit margin',v:T.map(o=>o.npm),f:fp},{l:'× Asset turnover (times)',v:T.map(o=>o.tat),f:fr},{l:'× Equity multiplier (times)',v:T.map(o=>o.em),f:fr},{l:'= Return on net worth',v:T.map(o=>o.roe),f:fp,b:1}];
+ const q=[{l:'Accruals ÷ total assets',v:T.map(o=>o.ta>0?o.accr/o.ta:NaN),f:fp},{l:'Estimated cash profit (PAT − accruals) ₹ L',v:T.map(o=>o.cfoEst),f:f2},{l:'Cash profit ÷ PAT',v:T.map(o=>o.pat>0?o.cfoEst/o.pat:NaN),f:fr},{l:'Other income ÷ PBT',v:T.map(o=>o.pbt>0?o.oi/o.pbt:NaN),f:fp},{l:'Effective tax rate',v:T.map(o=>o.pbt>0?(o.pbt-o.pat)/o.pbt:NaN),f:fp}];
+ const l=T[T.length-1],p=T[T.length-2],c=[];
+ c.push(`Return on net worth is ${fp(l.roe)}. ${p?`Compared with the previous year the main driver of change is <b>${duDriver(l,p)}</b>.`:''}`);
+ if(isFinite(l.em)&&l.em>3)c.push(`The equity multiplier of ${fx(l.em)} is high: much of the return is coming from borrowed money, which raises risk if profits dip.`);
+ if(p&&l.em>p.em*1.1&&l.npm<=p.npm)c.push('ROE is being held up by rising leverage while margin is not improving — leveraged, not operating, improvement.');
+ if(p&&l.tat<p.tat*.9)c.push('Asset turnover is falling: assets are growing faster than sales, which signals under-utilised capacity or idle stock.');
+ const qc=l.pat>0&&isFinite(l.cfoEst)?l.cfoEst/l.pat:NaN;
+ if(isFinite(qc))c.push(qc<.6?`Only ${(qc*100).toFixed(0)}% of the profit is estimated to be backed by cash — profit is tied up in debtors, stock or other assets. Earnings quality is weak.`:qc>1.3?'Cash profit exceeds book profit; earnings quality looks strong (check that creditors are not being stretched).':'Cash profit is in line with book profit; earnings quality looks acceptable.');
+ if(l.pbt>0&&l.oi/l.pbt>.2)c.push(`Other income is ${(l.oi/l.pbt*100).toFixed(0)}% of PBT. Check that it is recurring and not one-off.`);
+ return `<div class="card"><h2>DuPont analysis</h2>${tbl(H_(T),rows)}<div class="note">ROE = net profit margin × asset turnover × equity multiplier. Average balances are used where a prior year exists.</div></div><div class="card"><h2>Earnings quality</h2>${tbl(H_(T),q)}<div class="note">Accruals are the non-cash part of profit, worked out as the change in non-cash current assets less the change in operating liabilities, less depreciation. Large positive accruals mean profit is not turning into cash.</div></div><div class="card"><h2>Officer's comments</h2>${c.map(x=>`<p style="margin:6px 0;white-space:normal">${x}</p>`).join('')}</div>`}
+function fiCY(T){
+ const rows=[{l:'Stock days',v:T.map(o=>o.stkD),f:fd},{l:'Debtor days',v:T.map(o=>o.recD),f:fd},{l:'Operating cycle (stock + debtor)',v:T.map(o=>o.oc),f:fd,b:1},{l:'Less: creditor days',v:T.map(o=>o.credD),f:fd},{l:'Cash conversion cycle',v:T.map(o=>o.ccc),f:fd,b:1}];
+ const l=T[T.length-1],f=T.find(o=>isFinite(o.ccc))||l,c=[],rel=(l.ccc-f.ccc)*l.sales/365;
+ c.push(`The cash conversion cycle is ${fd(l.ccc)} (${fd(l.oc)} operating cycle less ${fd(l.credD)} of supplier credit).`);
+ if(T.length>1)c.push(l.ccc>f.ccc*1.05?`The cycle has lengthened by ${Math.round(l.ccc-f.ccc)} days since ${esc(f.lab)}, tying up about ₹ ${fmt(Math.abs(rel))} lakh more in working capital at the current sales level.`:l.ccc<f.ccc*.95?`The cycle has shortened by ${Math.round(f.ccc-l.ccc)} days since ${esc(f.lab)}, releasing about ₹ ${fmt(Math.abs(rel))} lakh of working capital.`:'The cycle is broadly stable.');
+ if(l.credD>l.oc*.9)c.push('Creditors fund almost the whole operating cycle. This is cheap finance, but payment delays can disrupt supplies.');
+ if(l.recD>90)c.push('Debtor days above 90 are a concern; ask for the ageing of debtors.');
+ c.push('Each day of cash cycle is worth about ₹ '+fmt(l.sales/365)+' lakh of working capital at the current sales level.');
+ return `<div class="card"><h2>Operating cycle and cash conversion cycle</h2>${tbl(H_(T),rows)}<div class="note">Stock days use cost of sales, debtor days use sales and creditor days use raw material consumed, all on 365 days.</div></div><div class="card"><h2>Officer's comments</h2>${c.map(x=>`<p style="margin:6px 0;white-space:normal">${x}</p>`).join('')}</div>`}
+function fiSG(T){
+ const sg=T.map((o,i)=>{const p=T[i-1];if(!p||!(p.tnw>0))return {r:NaN,b:NaN,g:NaN,a:NaN};const ret=o.pat>0?clamp((o.nw-p.nw)/o.pat,0,1):NaN,roe=o.pat/p.tnw,g=isFinite(ret)?roe*ret/(1-roe*ret):NaN;return {r:roe,b:ret,g,a:p.sales>0?o.sales/p.sales-1:NaN}});
+ const rows=[{l:'Return on opening net worth',v:sg.map(s=>s.r),f:fp},{l:'Retention (share of profit kept in the business)',v:sg.map(s=>s.b),f:fp},{l:'Sustainable growth rate',v:sg.map(s=>s.g),f:fp,b:1},{l:'Actual sales growth',v:sg.map(s=>s.a),f:fp},{l:'Growth gap (actual − sustainable)',v:sg.map(s=>s.a-s.g),f:fp}];
+ const l=sg[sg.length-1],c=[];
+ if(isFinite(l.g)){c.push(`The business can grow about ${(l.g*100).toFixed(1)}% a year from its own profits without new equity or higher gearing; actual sales growth is ${fp(l.a)}.`);
+  c.push(l.a>l.g+.03?'Growth is faster than internal accruals can fund, so it must come from more borrowing, supplier credit or fresh capital. Check that working-capital limits and gearing can take this.':l.a<l.g-.03?'Growth is below what the business could sustain; there is spare capacity to expand or to build net worth.':'Growth is in line with the internal funding capacity.')}
+ else c.push('Not available — needs positive profit and at least two years.');
+ return `<div class="card"><h2>Sustainable growth rate</h2>${tbl(H_(T),rows)}<div class="note">SGR = ROE × retention ÷ (1 − ROE × retention), on opening net worth. Retention is taken from the change in net worth against profit, so drawings and withdrawals are included.</div></div><div class="card"><h2>Officer's comments</h2>${c.map(x=>`<p style="margin:6px 0;white-space:normal">${x}</p>`).join('')}</div>`}
+function fiSC(T){P.fiw=P.fiw||{};
+ const S=T.map(fiScore),nm={liq:'Liquidity',sol:'Solvency',prof:'Profitability',eff:'Efficiency',debt:'Debt service',cash:'Cash flow'};
+ const rows=Object.keys(nm).map(k=>({l:`${nm[k]} (weight ${(100*fiw()[k]/FIWK.reduce((a,x)=>a+fiw()[x],0)).toFixed(0)}%)`,v:S.map(s=>s.g[k]),f:v=>isFinite(v)?v.toFixed(0):'n/a'}));rows.push({l:'Weighted score /100',v:S.map(s=>s.total),f:v=>isFinite(v)?v.toFixed(0):'n/a',b:1});
+ const l=S[S.length-1],c=[];c.push(isFinite(l.total)?`Latest weighted score is ${l.total.toFixed(0)}/100: <b>${bandOf(l.total)}</b>.`:'Score not available.');
+ const ks=Object.keys(nm).filter(k=>isFinite(l.g[k])).sort((a,b)=>l.g[a]-l.g[b]);if(ks.length){c.push(`Weakest area: ${nm[ks[0]]} (${l.g[ks[0]].toFixed(0)}). Strongest: ${nm[ks[ks.length-1]]} (${l.g[ks[ks.length-1]].toFixed(0)}).`)}
+ if(S.length>1&&isFinite(S[0].total)&&isFinite(l.total))c.push(l.total>S[0].total+5?'The score has improved since the first year shown.':l.total<S[0].total-5?'The score has deteriorated since the first year shown.':'The score is broadly unchanged.');
+ const hs=S.filter((s,i)=>T[i].hist&&isFinite(s.total)).length;if(hs&&S.slice(0,T.filter(o=>o.hist).length).some(s=>s.g.debt!==s.g.debt))c.push('Debt-service scores are missing for past years because DSCR is projected only.');
+ return `<div class="card noprint"><h2>Edit weights</h2><div class="note" style="margin-top:0">Change how much each area counts. Enter any numbers (for example 30, 20, 10...); the app converts them to percentages. Defaults are 20/25/10/5/25/15. Saved with this case.</div><div class="row">${Object.keys(nm).map(k=>`<label style="display:inline-block;margin:4px 8px 4px 0">${nm[k]}<br><input type="number" min="0" step="1" style="width:76px" value="${fiw()[k]}" data-p="fiw.${k}" data-t="n"></label>`).join('')}</div><button class="btn alt" data-act="fiwReset">Reset to default weights</button></div><div class="card"><h2>Weighted financial score (banker view)</h2>${tbl(H_(T),rows)}<div class="note">Where your Master Parameters give a norm (current ratio, TOL/ATNW, debt-equity, DSCR and interest cover for the borrower's segment), the ratio scores 60 when it just meets the norm, 100 when it is 50% better and 0 when it is 30% worse. The other ratios (quick ratio, proprietary ratio, margins, returns, cycle days, turnover and cash flow) have no master norm, so general default ranges are used. The default weights are 20/25/10/5/25/15 for liquidity, solvency, profitability, efficiency, debt service and cash flow; you can change them above. The score is a screening aid and is not the bank's approved rating model; the rating scorecard on tab 8 remains the basis.</div></div><div class="card"><h2>Officer's comments</h2>${c.map(x=>`<p style="margin:6px 0;white-space:normal">${x}</p>`).join('')}</div>`}
+function fiActions(T){
+ const l=T[T.length-1],p=T[T.length-2],A=[],S=fiScore(l),z=altman(l),b=p?beneish(l,p):null;
+ const add=(sev,what,how,impact)=>A.push({sev,what,how,impact});
+ if(l.recD>75){const tgt=60,rel=(l.recD-tgt)/365*l.sales;add('High',`Debtor days are ${fd(l.recD)}.`,'Tighten credit terms, follow up overdue bills, offer small early-payment discounts, and take advance or part payment on large orders.',`Reaching ${tgt} days releases about ₹ ${fmt(rel)} lakh of working capital.`)}
+ if(l.stkD>90){const tgt=60,rel=(l.stkD-tgt)/365*l.cos;add('Medium',`Stock days are ${fd(l.stkD)}.`,'Clear slow-moving stock, set reorder levels and avoid bulk buying beyond demand.',`Reaching ${tgt} days frees about ₹ ${fmt(rel)} lakh.`)}
+ const bT=bnch('TOLATNW')||3,atn=l.tnw+l.usl;if(atn>0&&l.tol/atn>bT)add('High',`TOL/ATNW is ${fx(l.tol/atn)}, above the master norm of ${bT}.`,'Increase promoter funds (capital or unsecured loans from promoters that are subordinated), retain profits and cut drawings.',`Meeting ${bT} needs about ₹ ${fmt(Math.max(0,l.tol/bT-atn))} lakh more net worth.`);
+ const bD=bnch('DSCR')||1.25;if(isFinite(l.dscr)&&l.dscr<bD)add('High',`DSCR is ${fx(l.dscr)}, below the master norm of ${bD}.`,'Lengthen the tenor within norms, reduce the loan, raise promoter margin, or improve margins.',`Reaching ${bD} needs about ${((bD/l.dscr-1)*100).toFixed(0)}% more cash accrual or a correspondingly smaller instalment.`);
+ const bC=bnch('CR')||1.2;if(l.cl>0&&l.ca/l.cl<bC*1.05)add('Medium',`Current ratio is ${fx(l.ca/l.cl)} against the master norm of ${bC}.`,'Fund part of the working-capital gap from long-term sources and reduce current borrowings.',`Meeting ${bC} needs about ₹ ${fmt(Math.max(0,(bC*l.cl-l.ca)/(bC-1)))} lakh more long-term funds in working capital.`);
+ if(isFinite(l.npm)&&p&&l.npm<p.npm-.005)add('Medium','Net margin is falling.','Review raw-material and power costs, pricing and wastage; control overheads.',`Each 1% of margin recovered adds about ₹ ${fmt(l.sales/100)} lakh of profit.`);
+ if(isFinite(l.iscr)&&l.iscr<2)add('Medium',`Interest cover is ${fx(l.iscr)}.`,'Prepay costly debt from surplus cash, renegotiate the rate, or reduce reliance on short-term borrowing.','');
+ if(b&&b.flag==='Flag')add('Review','The M-score is above the caution line.','Reconcile sales with GST returns and bank credits, check debtors ageing and capitalised expenses.','');
+ if(z&&z.zone!=='Safe')add(z.zone==='Distress'?'High':'Medium',`Altman Z″ is in the ${z.zone.toLowerCase()} zone.`,'Treat as a monitoring signal: obtain quarterly figures and a stock and debtor statement.','');
+ if(isFinite(l.cfoEst)&&l.pat>0&&l.cfoEst/l.pat<.6)add('Medium','Profit is not turning into cash.','Examine debtors and stock build-up; consider cash-flow-based covenants.','');
+ const rank={High:0,Medium:1,Review:2};A.sort((a,b)=>rank[a.sev]-rank[b.sev]);return A}
+function fiAP(T,compact){const A=fiActions(T||fiPts());
+ return `<div class="card"><h2>Corrective action plan${compact?' (top items)':''}</h2>${A.length?(compact?A.slice(0,3):A).map((a,i)=>`<div class="note ${a.sev==='High'?'bad':''}" style="white-space:normal"><b>${i+1}. [${a.sev}] ${esc(a.what)}</b><br>${esc(a.how)}${a.impact?'<br><i>'+esc(a.impact)+'</i>':''}</div>`).join(''):'<div class="note">✔ No weak areas found in the screening tests.</div>'}</div>`}
+Object.assign(ACT,{fiwReset(){P.fiw={};persist();rerender()},fiGo(a){FI.sub=a;rerender()}});
+
+function fiMaster(){
+ const g=covGrid(),Y=M.ys,seg=(SEGS.find(x=>x[0]===P.entity.segment)||[0,''])[1],T=fiPts().slice(M.hist.length);
+ const rows=Object.keys(g.res).map(k=>{const r=g.res[k],vals=Y.map(y=>y[PKEY[k]]),fin=vals.filter(isFinite);if(!(r.b>0))return `<tr><td>${BENCH_DEFAULT[k].n}</td><td class="n">n/a for this segment</td><td class="n">-</td><td class="n">-</td><td>-</td></tr>`;
+  const worst=fin.length?(r.dir==='min'?Math.min(...fin):Math.max(...fin)):NaN,head=isFinite(worst)?(r.dir==='min'?(worst-r.b)/r.b:(r.b-worst)/r.b):NaN,ok=isFinite(head)&&head>=0;
+  return `<tr><td>${BENCH_DEFAULT[k].n}</td><td class="n">${r.dir==='min'?'≥ ':'≤ '}${r.b}</td><td class="n">${fx(worst)}</td><td class="n ${ok?'c-ok':'c-bad'}">${isFinite(head)?(head*100).toFixed(0)+'%':'-'}</td><td class="${ok?'c-ok':'c-bad'}">${isFinite(head)?(ok?'Meets norm':'Below norm'):'-'}</td></tr>`}).join('');
+ const dif=[['Current ratio',T.map((o,i)=>o.cl>0?o.ca/o.cl-Y[i].cr:0)],['TOL / TNW',T.map((o,i)=>o.tnw>0&&isFinite(Y[i].tolTnw)?o.tol/o.tnw-Y[i].tolTnw:0)],['DSCR',T.map((o,i)=>isFinite(o.dscr)&&isFinite(Y[i].dscr)?o.dscr-Y[i].dscr:0)]].map(x=>[x[0],Math.max(...x[1].map(Math.abs))]),okc=dif.every(x=>x[1]<0.005);
+ return `<div class="card"><h2>Against your master benchmarks</h2><p>Norms from Master Parameters for <b>${esc(seg)}</b> (changeable on the Covenants tab). The value shown is the weakest projected year.</p><div class="tw"><table><tr><th>Ratio</th><th class="n">Master norm</th><th class="n">Weakest year</th><th class="n">Headroom</th><th>Status</th></tr>${rows}</table></div>
+ <div class="note">Ratios with no master norm — Altman Z″, Beneish M, cash conversion cycle, sustainable growth, ROE and the quick ratio — use general default ranges, shown on each tab. Cross-check: current ratio, TOL/TNW and DSCR recomputed on this tab ${okc?'<b class="c-ok">agree with the engine (difference below 0.005)</b>':'<b class="c-bad">differ from the engine: '+dif.filter(x=>x[1]>=.005).map(x=>x[0]+' by '+x[1].toFixed(3)).join(', ')+'</b>'}.</div></div>`}
+/* ===== v1.5 BANKER: trial balance import (CSV / pasted from Excel or Tally) into the Historical tab ===== */
+const TBI={open:false,text:'',rows:null,col:0,unit:'1',stk:'b',notes:[],err:''};
+const TBMAP=[ /* [regex, stmt, key, why] — first match wins; order matters */
+ [/interest (received|income|on (fd|fixed|deposit|income tax refund))|interest from|dividend|discount received|commission received|rent received|misc.*income|other income|sundry (income|balances w)|profit on sale/i,'op','oi'],
+ [/depreciation/i,'op','dep'],
+ [/bank (charges|commission)|interest|finance charge|processing fee|loan processing|lc commission|bg commission/i,'op','interest'],
+ [/provision for (income )?tax|income tax expense|current tax|tax expense|\btax\b.*(provision|expense)/i,'op','tax'],
+ [/wages|labou?r|job work|factory salar|piece rate|contract labou?r/i,'op','lab'],
+ [/power|electricity|fuel|diesel|coal|furnace oil|\bgas\b/i,'op','pow'],
+ [/(factory|manufacturing|production) (exp|charge|overhead)|repairs? (&|and)? ?maint.*(plant|machin)|consumable|processing charges|freight inward|carriage inward|cartage inward|loading|unloading|testing/i,'op','omf'],
+ [/opening stock/i,'op','openStk'],
+ [/raw material (stock|inventory)|stores (&|and) spares|stock of raw/i,'bs','rm'],
+ [/work.in.(progress|process)|\bwip\b/i,'bs','wip'],
+ [/finished goods|closing stock|stock.in.trade|inventory|stock of goods|traded goods|stock/i,'bs','fg'],
+ [/purchase|raw material|material consumed|stores|packing material|packaging|direct (exp|material)|import/i,'op','rmc'],
+ [/sales|turnover|revenue|service income|income from (service|operations)|fees received|export (income|incentive)|job work income|labou?r charges received/i,'op','sales'],
+ [/cash credit|\bcc\b|overdraft|\bod\b|packing credit|working capital (loan|limit)|bill discounting|cc a\/c|od a\/c|\bwcdl\b|\bfbp\b|\bfbd\b/i,'bs','cc'],
+ [/unsecured loan|loan(s)? from (promoter|director|partner|proprietor|relative|friends|family)|director'?s loan|partner'?s loan/i,'bs','usl'],
+ [/term loan|vehicle loan|machinery loan|mortgage|\bemi\b|secured loan|loan from (bank|nbfc)|housing loan|business loan|equipment loan|\bgecl\b/i,'bs','tl'],
+ [/capital a\/?c|capital account|proprietor|share capital|partners?'? capital|reserve|surplus|retained|drawings?|p ?& ?l a\/?c|profit (&|and) loss|opening balance equity|current account.*(partner|proprietor)|equity/i,'bs','nw'],
+ [/sundry creditors|creditors|trade payable|accounts payable|bills payable/i,'bs','cred'],
+ [/intangible|preliminary|pre-?operative|goodwill|deferred (revenue|expenditure)|software|trademark|patent/i,'bs','intang'],
+ [/fixed assets?|plant|machiner|building|furniture|vehicle|computer|equipment|land|tangible|capital work|office equipment|electrical (fitting|install)|tools|\bwip\b.*capital/i,'bs','nb'],
+ [/sundry debtors|debtors|trade receivable|accounts receivable|bills receivable/i,'bs','rec'],
+ [/investment|security deposit|fixed deposit|\bfd\b|margin money|long.?term|lien|mutual fund|shares held/i,'bs','nca'],
+ [/outstanding|payable|provision|\bgst\b.*(payable|output|liab)|output (gst|igst|cgst|sgst)|\btds\b.*payable|duty|statutory|advance from customer|customer advance|pf|esi|bonus|salary payable|audit fee|unearned/i,'bs','ocl'],
+ [/advance|prepaid|deposits? (paid|with)|input (gst|igst|cgst|sgst)|\bitc\b|gst (input|credit|receivable)|\btds\b|\btcs\b|receivable|staff (loan|advance)|loans? (&|and) advances|balance with|accrued income|income tax (refund|paid)/i,'bs','oca'],
+ [/cash|petty|bank|hdfc|sbi|icici|axis|pnb|canara|union bank|central bank|bank of|kotak|yes bank|idbi|indusind|current a\/?c/i,'bs','cash'],
+ [/\badmin|office exp|selling|advertis|marketing|travel|printing|stationery|telephone|postage|legal|professional|audit fee|\brent\b|repairs?\b|insurance|commission|conveyance|general exp|miscellaneous/i,'op','sga']];
+const TBKEYS=[['op:sales','P&L · Net sales'],['op:rmc','P&L · Raw material / purchases'],['op:openStk','P&L · Opening stock'],['op:lab','P&L · Direct wages'],['op:pow','P&L · Power & fuel'],['op:omf','P&L · Other manufacturing exp.'],['op:dep','P&L · Depreciation'],['op:sga','P&L · Selling, admin & general'],['op:oi','P&L · Other income'],['op:interest','P&L · Interest & finance charges'],['op:tax','P&L · Tax provision'],['bs:nw','BS · Net worth (capital & reserves)'],['bs:usl','BS · Unsecured loans from promoters'],['bs:tl','BS · Term loans'],['bs:cc','BS · Working capital borrowings'],['bs:cred','BS · Sundry creditors'],['bs:ocl','BS · Other current liabilities'],['bs:nb','BS · Net fixed assets'],['bs:intang','BS · Intangible assets'],['bs:nca','BS · Investments & non-current'],['bs:rm','BS · Raw material stock'],['bs:wip','BS · Work-in-progress'],['bs:fg','BS · Finished goods / stock'],['bs:rec','BS · Receivables'],['bs:oca','BS · Advances & other current assets'],['bs:cash','BS · Cash & bank'],['x:skip','Ignore this line']];
+function tbNum(s){if(s==null)return null;let t=String(s).trim();if(!t)return null;let neg=false,side='';const m=t.match(/(dr|cr)\.?\s*$/i);if(m){side=m[1].toLowerCase();t=t.slice(0,m.index)}if(/^\(.*\)$/.test(t.trim())){neg=true;t=t.trim().slice(1,-1)}if(/-/.test(t)&&/^\s*-/.test(t)){neg=!neg;t=t.replace('-','')}t=t.replace(/[₹,\s]/g,'');if(!/^\d*\.?\d+$/.test(t))return null;let v=parseFloat(t);if(neg)v=-v;return {v,side}}
+function tbParse(text){
+ const notes=[],lines=text.split(/\r?\n/).filter(l=>l.trim());if(lines.length<3)return {err:'Paste or upload at least a few rows of the trial balance.'};
+ const dl=lines.filter(l=>l.includes('\t')).length>=lines.length/2?'\t':[',',';','|'].map(x=>[x,lines.slice(0,15).reduce((a,l)=>a+l.split(x).length,0)]).sort((a,b)=>b[1]-a[1])[0][0];
+ const rows=lines.map(l=>splitCSV(l,dl));let hr=-1,cD=-1,cC=-1,cB=-1;
+ for(let i=0;i<Math.min(rows.length,20);i++){const r=rows[i].map(x=>x.toLowerCase());const d=r.findIndex(x=>/^(debit|dr\.?|debit amount|debit balance)/.test(x)),c=r.findIndex(x=>/^(credit|cr\.?|credit amount|credit balance)/.test(x));if(d>=0&&c>=0){hr=i;cD=d;cC=c;break}const b=r.length>=2?r.findIndex(x=>/closing|balance|amount/.test(x)):-1;if(b>=0&&hr<0){hr=i;cB=b}}
+ const items=[];let dr=0,cr=0;
+ for(let i=hr+1;i<rows.length;i++){const r=rows[i];const label=(r.find(x=>x&&/[A-Za-z]/.test(x)&&tbNum(x)==null)||'').trim();if(!label||/^(grand\s*)?total|^particulars|^difference|^trial balance|^opening balance|^as on|^for the/i.test(label))continue;let net=null;
+  if(cD>=0){const d=tbNum(r[cD]),c=tbNum(r[cC]);if(!d&&!c)continue;net=(d?d.v:0)-(c?c.v:0);dr+=d?Math.max(0,d.v):0;cr+=c?Math.max(0,c.v):0}
+  else{let idx=cB>=0?cB:-1;if(idx<0){for(let j=r.length-1;j>=0;j--)if(tbNum(r[j])!=null&&r[j]!==label){idx=j;break}}const cn=idx>=0?tbNum(r[idx]):null;if(!cn)continue;let side=cn.side||(r[idx+1]&&/^(dr|cr)\.?$/i.test(r[idx+1].trim())?r[idx+1].trim().toLowerCase().slice(0,2):'');net=side==='cr'?-Math.abs(cn.v):side==='dr'?Math.abs(cn.v):cn.v;if(!side)notes.push('single');net>0?dr+=net:cr-=net}
+  items.push({label,net})}
+ if(!items.length)return {err:'No ledger lines with an amount were found. Check that the file has the ledger name and a Debit/Credit or closing-balance column.'};
+ if(notes.includes('single'))notes.splice(0,notes.length,'The balances had no Dr/Cr marking: positive numbers were treated as debit and negative as credit. Check the signs.');else notes.length=0;
+ if(hr<0)notes.push('No Debit/Credit heading was found; the first text column and the last numeric column were used.');
+ return {items,dr,cr,notes}}
+function tbClass(label,net){for(const m of TBMAP)if(m[0].test(label))return {k:m[1]+':'+m[2],conf:1};return net>=0?{k:'op:sga',conf:0}:{k:'op:oi',conf:0}}
+function tbCalc(){
+ const unit=+TBI.unit,tot={},P_=TBI.rows;P_.forEach(r=>{if(r.k==='x:skip')return;const [st,key]=r.k.split(':'),asDebit=(st==='op'&&key!=='sales'&&key!=='oi')||['nb','intang','nca','rm','wip','fg','rec','oca','cash'].includes(key),val=(asDebit?r.net:-r.net)*unit/1e5;tot[r.k]=(tot[r.k]||0)+val});
+ const g=k=>tot[k]||0,op={},bs={};
+ ['sales','lab','pow','omf','dep','sga','oi','interest','tax'].forEach(k=>op[k]=g('op:'+k));
+ ['usl','tl','cc','cred','ocl','nb','intang','nca','rm','wip','fg','rec','oca','cash'].forEach(k=>bs[k]=g('bs:'+k));
+ const pur=g('op:rmc'),open=g('op:openStk');let rmc=pur,adj=0,notes=[];
+ if(TBI.stk==='b'){const prev=TBI.col>0?P.hist[TBI.col-1].bs:null,pwf=prev?n0(prev.wip)+n0(prev.fg):0;
+  if(TBI.col===0){rmc=pur+open-bs.rm;adj=-(bs.wip+bs.fg)}else{rmc=pur+open-bs.rm-pwf;adj=0}
+  notes.push('Stock method (b): cost of materials = purchases + opening stock − closing raw material'+(TBI.col===0?'; closing WIP and finished goods taken as the stock adjustment.':', less the earlier year\'s WIP and finished goods which the app derives from the balance sheets.'))}
+ else rmc=pur+open;
+ op.rmc=rmc;op.stockAdj=adj;
+ const income=op.sales+op.oi,exp=op.rmc+op.lab+op.pow+op.omf+op.dep+op.sga+op.interest+op.tax+(TBI.stk==='b'&&TBI.col===0?adj:0)+(TBI.stk==='b'&&TBI.col>0?(prevWF()-(bs.wip+bs.fg)):0);
+ const nwLedgers=g('bs:nw'),profit=income-exp;bs.nw=nwLedgers+profit;bs.tlCurr=Math.min(n0(P.hist[TBI.col].bs.tlCurr),bs.tl);
+ const ta=bs.nb+bs.intang+bs.nca+bs.rm+bs.wip+bs.fg+bs.rec+bs.oca+bs.cash,tl=bs.nw+bs.usl+bs.tl+bs.cc+bs.cred+bs.ocl;
+ return {op,bs,profit,nwLedgers,diff:ta-tl,notes}}
+function prevWF(){const p=TBI.col>0?P.hist[TBI.col-1].bs:null;return p?n0(p.wip)+n0(p.fg):0}
+function viewTB(){
+ const labs=[0,1,2].map(i=>P.histLabels[i]||'Year '+(i+1));
+ if(!TBI.rows){return `<div class="card"><h2>Import trial balance</h2><p>Export the closing trial balance from Tally, Busy or Excel as CSV (or copy the rows and paste them). It needs the ledger name and either Debit and Credit columns, or a closing balance with Dr/Cr. The app maps each ledger to a Historical-tab head; you review the mapping before anything is changed.</p>
+ <div class="row3">${field('Fill which year column',`<select onchange="TBI.col=+this.value">${labs.map((l,i)=>`<option value="${i}"${TBI.col===i?' selected':''}>${esc(l)}</option>`).join('')}</select>`)}${field('Amounts in the file are in',`<select onchange="TBI.unit=this.value">${[['1','Rupees'],['1000','Thousands'],['100000','Lakhs'],['10000000','Crores']].map(u=>`<option value="${u[0]}"${TBI.unit===u[0]?' selected':''}>${u[1]}</option>`).join('')}</select>`)}</div>
+ ${field('How is stock shown?',`<select onchange="TBI.stk=this.value"><option value="b"${TBI.stk==='b'?' selected':''}>Opening stock is in expenses; closing stock only as an asset (usual TB)</option><option value="a"${TBI.stk==='a'?' selected':''}>Cost of goods already includes the stock change</option></select>`)}
+ <label class="btn" style="display:inline-block">Choose Excel / CSV file<input type="file" accept=".xlsx,.csv,.txt,.tsv" style="display:none" onchange="ACT.tbFile(this)"></label>
+ ${FX.sbtn('tb')}<textarea rows="6" style="width:100%;margin-top:8px" placeholder="…or paste the trial balance rows here" oninput="TBI.text=this.value">${esc(TBI.text)}</textarea>
+ <button class="btn" data-act="tbRead">Read and map ▶</button> <button class="btn alt" data-act="tbClose">Cancel</button>${TBI.err?`<div class="note bad">${esc(TBI.err)}</div>`:''}</div>`}
+ const C=tbCalc(),fix=TBI.rows.filter(r=>r.conf===0&&r.k!=='x:skip').length;
+ const opt=k=>TBKEYS.map(o=>`<option value="${o[0]}"${o[0]===k?' selected':''}>${o[1]}</option>`).join('');
+ const heads=[['Net sales',C.op.sales],['Raw material consumed',C.op.rmc],['Direct wages',C.op.lab],['Power & fuel',C.op.pow],['Other mfg. expenses',C.op.omf],['Depreciation',C.op.dep],['Selling, admin & general',C.op.sga],['Other income',C.op.oi],['Interest & finance',C.op.interest],['Tax',C.op.tax],['Net worth (incl. profit)',C.bs.nw],['Unsecured loans',C.bs.usl],['Term loans',C.bs.tl],['Working-capital borrowings',C.bs.cc],['Creditors',C.bs.cred],['Other current liabilities',C.bs.ocl],['Net fixed assets',C.bs.nb],['Intangibles',C.bs.intang],['Investments & non-current',C.bs.nca],['Raw material stock',C.bs.rm],['WIP',C.bs.wip],['Finished goods',C.bs.fg],['Receivables',C.bs.rec],['Advances & other CA',C.bs.oca],['Cash & bank',C.bs.cash]];
+ return `<div class="card"><h2>Check the mapping — ${esc(labs[TBI.col])}</h2>
+ <div class="note ${Math.abs(TBI.dr-TBI.cr)*TBI.unit/1e5>0.01?'bad':''}">Trial balance totals: debit ₹ ${fmt(TBI.dr*TBI.unit/1e5)} L, credit ₹ ${fmt(TBI.cr*TBI.unit/1e5)} L ${Math.abs(TBI.dr-TBI.cr)*TBI.unit/1e5>0.01?'— they do not agree; some ledgers may be missing.':'— agree.'}</div>
+ ${TBI.notes.map(n=>`<div class="note bad">${esc(n)}</div>`).join('')}${fix?`<div class="note">🟠 ${fix} ledger(s) are shaded: the app could not recognise the name and guessed (expense or income). Please check them.</div>`:''}
+ <div class="tw"><table><tr><th>Ledger</th><th class="n">Dr − Cr</th><th>Maps to</th></tr>${TBI.rows.map((r,i)=>`<tr style="${r.conf===0?'background:#fff7ed':''}"><td style="white-space:normal">${esc(r.label)}</td><td class="n">${fmt(r.net)}</td><td><select onchange="ACT.tbSet(${i},this.value)">${opt(r.k)}</select></td></tr>`).join('')}</table></div></div>
+ <div class="card"><h2>Result in ₹ Lakhs</h2><div class="tw"><table>${heads.map(h=>`<tr><td>${h[0]}</td><td class="n">${fmt(h[1])}</td></tr>`).join('')}</table></div>
+ <p>Profit for the year from the trial balance: <b>₹ ${fmt(C.profit)} L</b> (net worth = capital and reserve ledgers ₹ ${fmt(C.nwLedgers)} L + this profit).</p>
+ <div class="note ${Math.abs(C.diff)>0.05?'bad':''}">Balance sheet check: assets less liabilities = <b>₹ ${fmt(C.diff)} L</b> ${Math.abs(C.diff)>0.05?'(should be 0). Usual reasons: closing stock not entered as a ledger, a wrong mapping, or missing ledgers.':'— balances.'}</div>
+ ${C.notes.map(n=>`<div class="note">${esc(n)}</div>`).join('')}
+ <button class="btn" data-act="tbApply">Write to ${esc(labs[TBI.col])} ▶</button> ${Math.abs(C.diff)>0.05?`<button class="btn alt" data-act="tbApplyBal">Write and adjust net worth by ₹ ${fmt(C.diff)} L</button>`:''} <button class="btn alt" data-act="tbBack">Back</button>
+ <div class="note">Writing replaces the figures in that year's column of the Historical tab. Use Undo (top bar) if needed. Closing stock, tax provision and Dr/Cr treatment depend on how your accountant keeps the books — always compare with the audited statements.</div></div>`}
+{const _vh=viewHist;viewHist=function(){if(P.mode==='GF')return _vh();return TBI.open?viewTB():`<div class="card noprint"><h2>Quick fill</h2><p>Have a trial balance? Import it instead of typing every figure.</p><button class="btn" data-act="tbOpen">Import trial balance</button></div>`+_vh()}; VIEW.hist=viewHist}
+Object.assign(ACT,{tbOpen(){TBI.open=true;TBI.rows=null;TBI.err='';rerender()},tbClose(){TBI.open=false;rerender()},tbBack(){TBI.rows=null;rerender()},
+ tbFile(el){const f=el.files[0];if(!f)return;el.value='';FX.read(f).then(t=>{TBI.text=t.text;ACT.tbRead()}).catch(e=>{TBI.err=e.message||'Could not read the file';rerender()})},
+ tbRead(){const t=tbParse(TBI.text||'');if(t.err){TBI.err=t.err;return rerender()}TBI.err='';TBI.dr=t.dr;TBI.cr=t.cr;TBI.notes=t.notes;TBI.rows=t.items.map(i=>{const c=tbClass(i.label,i.net);return {label:i.label,net:i.net,k:c.k,conf:c.conf}});rerender()},
+ tbSet(i,k){TBI.rows[i].k=k;TBI.rows[i].conf=1;rerender()},
+ tbApply(bal){const C=tbCalc(),h=P.hist[TBI.col];['sales','rmc','lab','pow','omf','dep','sga','oi','interest','tax'].forEach(k=>h.op[k]=Math.round(C.op[k]*100)/100);if(TBI.col===0)h.op.stockAdj=Math.round(C.op.stockAdj*100)/100;
+  ['usl','tl','tlCurr','cc','cred','ocl','nb','intang','nca','rm','wip','fg','rec','oca','cash'].forEach(k=>h.bs[k]=Math.round(C.bs[k]*100)/100);h.bs.nw=Math.round((C.bs.nw+(bal?C.diff:0))*100)/100;
+  persist();TBI.open=false;TBI.rows=null;recompute();render();toast('Trial balance written to the Historical tab')},
+ tbApplyBal(){ACT.tbApply(true)}});
+
 /* ===== Banker Suite: help content ===== */
 window.HELP_CFG={
  key:'bankersuite',name:'MSME Credit Appraisal, CMA & DPR Suite',version:APP_VERSION,date:APP_DATE,versionUrl:'banker-suite-version.json',
  byline:'Developed by Anil Sharma, Former General Manager, Central Bank of India.',email:'anilrajhor@gmail.com',
- changelog:[{v:'1.3.1',d:APP_DATE,n:'Automatic assessment of PC, FBP, LC and BG limits against indicative need, contingent-liabilities note under the balance sheet, and a printable Sanction Terms & Conditions page.'},{v:'1.3.0',d:APP_DATE,n:'Portfolio view of all cases with loan-review checklist, best / base / worst scenarios with break-even chart, backup sharing to Google Drive and installable offline app.'},{v:'1.2.2',d:APP_DATE,n:'DPG limit, total non-fund exposure, working-capital gap and automatic EWS and withdrawal-eligibility status, as in the CMA workbook.'},{v:'1.2.1',d:APP_DATE,n:'Export-finance interest cost and a Year-1 DSCR sensitivity on the Facility tab.'},{v:'1.2.0',d:APP_DATE,n:'Facility, Export & KYC window: MSME category, export finance (PC / FBP), LC / BG limits and fees, KYC and rating metadata, monitoring frequencies, holding-period variance alert, MPBF margin check, withdrawal policy, live key-metrics summary, memo lines in historical accounts (domestic / export sales, employee cost, capital subsidy, CWIP, advances), bank name and sign-off on reports, and borrower statements from the Bank Pack (cash flow, funds flow, GST, TDS, BRS, depreciation, MIS).'},{v:'1.1.0',d:APP_DATE,n:'Imports Bank Pack version 2 and shows the borrower\'s annexures (debtors, creditors, stock, fixed assets, loans) for checking.'},{v:'1.0.0',d:'2026-12-09',n:'First release: project cost and means, driver-based projections, three-method working capital, monthly term-loan schedule, DSCR, covenants and EWS, rating, SWOT, CMA Forms I-VI, DPR, Bank Pack import, built-in help, voice and sample cases.'}],
+ changelog:[{v:'1.6.3',d:APP_DATE,n:'Sample trial balance and bank statement (Excel and CSV) can be downloaded from the import screens.'},{v:'1.6.2',d:APP_DATE,n:'Bank statement analyser and trial balance import now accept Excel (.xlsx) files as well as CSV.'},{v:'1.6.1',d:APP_DATE,n:'Tab 13 weighted score: you can now edit the weights for each area and reset to default.'},{v:'1.6.0',d:APP_DATE,n:'Help now has Ask AI (needs internet and your own key; only your question and help text are sent). Trial balance import maps admin and selling expenses.'},{v:'1.5.1',d:APP_DATE,n:'Trial balance import (CSV or pasted from Tally, Busy or Excel) into the Historical tab with a mapping review and balance check. Tab 13 scores now use your Master Parameters norms and include a master-benchmark comparison.'},{v:'1.5.0',d:APP_DATE,n:'New tab 13, Financial Intelligence (supplement to the bank-approved CMA): Altman Z, Beneish M, DuPont and earnings quality, cash conversion cycle, sustainable growth, weighted score and corrective action plan, each with officer comments.'},{v:'1.4.2',d:APP_DATE,n:'Case guide on the Profile tab with plain-language "things to fix" and a Go-to button for each.'},{v:'1.4.1',d:APP_DATE,n:'Ratio insights (what each ratio means, how ratios affect each other, automatic observations, also in the appraisal note), first-run tour, case progress bar with next step, undo, saved indicator and big-text mode.'},{v:'1.4.0',d:APP_DATE,n:'Monitor & Cross-check (actual vs projected from a Bank Pack, books vs GST vs bank credits, bank statement CSV analyser), Government scheme finder with PMEGP subsidy applied to the project, and an editable, printable Appraisal note.'},{v:'1.3.1',d:APP_DATE,n:'Automatic assessment of PC, FBP, LC and BG limits against indicative need, contingent-liabilities note under the balance sheet, and a printable Sanction Terms & Conditions page.'},{v:'1.3.0',d:APP_DATE,n:'Portfolio view of all cases with loan-review checklist, best / base / worst scenarios with break-even chart, backup sharing to Google Drive and installable offline app.'},{v:'1.2.2',d:APP_DATE,n:'DPG limit, total non-fund exposure, working-capital gap and automatic EWS and withdrawal-eligibility status, as in the CMA workbook.'},{v:'1.2.1',d:APP_DATE,n:'Export-finance interest cost and a Year-1 DSCR sensitivity on the Facility tab.'},{v:'1.2.0',d:APP_DATE,n:'Facility, Export & KYC window: MSME category, export finance (PC / FBP), LC / BG limits and fees, KYC and rating metadata, monitoring frequencies, holding-period variance alert, MPBF margin check, withdrawal policy, live key-metrics summary, memo lines in historical accounts (domestic / export sales, employee cost, capital subsidy, CWIP, advances), bank name and sign-off on reports, and borrower statements from the Bank Pack (cash flow, funds flow, GST, TDS, BRS, depreciation, MIS).'},{v:'1.1.0',d:APP_DATE,n:'Imports Bank Pack version 2 and shows the borrower\'s annexures (debtors, creditors, stock, fixed assets, loans) for checking.'},{v:'1.0.0',d:'2026-12-09',n:'First release: project cost and means, driver-based projections, three-method working capital, monthly term-loan schedule, DSCR, covenants and EWS, rating, SWOT, CMA Forms I-VI, DPR, Bank Pack import, built-in help, voice and sample cases.'}],
+ context:()=>'Case '+P.name+': average DSCR '+fx(M.avgDSCR)+', minimum DSCR '+fx(M.minDSCR)+', year-1 current ratio '+fx(M.ys[0].cr)+' (amounts in rupees lakh).',
  getTab:()=>tab,goTab:t=>{tab=t;render()},
  guide:{
  fac:{title:'1b · Facility, Export & KYC — proposal details',intro:'Everything about the facilities beyond the term loan and cash credit: how the borrower is classified, export finance, LC / BG limits and fees, KYC and rating particulars, monitoring settings and the sign-off printed on reports.',
@@ -1110,7 +1667,7 @@ HELP_CFG.kb.unshift({t:'Sanction terms and conditions',k:['terms','conditions','
 (function(){
 const C=window.HELP_CFG;if(!C)return;
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const H={open:false,pane:'screen',step:0,read:false,q:'',ans:null,voiceURI:'',rate:0.95};
+const H={open:false,pane:'screen',step:0,read:false,q:'',ans:null,voiceURI:'',rate:0.95,ai:{busy:false,out:'',err:'',ctx:false}};
 try{const t=JSON.parse(localStorage.getItem(C.key+'_help')||'{}');if(t.voiceURI)H.voiceURI=t.voiceURI;if(t.rate)H.rate=t.rate;if(t.step)H.step=Math.min(t.step,C.tour.length-1)}catch(e){}
 const saveH=()=>{try{localStorage.setItem(C.key+'_help',JSON.stringify({voiceURI:H.voiceURI,rate:H.rate,step:H.step}))}catch(e){}};
 /* ---------- styles & DOM ---------- */
@@ -1175,12 +1732,32 @@ function paneTour(){
  <h3 style="margin:4px 0">${esc(s.title)}</h3><p style="margin:4px 0">${s.text}</p>${s.try?`<div class="tip">👉 <b>Try this:</b> ${s.try}</div>`:''}
  <label style="font-size:12.5px"><input type="checkbox" id="hRead" ${H.read?'checked':''}> Read each lesson aloud</label>`;
 }
+const aiKey=()=>{try{return localStorage.getItem(C.key+'_aikey')||''}catch(e){return ''}};
 function paneAsk(){
+ const key=aiKey(),A=H.ai;
+ const aiBox=key?`<div class="ans" style="background:#eef2ff"><b>🤖 Ask AI</b> <small>(online, uses your own key)</small><br><label style="font-size:12.5px"><input type="checkbox" id="hCtx" style="width:auto;margin-right:6px" ${A.ctx?'checked':''}>Also send a short summary of my figures (off by default)</label><br><button class="hbtn am" data-h="askai" ${A.busy?'disabled':''}>${A.busy?'Thinking…':'Ask AI this question'}</button> <button class="hbtn alt" data-h="aikeydel">Remove key</button>${A.err?`<div style="color:#b91c1c;margin-top:6px">${esc(A.err)}</div>`:''}${A.out?`<div style="margin-top:8px;white-space:pre-wrap">${esc(A.out)}</div>`:''}</div>`
+ :`<details style="margin-top:8px"><summary><b>🤖 Ask AI (optional, online)</b></summary><div style="font-size:12.5px;margin-top:6px">For questions the built-in help cannot answer. It needs internet and <b>your own Anthropic API key</b> (console.anthropic.com). Your question and the help text of the current screen are sent to Anthropic. Your books and figures are <b>not</b> sent unless you tick the box each time. The key is saved only on this phone — use a key with a small spend limit.<br><input type="password" id="hKey" placeholder="Paste API key" style="width:100%;margin-top:6px"><label><input type="checkbox" id="hOk" style="width:auto;margin-right:6px">I understand and agree to send my question to Anthropic</label><br><button class="hbtn am" data-h="aikeysave">Save key</button></div></details>`;
  return `<div style="display:flex;gap:6px;margin-top:6px"><input type="text" id="hQ" placeholder="Type your question, e.g. how do I record a sale?" value="${esc(H.q)}"><button class="hbtn am" data-h="ask">Ask</button></div>
  <div>${C.suggest.map(s=>`<span class="chip" data-h="sug" data-a="${esc(s)}">${esc(s)}</span>`).join('')}</div>
- ${H.ans?H.ans.map(a=>`<div class="ans">${a}</div>`).join(''):''}
- <div style="font-size:11.5px;color:#5d6785;margin-top:8px">Ask Help answers from the knowledge built into this app, so it works offline. It is not a live chat AI — for anything unusual, contact the developer.</div>`;
+ ${H.ans?H.ans.map(a=>`<div class="ans">${a}</div>`).join(''):''}${aiBox}
+ <div style="font-size:11.5px;color:#5d6785;margin-top:8px">The first answer comes from the knowledge built into this app, so it works offline. The optional AI answer can be wrong — check important points with your CA or bank.</div>`;
 }
+const plainTxt=h=>String(h).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+async function askAI(){
+ const key=aiKey(),A=H.ai,q=(($q()&&$q().value)||H.q||'').trim();if(!q){A.err='Type your question first.';return renderBox()}
+ H.q=q;A.busy=true;A.err='';A.out='';renderBox();
+ const ql=q.toLowerCase(),toks=ql.split(/[^\p{L}\p{N}]+/u).filter(w=>w.length>2&&!STOP.has(w));
+ const top=C.kb.map(e=>({e,s:e.k.reduce((a,k)=>a+(ql.includes(k)?3:0)+(toks.some(t=>k.includes(t))?1:0),0)})).sort((a,b)=>b.s-a.s).slice(0,6).filter(x=>x.s>0).map(x=>x.e.t+': '+plainTxt(x.e.a));
+ let scr='';try{scr=plainTxt(guideText(guideObj())).slice(0,3000)}catch(e){}
+ let ctx='';if(A.ctx&&C.context){try{ctx=C.context()}catch(e){}}
+ const sys='You are the help assistant inside "'+C.name+'", an offline app for Indian MSMEs and bankers by Anil Sharma (former General Manager, Central Bank of India). Answer in the same language as the question (English, Hindi or Punjabi), in short practical steps. Use the reference text about the app; if it does not cover the question, say so and give general guidance without inventing app features. You are not a lawyer, CA or licensed financial adviser; for tax, legal or credit decisions advise confirming with a professional or the bank.\n\nAPP REFERENCE:\n'+top.join('\n')+'\n\nCURRENT SCREEN HELP:\n'+scr+(ctx?'\n\nUSER FIGURES (summary, shared by the user):\n'+ctx:'');
+ try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),40000);
+  const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal:ac.signal,headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-haiku-5-5',max_tokens:700,system:sys,messages:[{role:'user',content:q}]})});
+  clearTimeout(tm);const j=await r.json();
+  if(!r.ok)throw new Error(j&&j.error&&j.error.message?j.error.message:('Error '+r.status));
+  A.out=(j.content||[]).map(c=>c.text||'').join('\n').trim()||'No answer received.'}
+ catch(e){A.err=(e&&e.name==='AbortError')?'It took too long. Check your internet and try again.':'Could not get an AI answer ('+(e&&e.message?e.message:'network error')+'). Check internet and the key.'}
+ A.busy=false;renderBox();const el=$q();if(el)el.value=H.q}
 function paneAbout(){
  const vs=voices().filter(v=>/^(en|hi|pa)/i.test(v.lang));
  return `<h3 style="margin:6px 0">${esc(C.name)}</h3><p style="margin:2px 0"><b>Version ${esc(C.version)}</b> · released ${esc(C.date)}</p>
@@ -1228,6 +1805,9 @@ box.addEventListener('click',e=>{
  else if(a==='go')gotoStep(false);
  else if(a==='readstep'){const s=C.tour[H.step];speak(s.title+'. '+s.text+(s.try?' Try this: '+s.try:''))}
  else if(a==='ask'){H.q=$q().value;H.ans=answer(H.q);renderBox();const el=document.getElementById('hQ');if(el)el.value=H.q}
+ else if(a==='askai')askAI();
+ else if(a==='aikeysave'){const k=(document.getElementById('hKey')||{}).value||'',ok=(document.getElementById('hOk')||{}).checked;if(!k.trim()||!ok){H.ai.err='Paste the key and tick the agreement box.';renderBox();return}try{localStorage.setItem(C.key+'_aikey',k.trim())}catch(e){}H.ai.err='';renderBox()}
+ else if(a==='aikeydel'){try{localStorage.removeItem(C.key+'_aikey')}catch(e){}H.ai.out='';renderBox()}
  else if(a==='sug'){H.q=d;H.ans=answer(d);renderBox()}
  else if(a==='readans'){if(H.ans)speak(H.ans.join(' '))}
  else if(a==='check')checkUpdate(true);
@@ -1235,7 +1815,8 @@ box.addEventListener('click',e=>{
 });
 const $q=()=>document.getElementById('hQ');
 box.addEventListener('change',e=>{
- if(e.target.id==='hRead'){H.read=e.target.checked;if(!H.read)stop()}
+ if(e.target.id==='hCtx'){H.ai.ctx=e.target.checked}
+ else if(e.target.id==='hRead'){H.read=e.target.checked;if(!H.read)stop()}
  else if(e.target.id==='hVoice'){H.voiceURI=e.target.value;saveH()}
  else if(e.target.id==='hRate'){H.rate=parseFloat(e.target.value);saveH()}});
 box.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='hQ'){H.q=e.target.value;H.ans=answer(H.q);renderBox();document.getElementById('hQ').value=H.q}});
