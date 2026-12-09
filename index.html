@@ -56,7 +56,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:14px}
 <footer>Developed by Anil Sharma, Former General Manager, Central Bank of India. · anilrajhor@gmail.com<br><span id="verFoot"></span><br>Decision-support tool. Figures are model outputs from the inputs entered; sanction decisions rest with the competent authority under the bank's own policy.</footer>
 <script>
 "use strict";
-const APP_VERSION='1.6.3',APP_DATE='2026-12-09';
+const APP_VERSION='1.7.0',APP_DATE='2026-12-09';
 /* ============ BANKER ENGINE (all amounts in Rs. Lakhs) ============ */
 const BENCH_DEFAULT={
  CR:{n:'Current Ratio (CR)',dir:'min',v:{OTH:1.33,MSME1:1,MSME2:1.1}},
@@ -1568,7 +1568,7 @@ Object.assign(ACT,{tbOpen(){TBI.open=true;TBI.rows=null;TBI.err='';rerender()},t
 window.HELP_CFG={
  key:'bankersuite',name:'MSME Credit Appraisal, CMA & DPR Suite',version:APP_VERSION,date:APP_DATE,versionUrl:'banker-suite-version.json',
  byline:'Developed by Anil Sharma, Former General Manager, Central Bank of India.',email:'anilrajhor@gmail.com',
- changelog:[{v:'1.6.3',d:APP_DATE,n:'Sample trial balance and bank statement (Excel and CSV) can be downloaded from the import screens.'},{v:'1.6.2',d:APP_DATE,n:'Bank statement analyser and trial balance import now accept Excel (.xlsx) files as well as CSV.'},{v:'1.6.1',d:APP_DATE,n:'Tab 13 weighted score: you can now edit the weights for each area and reset to default.'},{v:'1.6.0',d:APP_DATE,n:'Help now has Ask AI (needs internet and your own key; only your question and help text are sent). Trial balance import maps admin and selling expenses.'},{v:'1.5.1',d:APP_DATE,n:'Trial balance import (CSV or pasted from Tally, Busy or Excel) into the Historical tab with a mapping review and balance check. Tab 13 scores now use your Master Parameters norms and include a master-benchmark comparison.'},{v:'1.5.0',d:APP_DATE,n:'New tab 13, Financial Intelligence (supplement to the bank-approved CMA): Altman Z, Beneish M, DuPont and earnings quality, cash conversion cycle, sustainable growth, weighted score and corrective action plan, each with officer comments.'},{v:'1.4.2',d:APP_DATE,n:'Case guide on the Profile tab with plain-language "things to fix" and a Go-to button for each.'},{v:'1.4.1',d:APP_DATE,n:'Ratio insights (what each ratio means, how ratios affect each other, automatic observations, also in the appraisal note), first-run tour, case progress bar with next step, undo, saved indicator and big-text mode.'},{v:'1.4.0',d:APP_DATE,n:'Monitor & Cross-check (actual vs projected from a Bank Pack, books vs GST vs bank credits, bank statement CSV analyser), Government scheme finder with PMEGP subsidy applied to the project, and an editable, printable Appraisal note.'},{v:'1.3.1',d:APP_DATE,n:'Automatic assessment of PC, FBP, LC and BG limits against indicative need, contingent-liabilities note under the balance sheet, and a printable Sanction Terms & Conditions page.'},{v:'1.3.0',d:APP_DATE,n:'Portfolio view of all cases with loan-review checklist, best / base / worst scenarios with break-even chart, backup sharing to Google Drive and installable offline app.'},{v:'1.2.2',d:APP_DATE,n:'DPG limit, total non-fund exposure, working-capital gap and automatic EWS and withdrawal-eligibility status, as in the CMA workbook.'},{v:'1.2.1',d:APP_DATE,n:'Export-finance interest cost and a Year-1 DSCR sensitivity on the Facility tab.'},{v:'1.2.0',d:APP_DATE,n:'Facility, Export & KYC window: MSME category, export finance (PC / FBP), LC / BG limits and fees, KYC and rating metadata, monitoring frequencies, holding-period variance alert, MPBF margin check, withdrawal policy, live key-metrics summary, memo lines in historical accounts (domestic / export sales, employee cost, capital subsidy, CWIP, advances), bank name and sign-off on reports, and borrower statements from the Bank Pack (cash flow, funds flow, GST, TDS, BRS, depreciation, MIS).'},{v:'1.1.0',d:APP_DATE,n:'Imports Bank Pack version 2 and shows the borrower\'s annexures (debtors, creditors, stock, fixed assets, loans) for checking.'},{v:'1.0.0',d:'2026-12-09',n:'First release: project cost and means, driver-based projections, three-method working capital, monthly term-loan schedule, DSCR, covenants and EWS, rating, SWOT, CMA Forms I-VI, DPR, Bank Pack import, built-in help, voice and sample cases.'}],
+ changelog:[{v:'1.7.0',d:APP_DATE,n:'Every main input and table row has a speaker button that shows what to write and reads it aloud (English).'},{v:'1.6.3',d:APP_DATE,n:'Sample trial balance and bank statement (Excel and CSV) can be downloaded from the import screens.'},{v:'1.6.2',d:APP_DATE,n:'Bank statement analyser and trial balance import now accept Excel (.xlsx) files as well as CSV.'},{v:'1.6.1',d:APP_DATE,n:'Tab 13 weighted score: you can now edit the weights for each area and reset to default.'},{v:'1.6.0',d:APP_DATE,n:'Help now has Ask AI (needs internet and your own key; only your question and help text are sent). Trial balance import maps admin and selling expenses.'},{v:'1.5.1',d:APP_DATE,n:'Trial balance import (CSV or pasted from Tally, Busy or Excel) into the Historical tab with a mapping review and balance check. Tab 13 scores now use your Master Parameters norms and include a master-benchmark comparison.'},{v:'1.5.0',d:APP_DATE,n:'New tab 13, Financial Intelligence (supplement to the bank-approved CMA): Altman Z, Beneish M, DuPont and earnings quality, cash conversion cycle, sustainable growth, weighted score and corrective action plan, each with officer comments.'},{v:'1.4.2',d:APP_DATE,n:'Case guide on the Profile tab with plain-language "things to fix" and a Go-to button for each.'},{v:'1.4.1',d:APP_DATE,n:'Ratio insights (what each ratio means, how ratios affect each other, automatic observations, also in the appraisal note), first-run tour, case progress bar with next step, undo, saved indicator and big-text mode.'},{v:'1.4.0',d:APP_DATE,n:'Monitor & Cross-check (actual vs projected from a Bank Pack, books vs GST vs bank credits, bank statement CSV analyser), Government scheme finder with PMEGP subsidy applied to the project, and an editable, printable Appraisal note.'},{v:'1.3.1',d:APP_DATE,n:'Automatic assessment of PC, FBP, LC and BG limits against indicative need, contingent-liabilities note under the balance sheet, and a printable Sanction Terms & Conditions page.'},{v:'1.3.0',d:APP_DATE,n:'Portfolio view of all cases with loan-review checklist, best / base / worst scenarios with break-even chart, backup sharing to Google Drive and installable offline app.'},{v:'1.2.2',d:APP_DATE,n:'DPG limit, total non-fund exposure, working-capital gap and automatic EWS and withdrawal-eligibility status, as in the CMA workbook.'},{v:'1.2.1',d:APP_DATE,n:'Export-finance interest cost and a Year-1 DSCR sensitivity on the Facility tab.'},{v:'1.2.0',d:APP_DATE,n:'Facility, Export & KYC window: MSME category, export finance (PC / FBP), LC / BG limits and fees, KYC and rating metadata, monitoring frequencies, holding-period variance alert, MPBF margin check, withdrawal policy, live key-metrics summary, memo lines in historical accounts (domestic / export sales, employee cost, capital subsidy, CWIP, advances), bank name and sign-off on reports, and borrower statements from the Bank Pack (cash flow, funds flow, GST, TDS, BRS, depreciation, MIS).'},{v:'1.1.0',d:APP_DATE,n:'Imports Bank Pack version 2 and shows the borrower\'s annexures (debtors, creditors, stock, fixed assets, loans) for checking.'},{v:'1.0.0',d:'2026-12-09',n:'First release: project cost and means, driver-based projections, three-method working capital, monthly term-loan schedule, DSCR, covenants and EWS, rating, SWOT, CMA Forms I-VI, DPR, Bank Pack import, built-in help, voice and sample cases.'}],
  context:()=>'Case '+P.name+': average DSCR '+fx(M.avgDSCR)+', minimum DSCR '+fx(M.minDSCR)+', year-1 current ratio '+fx(M.ys[0].cr)+' (amounts in rupees lakh).',
  getTab:()=>tab,goTab:t=>{tab=t;render()},
  guide:{
@@ -1841,10 +1841,147 @@ async function checkUpdate(manual){
 setTimeout(()=>checkUpdate(false),2500);
 setInterval(()=>checkUpdate(false),6*3600*1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate(false)});
-window.HELP={refresh(){if(H.open&&H.pane==='screen')renderBox()},open(p){H.open=true;H.pane=p||'screen';renderBox();if(p==='tour')gotoStep(false)},check:()=>checkUpdate(true),state:H,answer};
+window.HELP={speak,refresh(){if(H.open&&H.pane==='screen')renderBox()},open(p){H.open=true;H.pane=p||'screen';renderBox();if(p==='tour')gotoStep(false)},check:()=>checkUpdate(true),state:H,answer};
 })();
 
 render();
 </script>
-</body>
+<script>/* ===== field tips: a 🔊 button beside each input label / table row that shows what to write and reads it aloud ===== */
+(function(){
+const FT={rules:[],on:true};window.FT=FT;
+try{FT.on=localStorage.getItem('ft_off')!=='1'}catch(e){}
+FT.add=a=>a.forEach(r=>FT.rules.push(r));
+const lang=()=>window.I18N?I18N.lang:'en';
+const norm=s=>s.replace(/\s+/g,' ').trim();
+const own=el=>{const c=el.cloneNode(true);c.querySelectorAll('.ftb,.fthint').forEach(x=>x.remove());return norm(c.textContent)};
+function find(t){t=t.replace(/^TD:/,'');for(let i=0;i<FT.rules.length;i++)if(FT.rules[i][0].test(t))return i;return -1}
+const tipOf=r=>{const L=lang();return L==='hi'?(r[2]||r[1]):L==='pa'?(r[3]||r[1]):r[1]};
+function say(t){if(window.HELP&&HELP.speak)return HELP.speak(t);if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-IN';speechSynthesis.speak(u)}
+FT.scan=function(root){if(!FT.on)return;root=root||document.getElementById('main')||document.body;
+ const hosts=[];root.querySelectorAll('label').forEach(l=>{if(l.dataset.ft||l.querySelector('input,select,textarea'))return;hosts.push(l)});
+ root.querySelectorAll('tr').forEach(r=>{const td=r.firstElementChild;if(td&&td.tagName==='TD'&&!td.dataset.ft&&r.querySelector('input,select'))hosts.push(td)});
+ hosts.forEach(h=>{h.dataset.ft='1';const t=own(h);if(!t||t.length>110)return;const i=find(t);if(i<0)return;
+  const b=document.createElement('button');b.type='button';b.className='ftb';b.dataset.r=i;b.setAttribute('aria-label','What to write here — tap to listen');b.textContent='🔊';h.appendChild(b)})};
+FT.tap=function(b){const r=FT.rules[+b.dataset.r],h=b.parentElement,txt=tipOf(r);
+ const ex=h.tagName==='TD'?h.querySelector('.fthint'):(h.nextElementSibling&&h.nextElementSibling.classList.contains('fthint')?h.nextElementSibling:null);
+ if(ex){ex.remove();try{speechSynthesis.cancel()}catch(e){}return}
+ const d=document.createElement('div');d.className='fthint';d.textContent='✍ '+txt;
+ if(h.tagName==='TD')h.appendChild(d);else h.insertAdjacentElement('afterend',d);say(txt)};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.ftb');if(b){e.preventDefault();e.stopPropagation();FT.tap(b)}},true);
+const st=document.createElement('style');st.textContent='.ftb{border:0;background:#e0f2fe;border-radius:10px;padding:0 6px;margin-left:6px;font-size:13px;line-height:20px;cursor:pointer;vertical-align:middle}.fthint{font-size:12.5px;font-weight:400;color:#0c4a6e;background:#f0f9ff;border-left:3px solid #38bdf8;border-radius:6px;padding:5px 8px;margin:3px 0;white-space:normal;text-align:left}@media print{.ftb,.fthint{display:none!important}}';document.head.appendChild(st);
+let tm;new MutationObserver(m=>{if(m.every(x=>[...x.addedNodes].every(n=>n.nodeType===1&&(n.classList.contains('ftb')||n.classList.contains('fthint')))))return;clearTimeout(tm);tm=setTimeout(()=>FT.scan(),120)}).observe(document.body,{childList:true,subtree:true});
+if(window.I18N&&I18N.apply){const _a=I18N.apply;I18N.apply=function(root){try{if(root&&root.querySelectorAll)FT.scan(root)}catch(e){}return _a.apply(this,arguments)}}
+FT.toggle=function(){FT.on=!FT.on;try{localStorage.setItem('ft_off',FT.on?'0':'1')}catch(e){}if(!FT.on)document.querySelectorAll('.ftb,.fthint').forEach(x=>x.remove());else{document.querySelectorAll('[data-ft]').forEach(x=>delete x.dataset.ft);FT.scan()}return FT.on};
+setTimeout(()=>FT.scan(),600);
+})();
+
+FT.add([
+/* ---- profile ---- */
+[/^Borrower \/ unit name/i,'Write the full legal name of the borrower or unit, exactly as in the registration and bank records.'],
+[/^Case name/i,'Write a short name to find this case later, for example Maa Sharda Textiles 2026.'],
+[/^Constitution/i,'Choose the legal form of the borrower: proprietorship, partnership, LLP, company or other.'],
+[/^Activity type/i,'Choose manufacturing, trading or service. The drivers and working capital method depend on this.'],
+[/^Account segment/i,'Choose the borrower segment. The benchmark ratios from your Master Parameters follow this choice.'],
+[/^Industry \/ sector/i,'Pick the industry closest to the main product. It suggests typical margins and holding days that you can change.'],
+[/^Udyam registration/i,'Write the Udyam registration number, for example UDYAM, state code, district code and seven digits.'],
+[/^Case type/i,'Choose existing unit if past accounts are available, or greenfield for a new project with no history.'],
+[/^Type of proposal/i,'Choose what is being asked: new sanction, enhancement, renewal or takeover.'],
+[/^Promoter category/i,'Choose the promoter category such as general, SC or ST, woman or minority. Subsidy and guarantee cover depend on it.'],
+[/^Facility( \/ |$)|^Facility purpose/i,'Write what the loan is for, for example purchase of machinery, or working capital for raw material.'],
+[/^Address|^Location of unit|^Place$/i,'Write the full address or place of the unit, with the PIN code.'],
+[/^Branch/i,'Write the branch name where the proposal is processed.'],
+[/^Designation/i,'Write the designation of the person, for example Branch Manager.'],
+[/^Prepared by|^Reviewed by/i,'Write the name of the officer.'],
+[/^Date$|^Review date|^Rating due date/i,'Choose the date from the calendar.'],
+[/^Promoter \/ proprietor/i,'Write the name of the main promoter or proprietor.'],
+[/^KYC \/ ID/i,'Write the PAN, masked Aadhaar, GSTIN and Udyam numbers. Show only the last four digits of Aadhaar.'],
+[/^Promoter & business profile/i,'Write a short note on the promoter, experience, business history and main products.'],
+[/^Project description/i,'Write the product, process, location and infrastructure of the project in a few lines.'],
+[/^Market, customers/i,'Write who buys the product, the main customers and how the sales will be made.'],
+[/^Strengths|^Weaknesses|^Opportunities|^Threats/i,'Write short points, one per line.'],
+[/^Key risks/i,'Write the main risks and how each one is reduced.'],
+[/^Remarks/i,'Write any comment for the record.'],
+/* ---- limits and loan terms ---- */
+[/^Existing sanction/i,'Enter the limit already sanctioned by the bank, in rupees lakhs. Enter 0 for a new borrower.'],
+[/^Existing outstanding/i,'Enter the amount outstanding today under existing limits, in rupees lakhs.'],
+[/^Cap on limit/i,'Enter the highest limit you will recommend, in rupees lakhs. Leave 0 to follow the amount requested.'],
+[/^Term loan % of eligible fixed assets/i,'Enter the percentage of fixed assets the bank will finance, for example 75. Enter 0 if the case is for working capital only.'],
+[/^Term loan interest|^Existing term loans: interest|^Interest on working capital|^PC interest/i,'Enter the rate per year in percent, for example 10.5.'],
+[/^Moratorium/i,'Enter the number of months before the first principal instalment, for example 6.'],
+[/^Term loan tenor/i,'Enter the total months including the moratorium, for example 60.'],
+[/^Term loan remaining/i,'Enter the balance of the existing term loan, in rupees lakhs.'],
+[/^Existing term loans: yearly repayment/i,'Enter the principal repaid in a year on existing term loans, in rupees lakhs.'],
+[/^Repayment method/i,'Choose equal principal instalments, or equal monthly instalments called EMI.'],
+[/^Instalment frequency/i,'Choose how often the instalments are paid: monthly, quarterly or yearly.'],
+[/^Margin on stock|^Margin on receivables|^Margin on export/i,'Enter the margin as a plain number of percent, for example 25. The bank finances the rest.'],
+[/^MPBF turnover requirement|^Nayak/i,'Enter the percentage of turnover used by the method. The standard figure is already filled; change it only on the bank policy.'],
+[/^Minimum promoter margin/i,'Enter the least promoter contribution as percent of turnover, for example 5.'],
+[/^Promoter equity/i,'Enter the promoter share of promoter funds in percent, between 60 and 100.'],
+[/^Investment in plant/i,'Enter the cost of plant and machinery in rupees lakhs. Enter 0 to let the app work it out.'],
+[/^Contingency/i,'Enter the allowance for cost overrun as percent of fixed assets, usually 2 to 5.'],
+[/^Interest during construction|^Preliminary & pre-operative|^Preliminary exp/i,'Enter the amount in rupees lakhs, or the number of years where the label says years.'],
+[/^Depreciation % \(WDV\)/i,'Enter the yearly depreciation rate on written down value, for example 15 for plant and machinery.'],
+[/^Income-tax rate/i,'Enter the tax rate in percent that applies to the borrower, for example 25.17 for a company.'],
+[/^Projection years/i,'Enter how many years to project, between 3 and 10.'],
+[/^Method used for projections/i,'Choose how the future figures are built from the drivers.'],
+[/^Subsidy type|^Subsidy amount|^Back-ended: lock-in/i,'Choose the subsidy type and enter the amount in rupees lakhs. For back-ended subsidy enter the lock-in years.'],
+[/^CGTMSE|^Max exposure eligible/i,'Enter the guarantee cover or fee in percent as per the CGTMSE scheme; maximum exposure in rupees lakhs.'],
+[/limit ₹ L$/i,'Enter the limit requested for this facility, in rupees lakhs. Enter 0 if not needed.'],
+[/^Share of raw-material purchases through LC|^LC cycle|^Usance|^Realisation period|^Manufacturing \/ lead time/i,'Enter the number from the borrower’s cycle: percent of purchases, or days.'],
+[/margin %|commission % p.a.|^BG % of contract|^Processing fee/i,'Enter the percentage as a plain number, for example 10.'],
+[/^Annual contract/i,'Enter the yearly value of contracts that need a bank guarantee, in rupees lakhs.'],
+[/^Exchange rate/i,'Enter the rupees per US dollar used for export cases, for example 83.'],
+[/^Average utilisation/i,'Enter how much of the limit is used on average, in percent.'],
+[/^Realisable collateral/i,'Enter the realisable value of collateral security in rupees lakhs, as per the valuation report.'],
+[/^Debtor days|^Sales change|^Raw material cost \(percentage|^Admin & selling|^Interest rate \(points/i,'Enter the change for the stress test. Use a minus sign for a fall; points are added to the percentage.'],
+[/^Withdrawal limit|^Maximum permissible annual withdrawal|^Withdrawal policy/i,'Enter the highest amount or percent of profit the promoter may withdraw in a year.'],
+[/\(1 = weak … 5 = strong\)/i,'Choose a score from 1 for weak to 5 for strong, based on your assessment and the evidence in the file.'],
+[/^Credit rating reviewed|^Last external|^Rating agency|^Internal rating/i,'Write the rating grade and the agency or model, with the date.'],
+[/^Year$/i,'Write the year label, for example FY 2025-26 or Audited 2025.'],
+/* ---- historical operating statement ---- */
+[/^Net sales \(domestic/i,'Enter the total net sales of the year in rupees lakhs, after returns and without GST.'],
+[/^Domestic sales|^Export sales/i,'Enter the part of net sales that is domestic, or export, in rupees lakhs.'],
+[/^Raw material & stores consumed/i,'Enter opening stock plus purchases minus closing stock of raw material and stores, in rupees lakhs. Do not add wages.'],
+[/^Direct wages$/i,'Enter wages paid to factory workers, in rupees lakhs.'],
+[/^Power & fuel$/i,'Enter electricity, fuel and water charges of the factory, in rupees lakhs.'],
+[/^Other manufacturing expenses/i,'Enter repairs, factory rent, consumables and other factory costs, in rupees lakhs.'],
+[/^Depreciation$/i,'Enter the depreciation charged in the profit and loss account, in rupees lakhs.'],
+[/^Selling, admin & general expenses/i,'Enter office, selling, salaries of staff, rent and other overheads, in rupees lakhs. Do not include interest.'],
+[/^Other income/i,'Enter income outside the main business, such as interest received or rent, in rupees lakhs.'],
+[/^Interest & finance charges/i,'Enter interest on term loans and working capital with bank charges, in rupees lakhs.'],
+[/^Provision for tax/i,'Enter the income tax charged for the year, in rupees lakhs.'],
+[/^Decrease \/ \(increase\) in WIP/i,'First year only. Enter opening stock minus closing stock of work in progress and finished goods. Use a minus sign if stock increased.'],
+[/^Employee cost|^Other operating income|^Capital subsidy|^Capital work-in-progress/i,'Memo item. Enter the amount that is already included in the line above, in rupees lakhs. It is not added again.'],
+/* ---- historical balance sheet ---- */
+[/^Net worth \(capital/i,'Enter proprietor’s capital or share capital plus reserves, after the year’s profit, in rupees lakhs.'],
+[/^Quasi-equity/i,'Enter unsecured loans from promoters that are subordinated to the bank, in rupees lakhs.'],
+[/^Term loans — total/i,'Enter the total term loan outstanding at year end, in rupees lakhs.'],
+[/^of which instalments due/i,'Enter the part of the term loan due within the next 12 months, in rupees lakhs.'],
+[/^Working capital bank borrowings/i,'Enter cash credit, overdraft and other working capital loans outstanding, in rupees lakhs.'],
+[/^Sundry creditors/i,'Enter amounts payable to suppliers of goods, in rupees lakhs.'],
+[/^Other current liabilities/i,'Enter outstanding expenses, advances from customers, statutory dues and provisions, in rupees lakhs.'],
+[/^Net fixed assets/i,'Enter fixed assets after depreciation, in rupees lakhs.'],
+[/^Intangible/i,'Enter goodwill, preliminary expenses and other intangibles, in rupees lakhs. They are deducted from net worth.'],
+[/^Investments & other non-current/i,'Enter long-term investments, deposits and dues older than 180 days, in rupees lakhs.'],
+[/^Raw material & stores stock/i,'Enter the closing stock of raw material and stores, in rupees lakhs.'],
+[/^Work-in-progress/i,'Enter the closing stock of semi-finished goods, in rupees lakhs.'],
+[/^Finished goods/i,'Enter the closing stock of finished or traded goods, in rupees lakhs.'],
+[/^Receivables/i,'Enter debtors not older than 180 days, in rupees lakhs. Older dues go to investments and non-current assets.'],
+[/^Advances & other current assets/i,'Enter advances to suppliers, prepaid expenses and tax credits, in rupees lakhs.'],
+[/^Cash & bank/i,'Enter cash in hand and balance in bank accounts at year end, in rupees lakhs.'],
+[/^Land$|^Building & civil|^Plant & machinery$|^Furniture, vehicles/i,'Enter the cost of this item of the project, in rupees lakhs.'],
+[/^Margin money for working capital/i,'Enter the promoter contribution towards working capital, in rupees lakhs.'],
+[/^Security structure|^Stock statement frequency/i,'Choose from the list as per the sanction terms.'],
+[/^Installed capacity/i,'Enter the yearly sales value at full capacity, in rupees lakhs. Used for a new project.'],
+[/^Export share of Year-1/i,'Enter the percent of first-year sales that will be exports.'],
+[/^Documentation \/ inspection/i,'Enter the documentation and inspection charges, in rupees lakhs.'],
+[/^Bank name|^Sanctioning \/ recommending|^Last audited year/i,'Write the name, or the year, as it should appear on the reports.'],
+[/^Advances received from customers|^Unsecured loans — non-quasi/i,'Memo item. Enter the amount that is already inside Other current liabilities, in rupees lakhs.'],
+[/^Holding-period variance/i,'Enter the percent above which a difference in holding days raises an alert.'],
+/* ---- projection drivers ---- */
+[/% of sales$|^Net sales growth|^Capacity utilisation/i,'Enter the percent for each year, for example 62. Type one figure in the all box to fill every year.'],
+[/holding \(days|period \(days|^Debtors holding/i,'Enter the number of days for each year. Type one figure in the all box to fill every year.'],
+[/^Drawings/i,'Enter the percent of profit after tax that the promoter withdraws.']
+]);
+</script></body>
 </html>
