@@ -1,6 +1,6 @@
 # MSME Credit Appraisal, CMA & DPR Suite (Banker edition)
 
-**v2.0.1** – see in-app Help > What is new.
+**v2.0.2** – see in-app Help > What is new.
 - **v1.3.1 adds:** automatic assessment of export (PC, FBP) and LC / BG limits against indicative need, contingent-liabilities note, and a printable Sanction Terms & Conditions page.
 - **v1.3.0 adds:** Portfolio & Review (all cases, DSCR / rating / EWS, loan-review checklist, CSV), Scenarios (best / base / worst, break-even chart, sales-fall the loan can absorb), backup sharing to Google Drive, installable offline app.
 
