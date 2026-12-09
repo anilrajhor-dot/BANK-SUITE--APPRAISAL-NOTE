@@ -1,0 +1,22 @@
+# MSME Credit Appraisal, CMA & DPR Suite (Banker edition)
+
+Offline appraisal workbench for bankers and consultants (amounts in Rs lakhs): project cost and means of
+finance, driver-based projections, working capital (Nayak / Tandon I and II / drawing-power basis),
+monthly term-loan schedule with subsidy and CGTMSE, DSCR, covenants and early-warning, indicative rating,
+SWOT, CMA Forms I-VI and bankable DPR for print or PDF.
+
+- **Imports the borrower's Bank Pack** (from the MSME Books app) and fills the historical columns,
+  then shows the borrower's annexures (debtors, creditors, stock, fixed assets, loans) for checking
+- Built-in help, voice, step-by-step lessons, two sample cases (can be deleted and reloaded)
+- Update message appears automatically when a new version is published
+
+Decision-support tool: sanction decisions rest with the competent authority under the bank's own policy.
+
+Developed by Anil Sharma, Former General Manager, Central Bank of India. anilrajhor@gmail.com
+
+## Publishing (GitHub Pages)
+1. Upload `index.html` and `banker-suite-version.json` to the repository root.
+2. Settings -> Pages -> Deploy from branch `main` / root.
+3. New release: replace `index.html`, then raise `version` in `banker-suite-version.json`.
+
+Try it: Cases and Import -> Choose Bank Pack file -> `sample/Sample_Bank_Pack.json`.

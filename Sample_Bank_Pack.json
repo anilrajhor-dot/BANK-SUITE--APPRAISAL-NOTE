@@ -1,0 +1,492 @@
+{
+ "schema": "MSMEPACK-2",
+ "app": {
+  "name": "MSME Books & Bank Pack",
+  "version": "1.1.0"
+ },
+ "generatedOn": "2026-12-09T03:10:20.887Z",
+ "unit": "INR",
+ "annexures": {
+  "trialBalance": [
+   {
+    "code": "1001",
+    "name": "Capital Account",
+    "group": "Capital & Reserves",
+    "opening": -2500000,
+    "debit": 0,
+    "credit": 0,
+    "closing": -2500000
+   },
+   {
+    "code": "1002",
+    "name": "Reserves & Surplus",
+    "group": "Capital & Reserves",
+    "opening": -1551000,
+    "debit": 0,
+    "credit": 0,
+    "closing": -1551000
+   },
+   {
+    "code": "1201",
+    "name": "Term Loan A/c",
+    "group": "Term Loans",
+    "opening": -1500000,
+    "debit": 0,
+    "credit": 0,
+    "closing": -1500000
+   },
+   {
+    "code": "1301",
+    "name": "Cash Credit (CC/OD) A/c",
+    "group": "Working Capital Loans (CC/OD)",
+    "opening": -1200000,
+    "debit": 300000,
+    "credit": 0,
+    "closing": -900000
+   },
+   {
+    "code": "1401",
+    "name": "Sundry Creditors - Trade",
+    "group": "Sundry Creditors",
+    "opening": -640000,
+    "debit": 0,
+    "credit": 0,
+    "closing": -640000
+   },
+   {
+    "code": "1402",
+    "name": "Steel Traders (supplier)",
+    "group": "Sundry Creditors",
+    "opening": 0,
+    "debit": 500000,
+    "credit": 1587100,
+    "closing": -1087100
+   },
+   {
+    "code": "1601",
+    "name": "GST Output Payable",
+    "group": "Duties & Taxes (GST/TDS)",
+    "opening": 0,
+    "debit": 0,
+    "credit": 756000,
+    "closing": -756000
+   },
+   {
+    "code": "1602",
+    "name": "GST Input Credit",
+    "group": "Duties & Taxes (GST/TDS)",
+    "opening": 0,
+    "debit": 242100,
+    "credit": 0,
+    "closing": 242100
+   },
+   {
+    "code": "2001",
+    "name": "Land & Building",
+    "group": "Fixed Assets (net block)",
+    "opening": 3200000,
+    "debit": 0,
+    "credit": 0,
+    "closing": 3200000
+   },
+   {
+    "code": "2002",
+    "name": "Plant & Machinery",
+    "group": "Fixed Assets (net block)",
+    "opening": 1850000,
+    "debit": 0,
+    "credit": 0,
+    "closing": 1850000
+   },
+   {
+    "code": "2003",
+    "name": "Furniture, Computers & Vehicles",
+    "group": "Fixed Assets (net block)",
+    "opening": 220000,
+    "debit": 0,
+    "credit": 0,
+    "closing": 220000
+   },
+   {
+    "code": "2302",
+    "name": "Northern Agro Equipments Ltd",
+    "group": "Sundry Debtors",
+    "opening": 900000,
+    "debit": 4956000,
+    "credit": 4100000,
+    "closing": 1756000
+   },
+   {
+    "code": "2401",
+    "name": "Cash in Hand",
+    "group": "Cash & Bank",
+    "opening": 20000,
+    "debit": 0,
+    "credit": 0,
+    "closing": 20000
+   },
+   {
+    "code": "2402",
+    "name": "Bank Current A/c",
+    "group": "Cash & Bank",
+    "opening": 295000,
+    "debit": 4100000,
+    "credit": 2400000,
+    "closing": 1995000
+   },
+   {
+    "code": "3001",
+    "name": "Sales",
+    "group": "Sales / Revenue",
+    "opening": 0,
+    "debit": 0,
+    "credit": 4200000,
+    "closing": -4200000
+   },
+   {
+    "code": "4001",
+    "name": "Purchases - Raw Material / Goods",
+    "group": "Purchases (RM / Goods)",
+    "opening": 0,
+    "debit": 1345000,
+    "credit": 0,
+    "closing": 1345000
+   },
+   {
+    "code": "4101",
+    "name": "Wages (factory)",
+    "group": "Direct / Manufacturing Expenses",
+    "opening": 0,
+    "debit": 540000,
+    "credit": 0,
+    "closing": 540000
+   },
+   {
+    "code": "4102",
+    "name": "Power & Fuel",
+    "group": "Direct / Manufacturing Expenses",
+    "opening": 0,
+    "debit": 240000,
+    "credit": 0,
+    "closing": 240000
+   },
+   {
+    "code": "4103",
+    "name": "Other Manufacturing Expenses",
+    "group": "Direct / Manufacturing Expenses",
+    "opening": 0,
+    "debit": 160000,
+    "credit": 0,
+    "closing": 160000
+   },
+   {
+    "code": "5001",
+    "name": "Salaries & Admin Expenses",
+    "group": "Admin, Salary & Selling Expenses",
+    "opening": 0,
+    "debit": 480000,
+    "credit": 0,
+    "closing": 480000
+   },
+   {
+    "code": "5101",
+    "name": "Interest on Term Loan",
+    "group": "Finance Cost (Interest)",
+    "opening": 0,
+    "debit": 70000,
+    "credit": 0,
+    "closing": 70000
+   },
+   {
+    "code": "5102",
+    "name": "Interest on CC / OD",
+    "group": "Finance Cost (Interest)",
+    "opening": 0,
+    "debit": 110000,
+    "credit": 0,
+    "closing": 110000
+   },
+   {
+    "code": "STK-RM",
+    "name": "Stock - Raw Material, Packing & Stores",
+    "group": "Stock (system)",
+    "opening": 516000,
+    "debit": 0,
+    "credit": 0,
+    "closing": 516000
+   },
+   {
+    "code": "STK-FG",
+    "name": "Stock - Finished / Traded Goods",
+    "group": "Stock (system)",
+    "opening": 390000,
+    "debit": 0,
+    "credit": 0,
+    "closing": 390000
+   }
+  ],
+  "sales": [
+   {
+    "name": "Sales",
+    "amount": 4200000
+   }
+  ],
+  "purchases": [
+   {
+    "name": "Purchases - Raw Material / Goods",
+    "amount": 1345000
+   }
+  ],
+  "expenses": [
+   {
+    "group": "Direct / Manufacturing Expenses",
+    "name": "Wages (factory)",
+    "amount": 540000
+   },
+   {
+    "group": "Direct / Manufacturing Expenses",
+    "name": "Power & Fuel",
+    "amount": 240000
+   },
+   {
+    "group": "Direct / Manufacturing Expenses",
+    "name": "Other Manufacturing Expenses",
+    "amount": 160000
+   },
+   {
+    "group": "Admin, Salary & Selling Expenses",
+    "name": "Salaries & Admin Expenses",
+    "amount": 480000
+   },
+   {
+    "group": "Finance Cost (Interest)",
+    "name": "Interest on Term Loan",
+    "amount": 70000
+   },
+   {
+    "group": "Finance Cost (Interest)",
+    "name": "Interest on CC / OD",
+    "amount": 110000
+   }
+  ],
+  "debtors": [
+   {
+    "party": "Northern Agro Equipments Ltd",
+    "invoice": "INV-0003",
+    "date": "2026-11-10",
+    "ageDays": 29,
+    "amount": 1756000
+   }
+  ],
+  "creditors": [
+   {
+    "name": "Sundry Creditors - Trade",
+    "amount": 640000
+   },
+   {
+    "name": "Steel Traders (supplier)",
+    "amount": 1087100
+   }
+  ],
+  "stock": [
+   {
+    "sku": "RM-101",
+    "name": "Cold Rolled Steel Sheet 2mm",
+    "category": "RM",
+    "unit": "KG",
+    "qty": 4900,
+    "value": 385165.35
+   },
+   {
+    "sku": "RM-102",
+    "name": "Powder Coating Resin",
+    "category": "RM",
+    "unit": "KG",
+    "qty": 55,
+    "value": 9900
+   },
+   {
+    "sku": "ST-401",
+    "name": "Welding Electrodes & Consumables",
+    "category": "RM",
+    "unit": "BOX",
+    "qty": 60,
+    "value": 27000
+   },
+   {
+    "sku": "FG-301",
+    "name": "Heavy Duty Storage Rack",
+    "category": "FG",
+    "unit": "NOS",
+    "qty": 100,
+    "value": 273827.32
+   }
+  ],
+  "fixedAssets": [
+   {
+    "desc": "Factory building",
+    "ratePct": 10,
+    "opening": 3200000,
+    "additions": 0,
+    "depreciation": 320000,
+    "closing": 2880000
+   },
+   {
+    "desc": "CNC line",
+    "ratePct": 15,
+    "opening": 1850000,
+    "additions": 0,
+    "depreciation": 277500,
+    "closing": 1572500
+   },
+   {
+    "desc": "Computers & furniture",
+    "ratePct": 40,
+    "opening": 220000,
+    "additions": 0,
+    "depreciation": 88000,
+    "closing": 132000
+   }
+  ],
+  "loans": [
+   {
+    "type": "Term Loans",
+    "name": "Term Loan A/c",
+    "amount": 1500000
+   },
+   {
+    "type": "Working Capital Loans (CC/OD)",
+    "name": "Cash Credit (CC/OD) A/c",
+    "amount": 900000
+   }
+  ],
+  "otherCurrent": [
+   {
+    "group": "Cash & Bank",
+    "name": "Cash in Hand",
+    "balance": 20000
+   },
+   {
+    "group": "Cash & Bank",
+    "name": "Bank Current A/c",
+    "balance": 1995000
+   },
+   {
+    "group": "Duties & Taxes (GST/TDS)",
+    "name": "GST Output Payable",
+    "balance": -756000
+   },
+   {
+    "group": "Duties & Taxes (GST/TDS)",
+    "name": "GST Input Credit",
+    "balance": 242100
+   }
+  ]
+ },
+ "entity": {
+  "name": "Bharat Industrial & Agro Enterprises Pvt. Ltd. (DEMO)",
+  "constitution": "Private Limited",
+  "gstin": "06AABCB1234F1Z5",
+  "pan": "AABCB1234F",
+  "address": "Plot 14, Industrial Area, Ambala, Haryana - 134003",
+  "state": "Haryana",
+  "fyStart": "2026-04-01",
+  "fyEnd": "2027-03-31"
+ },
+ "period": {
+  "from": "2026-04-01",
+  "to": "2027-03-31",
+  "asOf": "2026-12-09"
+ },
+ "opStmt": {
+  "sales": 4200000,
+  "otherIncome": 0,
+  "rmConsumed": 1438934.65,
+  "wages": 540000,
+  "power": 240000,
+  "otherMfg": 160000,
+  "depreciation": 0,
+  "sga": 480000,
+  "interest": 180000,
+  "tax": 0,
+  "pat": 1044892.68,
+  "stockAdj": 116172.68,
+  "grossProfit": 1704892.68
+ },
+ "balanceSheet": {
+  "networth": 5095892.68,
+  "usl": 0,
+  "tl": 1500000,
+  "tlCurrent": 300000,
+  "cc": 900000,
+  "creditors": 1727100,
+  "otherCL": 513900,
+  "netBlock": 5270000,
+  "intangible": 0,
+  "otherNCA": 0,
+  "rm": 422065.35,
+  "wip": 0,
+  "fg": 273827.32,
+  "receivables": 1756000,
+  "otherCA": 0,
+  "cash": 2015000,
+  "difference": 0
+ },
+ "drawingPower": {
+  "bank": "State Bank of India - SME Branch",
+  "sanctionedLimit": 1500000,
+  "components": [
+   {
+    "name": "Raw Material, Packing & Stores",
+    "gross": 422065.35,
+    "ineligible": 422065.35,
+    "eligible": 0,
+    "marginPct": 25,
+    "dp": 0
+   },
+   {
+    "name": "Work-in-Progress",
+    "gross": 0,
+    "ineligible": 0,
+    "eligible": 0,
+    "marginPct": 40,
+    "dp": 0
+   },
+   {
+    "name": "Finished / Traded Goods",
+    "gross": 273827.32,
+    "ineligible": 0,
+    "eligible": 273827.32,
+    "marginPct": 25,
+    "dp": 205370.49
+   },
+   {
+    "name": "Book Debts (within 90 days)",
+    "gross": 1756000,
+    "ineligible": 0,
+    "eligible": 1756000,
+    "marginPct": 40,
+    "dp": 1053600
+   }
+  ],
+  "computedDP": 1258970.49,
+  "effectiveDP": 1258970.49,
+  "outstanding": 900000,
+  "available": 358970.49,
+  "debtorsAgeing": {
+   "0-30": 1756000,
+   "31-60": 0,
+   "61-90": 0,
+   "91-180": 0,
+   ">180": 0
+  }
+ },
+ "ratios": {
+  "currentRatio": 1.2981379472135668,
+  "tolTnw": 0.91073346609673,
+  "tolAtnw": 0.91073346609673,
+  "gpMargin": 0.40592682770521027,
+  "npMargin": 0.2487839705623531,
+  "interestCover": 6.804959313121572
+ }
+}
