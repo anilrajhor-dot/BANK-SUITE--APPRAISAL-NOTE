@@ -1,0 +1,87 @@
+# Change log (from each app's Help > What is new)
+
+## MSME Books & Bank Pack
+- **1.25.0** - New Actual vs target page: quarterly or half-yearly comparison of sales, purchases and money received with seasonal weights and an alert limit you set.
+- **1.24.4** - The side menu no longer covers the bottom of the header. The Smart Tools Loan readiness shortcut now opens the main Loan readiness tab.
+- **1.24.3** - Today's receipts on the home row now add up correctly. Quick entry and the voice bar use one parser (Hindi, Punjabi, lakh/crore, item and quantity). A bill photo captured in Smart Tools > Bills is attached to the voucher made from it. Multi-item bills can be entered in an alternate unit. A full browser store now shows a clear warning.
+- **1.24.2** - Hindi and Punjabi for Financial Intelligence, GST position, Projections, Banker Analysis, Backup & Security and AI mentor. New: download a CMA data file (Forms II, III, IV, VI style) that loads into the Banker Suite, and a CMA Excel copy.
+- **1.24.1** - Financial Intelligence pages added to the one-tap report pack. Projections download as Excel. Cash flow now shows sale proceeds of fixed assets under investing activities and removes the profit or loss on sale from operations. The MIS benchmark note now says the values are unsourced rules of thumb.
+- **1.24.0** - GST position (credit and debit notes now included, reverse charge, blocked ITC, ITC reversal, credit carry-forward, books-versus-portal reconciliation). Financial projections for 1 to 5 years with base, optimistic and pessimistic cases and sensitivity. Banker Analysis view. Encrypted backup and restore, storage-full warning, AI key kept for the session only, Simple/Professional/Banking modes, AI mentor. Fixed: Big text button no longer hides screens.
+- **1.23.0** - Financial Intelligence tab: accuracy checks, debtors ageing as on a date with due-date buckets, step-by-step drawing power with stock-creditor tagging, break-even on materials consumed, full ratio set with formula and source figures, three-view interpretation, adverse-ratio diagnosis and user-entered benchmarks. Corrections to ageing, drawing power, break-even and cash flow.
+- **1.22.0** - One-tap complete audit and bank report pack (cover, contents, all statements, drawing power, GST summary) for print or one PDF.
+- **1.21.0** - Automatic backup to your Google Drive, barcode scanning for stock and invoices, one-tap import of files shared from WhatsApp, and Help tips for every screen.
+- **1.20.0** - Menu grouped under headings, plainer voucher names, backup file check, rates-checked card, and a full accuracy audit of every screen.
+- **1.19.0** - Credit and debit notes, recurring entries, reorder alerts and godown transfers, TDS tracker, e-invoice JSON, interest on overdue bills, owner view, PIN lock and activity log.
+- **1.18.0** - Multi-item invoice with HSN and printing, quotations and purchase orders, GST return sheet, supplier bill-wise settlement, exchange difference, payroll with PF/ESI/TDS, auto-post from bank statement.
+- **1.17.0** - Settle specific customer bills against receipts, and Close the year to carry balances, stock and profit into the next year.
+- **1.16.1** - Help: answers added for units, payment mode, import and export, loan EMI, health check and more.
+- **1.16.0** - Post a loan EMI in one tap: interest and principal are split from the loan balance and rate, with a repayment schedule.
+- **1.15.0** - Units with conversion (box, dozen, part units), payment mode and reference on receipts and payments, import and export entries with currency, customs and LUT, and registers for both.
+- **1.14.0** - Dashboard now has a What should I do next? box: books problems, setup steps, stock statement due, overdue debtors and suppliers, drawing power, backup and storage.
+- **1.13.0** - Health check of books: a red bar appears the moment debit and credit differ, with one-tap fixes. Checks duplicates, missing ledgers and stock records.
+- **1.12.0** - Bank-wise statement formats, monthly statement history with alerts, send Bank Pack by email or WhatsApp, loan documents checklist.
+- **1.11.0** - Stock & book-debt statement in the bank format, sent to the bank by email, WhatsApp or the phone share menu with the Excel file.
+- **1.10.0** - Send-reminders queue, budget vs actual, multiple businesses, bill photos, backup sharing.
+- **1.9.0** - Cash-flow forecast, invoice with UPI QR and WhatsApp share, health score, loan-readiness report, voice or typed entry.
+- **1.8.3** - Pop-up window announces a new version with Update now and Later buttons.
+- **1.8.2** - Left sidebar with full section names (slide-out menu on phones) and a Help & Guide screen.
+- **1.8.1** - Production entries can carry an optional work order or batch number.
+- **1.8.0** - Every main input now has a speaker button: it shows what to write and reads it aloud in English, Hindi or Punjabi.
+- **1.7.1** - Sample Excel and CSV files can be downloaded from the import screens.
+- **1.7.0** - Reminders by WhatsApp, SMS or email: add mobile and email for each party, or import contacts from Excel/CSV. Import a bank statement (Excel/CSV) to fill the bank reconciliation. Export all data to Excel/CSV.
+- **1.6.0** - Opening-screen alerts: backup due, overdue EMI, debtors and creditors. Auto-prepared debtor reminders (WhatsApp/SMS, one tap each). Repeating reminders can be marked Paid. Help now has Ask AI (needs internet and your own key).
+- **1.4.2** - Dashboard shows plain-language "things to fix" with a Go-to button for each.
+- **1.4.1** - Home buttons for Sale, Purchase, Receipt and Payment, Simple mode, Big text, Undo and a Saved indicator.
+- **1.4.0** - Smart Tools: Loan readiness check, Government scheme finder, and Loan explainer (EMI, interest, prepayment) in English, Hindi and Punjabi.
+- **1.3.0** - Smart Tools: voice / typed quick entry in English, Hindi and Punjabi, bill photo capture, due-date reminders with customer WhatsApp follow-up, backup sharing to Google Drive, and installable offline app.
+- **1.2.1** - Fixed-asset disposal (sale value, gain / loss voucher) in the MSME app; export-finance interest and DSCR sensitivity in the banker app.
+- **1.2.0** - Features from the ERP workbook: cash-flow and funds-flow statements, GST / TDS hub, bank reconciliation, Companies Act + Income-tax depreciation schedule, FIFO / batch / stock ledger, MIS dashboard, P&L and balance-sheet schedules, branches / cost centres, maker-checker approval and Smart Query. All new statements travel in the Bank Pack.
+- **1.1.0** - Hindi and Punjabi interface, help and lessons; Bank Pack version 2 with full annexures; statements + annexures print pack.
+- **1.0.0** - First release: books of account, stock, assets, GST, bank drawing-power statement, Bank Pack, built-in help, voice and sample data.
+
+## Banker / Consultant Suite
+- **3.4.0** - Each imported Bank Pack figure can be accepted or amended one by one on the Cases page. Amending a figure is logged and removes the verified mark.
+- **3.3.0** - Bank Pack import now shows a preview first (figures, balance-sheet difference, what it replaces) and asks for approval. The figures as received are kept, changes are listed, imports can be undone, and imported figures stay unverified until you mark them verified.
+- **3.2.1** - A CMA file from MSME Books can now also set the starting projection drivers (after you confirm). Bank Pack import is unchanged.
+- **3.2.0** - Complete bank ratio set, charts, director PAN and passport fields, and inter-company balances.
+- **3.1.0** - Automatic backup to your Google Drive, full-backup restore, one-tap import of Bank Packs and files shared from WhatsApp, and more Help tips.
+- **3.0.0** - Menu regrouped under six headings; fixed Scenarios and Document editing clashes; business templates now fit new units; backup file check; norms-checked card; full accuracy audit.
+- **2.9.0** - Renewal and review pack, inspection score, LC/BG register, document checklist, portfolio dashboard, activity log and PIN lock.
+- **2.8.0** - Credit appraisal note, security and valuation sheet, NPA/SMA tracker, monthly trend charts, government scheme check and compare two cases.
+- **2.7.0** - Sanction register: limits, drawals and renewal due dates of all cases in one list, with overdue alerts and CSV download.
+- **2.6.1** - Help: answers added for every feature from 2.1 to 2.6.
+- **2.6.0** - Credit summary page, getting-started checklist, business templates, what-if sliders, branch settings, storage and backup guard, all-cases overview.
+- **2.5.2** - Every Financial Intelligence tab now opens with a plain-language box: what the test is, how to use it and how to read it.
+- **2.5.1** - All ratios: enter shares, price, preference dividend, dividend, cash flow, capital expenditure and bank/NBFC figures by hand for any year.
+- **2.5.0** - Financial Intelligence has a new tab, All ratios explained: profitability (including net profit to cash accruals, ROE, ROCE), liquidity, leverage, coverage and activity ratios for history and projections.
+- **2.4.0** - Case health check with a red alert bar when a balance sheet, cash flow or means of finance does not tally.
+- **2.3.0** - Monthly statement early-warning, sanction letter and terms, visit and inspection report with photos and location, annual review and renewal note.
+- **2.2.0** - Draft appraisal comments, stock and debtors statement for drawing power, EMI and repayment tools, peer norms, clickable CMA index, backup sharing.
+- **2.1.0** - Credit snapshot, pre-sanction checklist, sensitivity sliders, GST by month, encrypted case sharing, cover page with DRAFT watermark.
+- **2.0.2** - Pop-up window announces a new version with Update now and Later buttons.
+- **2.0.1** - Version number now shown in the header and footer, and a Help & Guide tab with step-by-step instructions has been added.
+- **2.0.0** - Final release. Forms II to VI and Form I in the bank layout, Form V with the lower-of MPBF and shortfall lines, more Form III lines (dividends payable, deposits due, investments, deferred receivables), bank guarantee and letter of credit assessment, DSCR, cross-check, charts, company-results import from PDF or Excel with audit-report flags, and a choice of how instalments behave after a subsidy.
+- **1.10.1** - Company-results import now searches the auditor’s report for qualified, adverse, disclaimer, going-concern and emphasis-of-matter wording, lets you mark each year Audited / Provisional / Unaudited, and adds a basis and audit-status paragraph to the appraisal note.
+- **1.10.0** - Import company results: read the balance sheet and profit and loss from a PDF (with selectable text), Excel or CSV. The app shows every line and where it goes, checks the balance sheet, and writes up to three years to the Historical tab.
+- **1.9.3** - Back-ended subsidy: choose whether instalments are re-fixed over the remaining months or stay the same (loan closes earlier, as in the bank workbook).
+- **1.9.2** - Also added: DSCR page in the workbook layout, quarterly sales, export incentive and duty drawback memo lines, debenture and intangible detail, more charts, and speaker tips for every new entry field.
+- **1.9.1** - Matches the bank CMA workbook more closely: new pages for bank guarantee (12.1.a), letter of credit (12.i) and a cross-check of forms; term loan can be a % of total project cost; straight-line depreciation option.
+- **1.9.0** - CMA forms in the bank layout: detailed Forms II to VI (sales split, cost of sales with WIP and finished goods, interest split, current and term liabilities, net worth, fixed assets, months and days, MPBF methods, funds flow), Form I dates, INDEX and Charts. A new entry block (Annexure entries 11) holds the splits the model cannot derive.
+- **1.8.0** - CMA annexures: the remaining sheets of the bank CMA workbook (other banks and total indebtedness, sharing pattern, shareholding, directors, group exposure, FACR/ACR, NWC and TNW build-up, changes in working capital, summary, additional ratios, ratio analysis, cash budget, EPC). Entry forms for the non-calculated ones.
+- **1.7.0** - Every main input and table row has a speaker button that shows what to write and reads it aloud (English).
+- **1.6.3** - Sample trial balance and bank statement (Excel and CSV) can be downloaded from the import screens.
+- **1.6.2** - Bank statement analyser and trial balance import now accept Excel (.xlsx) files as well as CSV.
+- **1.6.1** - Tab 13 weighted score: you can now edit the weights for each area and reset to default.
+- **1.6.0** - Help now has Ask AI (needs internet and your own key; only your question and help text are sent). Trial balance import maps admin and selling expenses.
+- **1.5.1** - Trial balance import (CSV or pasted from Tally, Busy or Excel) into the Historical tab with a mapping review and balance check. Tab 13 scores now use your Master Parameters norms and include a master-benchmark comparison.
+- **1.5.0** - New tab 13, Financial Intelligence (supplement to the bank-approved CMA): Altman Z, Beneish M, DuPont and earnings quality, cash conversion cycle, sustainable growth, weighted score and corrective action plan, each with officer comments.
+- **1.4.2** - Case guide on the Profile tab with plain-language "things to fix" and a Go-to button for each.
+- **1.4.1** - Ratio insights (what each ratio means, how ratios affect each other, automatic observations, also in the appraisal note), first-run tour, case progress bar with next step, undo, saved indicator and big-text mode.
+- **1.4.0** - Monitor & Cross-check (actual vs projected from a Bank Pack, books vs GST vs bank credits, bank statement CSV analyser), Government scheme finder with PMEGP subsidy applied to the project, and an editable, printable Appraisal note.
+- **1.3.1** - Automatic assessment of PC, FBP, LC and BG limits against indicative need, contingent-liabilities note under the balance sheet, and a printable Sanction Terms & Conditions page.
+- **1.3.0** - Portfolio view of all cases with loan-review checklist, best / base / worst scenarios with break-even chart, backup sharing to Google Drive and installable offline app.
+- **1.2.2** - DPG limit, total non-fund exposure, working-capital gap and automatic EWS and withdrawal-eligibility status, as in the CMA workbook.
+- **1.2.1** - Export-finance interest cost and a Year-1 DSCR sensitivity on the Facility tab.
+- **1.2.0** - Facility, Export & KYC window: MSME category, export finance (PC / FBP), LC / BG limits and fees, KYC and rating metadata, monitoring frequencies, holding-period variance alert, MPBF margin check, withdrawal policy, live key-metrics summary, memo lines in historical accounts (domestic / export sales, employee cost, capital subsidy, CWIP, advances), bank name and sign-off on reports, and borrower statements from the Bank Pack (cash flow, funds flow, GST, TDS, BRS, depreciation, MIS).
+- **1.1.0** - Imports Bank Pack version 2 and shows the borrower's annexures (debtors, creditors, stock, fixed assets, loans) for checking.
+- **1.0.0** - First release: project cost and means, driver-based projections, three-method working capital, monthly term-loan schedule, DSCR, covenants and EWS, rating, SWOT, CMA Forms I-VI, DPR, Bank Pack import, built-in help, voice and sample cases.

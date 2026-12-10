@@ -1,5 +1,9 @@
 # MSME Credit Appraisal, CMA & DPR Suite (Banker edition)
 
+**v3.4.0** - accept or amend each imported Bank Pack figure, with a log.
+
+**v3.3.0** - Bank Pack import shows a preview first, keeps the figures as received, lists changes, can be undone, and stays unverified until you mark it verified.
+
 **v3.2.1** - reads the CMA file (Sample_CMA_File.json) and offers its figures as drivers, after your confirmation.
 
 **v3.2.0** – see in-app Help > What is new.
