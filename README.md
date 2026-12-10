@@ -1,6 +1,6 @@
 # MSME Credit Appraisal, CMA & DPR Suite (Banker edition)
 
-**v2.5.2** – see in-app Help > What is new.
+**v3.1.0** – see in-app Help > What is new.
 - **v1.3.1 adds:** automatic assessment of export (PC, FBP) and LC / BG limits against indicative need, contingent-liabilities note, and a printable Sanction Terms & Conditions page.
 - **v1.3.0 adds:** Portfolio & Review (all cases, DSCR / rating / EWS, loan-review checklist, CSV), Scenarios (best / base / worst, break-even chart, sales-fall the loan can absorb), backup sharing to Google Drive, installable offline app.
 
@@ -28,3 +28,7 @@ Try it: Cases and Import -> Choose Bank Pack file -> `sample/Sample_Bank_Pack.js
 
 ## v1.4.0
 New tools added; see the in-app Help > What is new.
+
+## v3.1.0 additions
+- **Google Drive auto-backup** (Share tab): paste your own Google OAuth Client ID once; add the GitHub Pages address as an authorised JavaScript origin.
+- **Restore full backup** and **One-tap import** (Bank Pack, case file, backup). On Android, with the app installed to the Home screen, Share from WhatsApp → Banker Suite (uses `share_target` in `manifest.webmanifest` and `sw.js`).
