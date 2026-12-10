@@ -1,1 +1,1 @@
-{"version": "3.2.0", "date": "2026-12-10", "notes": "Complete bank ratio set, charts, director PAN/passport, inter-company balances."}
+{"version": "3.2.1", "date": "2026-12-10", "notes": "Imports the CMA file from MSME Books and offers its figures as projection drivers."}
