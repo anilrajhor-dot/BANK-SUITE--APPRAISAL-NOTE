@@ -1,5 +1,6 @@
 # MSME Credit Appraisal, CMA & DPR Suite (Banker edition)
 
+**v3.5.0** - a purpose box on every page; scheme names can be renamed, hidden or added; projections up to 10 years.
 **v3.4.0** - accept or amend each imported Bank Pack figure, with a log.
 
 **v3.3.0** - Bank Pack import shows a preview first, keeps the figures as received, lists changes, can be undone, and stays unverified until you mark it verified.
