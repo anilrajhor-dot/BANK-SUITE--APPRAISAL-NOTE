@@ -1,6 +1,6 @@
 # MSME Credit Appraisal, CMA & DPR Suite (Banker edition)
 
-**v3.5.0** - a purpose box on every page; scheme names can be renamed, hidden or added; projections up to 10 years.
+**v3.6.0** - Owner's funds test (editable 25% of term loan + working capital applied) on CMA, Snapshot, Profile and Projections pages: red alert and speech if short; second step adds unsecured loans and states capital to add or loan to reduce to.
 **v3.4.0** - accept or amend each imported Bank Pack figure, with a log.
 
 **v3.3.0** - Bank Pack import shows a preview first, keeps the figures as received, lists changes, can be undone, and stays unverified until you mark it verified.
