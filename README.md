@@ -1,6 +1,6 @@
 # MSME Credit Appraisal, Bank Suite Appraisal Note & DPR Suite (Banker edition)
 
-**v3.7.1** - Safety: sample cases never overwrite your own cases; Delete sample cases keeps any sample you changed; Keep as my own case button; warning before a Bank Pack is loaded into a sample.
+**v3.8.1** - Help: guide for the Help page itself added; practice-case count corrected to three.
 **v3.4.0** - accept or amend each imported Bank Pack figure, with a log.
 
 **v3.3.0** - Bank Pack import shows a preview first, keeps the figures as received, lists changes, can be undone, and stays unverified until you mark it verified.
