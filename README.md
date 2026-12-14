@@ -1,6 +1,6 @@
-# MSME Credit Appraisal, CMA & DPR Suite (Banker edition)
+# MSME Credit Appraisal, Bank Suite Appraisal Note & DPR Suite (Banker edition)
 
-**v3.6.0** - Owner's funds test (editable 25% of term loan + working capital applied) on CMA, Snapshot, Profile and Projections pages: red alert and speech if short; second step adds unsecured loans and states capital to add or loan to reduce to.
+**v3.7.0** - Unsecured loans register (only interest-free count, optional undertaking, optional bank limit); benchmarks vs actual with red alerts, reasons and remedies on Covenants and Snapshot; SAMPLE 3 with weak owner's funds; CMA renamed Bank Suite Appraisal Note; help and Ask AI updated.
 **v3.4.0** - accept or amend each imported Bank Pack figure, with a log.
 
 **v3.3.0** - Bank Pack import shows a preview first, keeps the figures as received, lists changes, can be undone, and stays unverified until you mark it verified.
