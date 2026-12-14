@@ -1,6 +1,6 @@
 # MSME Credit Appraisal, Bank Suite Appraisal Note & DPR Suite (Banker edition)
 
-**v3.7.0** - Unsecured loans register (only interest-free count, optional undertaking, optional bank limit); benchmarks vs actual with red alerts, reasons and remedies on Covenants and Snapshot; SAMPLE 3 with weak owner's funds; CMA renamed Bank Suite Appraisal Note; help and Ask AI updated.
+**v3.7.1** - Safety: sample cases never overwrite your own cases; Delete sample cases keeps any sample you changed; Keep as my own case button; warning before a Bank Pack is loaded into a sample.
 **v3.4.0** - accept or amend each imported Bank Pack figure, with a log.
 
 **v3.3.0** - Bank Pack import shows a preview first, keeps the figures as received, lists changes, can be undone, and stays unverified until you mark it verified.
