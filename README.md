@@ -1,6 +1,6 @@
 # MSME Credit Appraisal, Bank Suite Appraisal Note & DPR Suite (Banker edition)
 
-**v3.8.1** - Help: guide for the Help page itself added; practice-case count corrected to three.
+**v3.11.0** - Bank policies: add your own ratio or criterion (name, at least/at most, unit, value from the projection or typed per case) in addition to the 21 built-in norms. Included in export/import. Banks and norms are added on page 14b; page 14 shows which banks the case meets.
 **v3.4.0** - accept or amend each imported Bank Pack figure, with a log.
 
 **v3.3.0** - Bank Pack import shows a preview first, keeps the figures as received, lists changes, can be undone, and stays unverified until you mark it verified.
