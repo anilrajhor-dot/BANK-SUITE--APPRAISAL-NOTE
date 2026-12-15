@@ -1,0 +1,105 @@
+﻿QUICK SCREENING FORM – MINIMUM DATA FROM THE BORROWER
+"How to fill: type only in the value columns (C onward). Do not change column A or the row order. Amounts in ₹ lakh. Leave a cell empty if you do not know it. Upload on the page ""Upload customer’s Excel / CSV form"" in the Banker Suite. The app works out the assumptions from the latest year, so a screening result needs no more than this."
+"Developed by Anil Sharma, Former General Manager, Central Bank of India"
+
+Code (do not change),What to enter,Value / Year 1,Year 2,Year 3
+
+,A. ABOUT THE BORROWER
+q.name,Name of the borrower / unit (required),Sample Textiles (quick form)
+q.promoter,Promoter / proprietor / partners,Sunita Devi
+q.constitution,Constitution: Proprietorship | Partnership | LLP | Private Limited | Public Limited | Trust / Society / SHG-Federation,Partnership
+q.activity,Activity: Manufacturing | Trading | Service,Manufacturing
+q.product,What the unit makes or sells,Made-up textiles
+q.address,Town / address,"Panipat, Haryana"
+q.purpose,"Purpose of the loan, in words",Term loan for machinery and working-capital renewal
+q.vintage,Years in this business,12
+q.cibil,"CIBIL score of the promoter (300 to 900, blank if not known)",742
+
+,A2. PROMOTER AND BUSINESS PROFILE (for the bank to take an in-principle decision)
+q.p.biz,"Brief description of the promoter's business line: what the unit makes or sells, and how it earns",Makes bed sheets and curtains on 12 power looms and sells to wholesalers and a few retail chains
+q.p.exp,"Promoter background: age, qualification, years of experience in this line, family support","Age 45, B.Com, 15 years in textiles, husband manages sales"
+q.p.market,"Main customers, markets and how sales are made (cash / credit, dealers, government, export)","Wholesalers in Delhi and Haryana, 70% credit up to 45 days, 30% cash"
+q.p.supply,Main suppliers and source of raw material or goods; credit terms,"Yarn from two spinning mills in Ludhiana, 30 days credit"
+q.p.group,"Other businesses or group concerns of the promoters, if any",None
+q.p.strength,"Strengths of the unit in your own words (location, brand, orders in hand, licence)","Own factory shed, repeat buyers for 8 years, steady orders"
+q.p.risk,Weak points or risks you know of and how you will handle them,Cotton price swings; stock is bought in season to manage this
+q.p.gst,GST registered? Yes | No,Yes
+q.p.udyam,Udyam (MSME) registration done? Yes | No,Yes
+q.p.premises,Business premises: Owned | Rented | Leased | Family,Owned
+q.p.emp,Number of people employed,45
+q.p.capu,"Capacity utilisation now, % (blank if not applicable)",70
+q.p.pnw,"Promoters personal net worth outside the business, ₹ lakh",65
+q.p.bank,Present banker and since when (blank if none),"Bank of Example, current account since 2013"
+q.p.obl,"Total loans and limits now with all banks, ₹ lakh",110
+q.p.overdue,"Any overdue, default, restructuring or settlement in the last 3 years? Yes | No",No
+q.p.legal,"Any court case, tax dispute or notice against the unit or promoters? Yes | No",No
+q.p.insured,Stock and assets insured? Yes | No,Yes
+
+,A3. KYC AND REGISTRATION DETAILS (kept on this device only; they print on the Appraisal Note annexure)
+q.k.pan,PAN of the firm / company / proprietor,ABCDE1234F
+q.k.gstin,GSTIN (15 characters),06ABCDE1234F1Z5
+q.k.udyam,"Udyam registration number, like UDYAM-HR-05-0001234",UDYAM-HR-05-0001234
+q.k.cin,CIN (company) or LLPIN (LLP); blank for proprietorship and partnership,
+
+,"A3. PROMOTERS / PARTNERS / DIRECTORS: up to three people, one in each column (C, D, E)"
+q.k.pname,Name,Sunita Devi,Rakesh Kumar,
+q.k.pdesig,Designation: Proprietor | Partner | Director | Karta,Partner,Partner,
+q.k.ppan,PAN of the person,ABCPD1234E,ABCPK5678F,
+q.k.pdin,"DIN (directors only, 8 digits)",,,
+q.k.paad,Aadhaar: LAST 4 DIGITS ONLY. Never type the full number,4821,7710,
+q.k.ppass,"Passport number, if any",A1234567,,
+q.k.ppexp,Passport valid till (dd-mm-yyyy),14-03-2032,,
+q.k.paddr,Residential address,"H.No 12, Sector 7, Panipat","H.No 12, Sector 7, Panipat",
+q.k.pexp,Years of experience / remarks,15 years in textiles,"10 years, sales",
+
+,A3. KYC DOCUMENTS ALREADY RECEIVED FROM THE BORROWER: Yes | No
+q.k.d.kyc,KYC of firm and all promoters (identity),Yes
+q.k.d.addr,Address proof of business and residence,Yes
+q.k.d.photo,Photographs of promoters,Yes
+q.k.d.cons,Constitution papers (deed / MoA and AoA / registration),Yes
+q.k.d.res,Board or partners resolution for borrowing,No
+q.k.d.itr,"Income-tax returns, last 2 years",Yes
+q.k.d.gstr,"GST returns, last 12 months",Yes
+q.k.d.bst,"Bank statements, last 12 months",Yes
+q.k.d.udy,Udyam registration certificate,Yes
+
+,B. LOAN WANTED AND SECURITY (₹ lakh)
+q.tl,Term loan wanted (0 if only working capital is needed),28
+q.land,Cost of land (new project / expansion),0
+q.bldg,Cost of building / civil work,0
+q.pm,Cost of machinery and equipment,40
+q.tenorM,Term loan tenor in months (blank = 84),60
+q.rate,Interest rate % a year (blank = 10),10
+q.collateral,Value of collateral security the borrower can offer (value the bank is likely to accept; 0 if none),30
+q.cgtmse,Will a CGTMSE guarantee cover be taken? Yes | No,Yes
+
+,C. FUTURE SALES
+q.growth,Sales growth % expected every year (existing unit; blank = 10),8
+q.gfsales,"NEW UNIT ONLY: expected sales in Year 1, Year 2, Year 3 (₹ lakh)"
+
+,"D. PAST ACCOUNTS (₹ lakh). Existing unit: give the last two years, and the current year if available. Columns: two years ago | last year | current year. A new unit leaves this part empty"
+q.labels,"Names of the years, e.g. FY 2024-25 (Audited)",FY 2024-25 (Audited),FY 2025-26 (Audited),
+q.pl.sales,Profit & loss: Sales / turnover,360,400,
+q.pl.rmc,Profit & loss: Purchases / raw material consumed,198,220,
+q.pl.direct,"Profit & loss: Wages, power and other direct expenses",47.7,53,
+q.pl.sga,"Profit & loss: Salaries, rent, selling and administration expenses",22.5,25,
+q.pl.dep,Profit & loss: Depreciation,12,12,
+q.pl.interest,Profit & loss: Interest paid,14,14,
+q.pl.tax,Profit & loss: Income tax,5,5,
+q.pl.oi,Profit & loss: Other income,1,1,
+q.pl.pat,Profit & loss: Net profit after tax as per accounts (used only for a cross-check),,,
+q.bs.nw,Balance sheet: Capital and reserves (owner's funds),80,80,
+q.bs.usl,Balance sheet: Unsecured loans from promoters / friends,10,10,
+q.bs.tl,"Balance sheet: Term loans outstanding, total",60,60,
+q.bs.tlCurr,Balance sheet: of which instalments due within one year,12,12,
+q.bs.cc,Balance sheet: Cash credit / working-capital bank borrowing,50,50,
+q.bs.cred,Balance sheet: Sundry creditors,30,30,
+q.bs.ocl,Balance sheet: Other current liabilities and provisions,10,10,
+q.bs.nb,Balance sheet: Net fixed assets,85,85,
+q.bs.nca,Balance sheet: Other non-current assets,5,5,
+q.bs.rm,Balance sheet: Stock: raw material and stores,25,25,
+q.bs.wip,Balance sheet: Stock: work in progress,5,5,
+q.bs.fg,Balance sheet: Stock: finished goods / traded goods,30,30,
+q.bs.rec,Balance sheet: Debtors / receivables,55,55,
+q.bs.oca,Balance sheet: Other current assets,8,8,
+q.bs.cash,Balance sheet: Cash and bank balance,27,27,

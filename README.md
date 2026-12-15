@@ -1,6 +1,6 @@
 # MSME Credit Appraisal, Bank Suite Appraisal Note & DPR Suite (Banker edition)
 
-**v3.13.0** - Menu renamed in plain words and arranged in working order (bank policy library first). Choose Bank officer or Loan consultant on the start page. New page Banks to approach: ranked banks, what to fix, one-page proposal summary to print or copy. Bank benchmark ratios can be filled from a bank in the library. Banks carry interest range, fee, contact and sectors not financed.
+**v3.15.0** - Quick screening form now also takes KYC and registration details (PAN, GSTIN, Udyam, CIN / LLPIN; for up to three promoters name, PAN, DIN, Aadhaar last 4 digits, passport, address) and the KYC documents received. Promoter profile and KYC print on the Appraisal Note; identity numbers are partly hidden on the bank proposal summary and copied text. **v3.14.1** - promoter and business profile. **v3.14.0** - Quick screening form.
 **v3.4.0** - accept or amend each imported Bank Pack figure, with a log.
 
 **v3.3.0** - Bank Pack import shows a preview first, keeps the figures as received, lists changes, can be undone, and stays unverified until you mark it verified.
