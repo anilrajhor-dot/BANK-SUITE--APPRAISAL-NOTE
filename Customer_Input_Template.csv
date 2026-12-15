@@ -1,0 +1,103 @@
+﻿BANKER SUITE – CUSTOMER INPUT FILE
+"How to fill: type only in the value columns (C onward). Do not change column A or the row order. Amounts in ₹ lakh. Leave a cell empty if you do not know it; empty cells keep the app default. Upload this file on the page ""Upload customer’s Excel / CSV form"" in the Banker Suite."
+"Developed by Anil Sharma, Former General Manager, Central Bank of India"
+
+Code (do not change),What to enter,Value / Year 1,Year 2,Year 3,Year 4,Year 5,Year 6,Year 7,Year 8,Year 9,Year 10
+
+,A. BORROWER
+entity.name,Name of the borrower / unit (required)
+entity.promoter,Promoter / proprietor / partners
+entity.constitution,Constitution. Choose: Proprietorship | Partnership | LLP | Private Limited | Public Limited | Trust / Society / SHG-Federation
+entity.segment,Segment. MSME1 = MSME up to ₹1 crore exposure | MSME2 = MSME above ₹1 crore | OTH = other / corporate
+entity.purpose,Purpose of the loan (words)
+entity.address,Address
+entity.branch,Branch / bank where applying
+entity.product,Products or services
+mode,"Case type. GF = new project, no history | A1 = 1 year of accounts | A1P1 = 1 audited + 1 provisional | A2P1 = 2 audited + 1 provisional"
+
+,B. PROJECT AND TERM LOAN (₹ lakh unless stated). Leave all at 0 if there is no new project
+project.land,Land
+project.bldg,Building / civil work
+project.pm,Plant and machinery
+project.misc,"Misc. fixed assets, furniture, deposits"
+project.contPct,Contingency % of fixed cost
+project.prelim,Preliminary and pre-operative expenses
+project.idc,Interest during construction
+project.wcMargin,Margin money for working capital (promoter share)
+project.tlPct,Term loan as % of project cost
+project.tenorM,Term loan tenor in months (1-360)
+project.morM,Moratorium in months
+project.rateTL,Term loan interest rate % a year
+project.repay,Repayment method. EMI = equal monthly instalments | EQP = equal monthly principal
+project.subType,Subsidy. None | Front = front-ended | Back = back-ended
+project.subAmt,Subsidy amount
+project.subLock,Subsidy lock-in in years
+project.equityPct,Promoter equity share % of own funds (rest is treated as unsecured loans)
+project.collateral,"Collateral security offered, value acceptable to bank"
+project.cgMode,Security structure. CG100 = 100% CGTMSE cover | Hybrid = CGTMSE + collateral | Collateral = 100% collateral
+project.cgFee,Credit-guarantee annual fee %
+project.cgCover,Credit-guarantee cover %
+project.cgMax,"Credit-guarantee ceiling, ₹ lakh"
+existing.rate,Existing term loans: interest rate % a year
+existing.annualRepay,Existing term loans: principal repaid every year
+
+,C. WORKING CAPITAL AND PROJECTION SETTINGS
+wc.method,Method. Turnover = Nayak 20% turnover | Tandon2 = Tandon second method | Tandon1 = Tandon first method | ABF = assessed bank finance
+wc.nayakPct,Nayak: % of projected turnover
+wc.mStk,Assessed bank finance method: margin % on stock
+wc.mRec,Assessed bank finance method: margin % on receivables
+wc.cap,"Cap on working-capital limit, ₹ lakh (0 = no cap)"
+wc.util,Utilisation % of the limit assumed
+wc.rateCC,Cash-credit interest rate % a year
+proj.years,Years to project (1-10)
+proj.taxRate,Income-tax rate %
+proj.depRate,Depreciation rate % (written-down value)
+proj.prelimYears,Years to write off preliminary expenses
+proj.capacity,"Installed capacity as sales value, ₹ lakh a year (0 = not used)"
+
+,"D. PAST ACCOUNTS (₹ lakh). Three columns = oldest year, middle year, latest year. Leave blank if the case type does not need them"
+histLabels,"Names of the three years, e.g. FY 2024-25 (Audited)"
+hist.op.sales,Profit & loss: Sales / turnover
+hist.op.rmc,Profit & loss: Raw material consumed / purchases
+hist.op.lab,Profit & loss: Direct labour / wages
+hist.op.pow,Profit & loss: Power and fuel
+hist.op.omf,Profit & loss: Other manufacturing expenses
+hist.op.dep,Profit & loss: Depreciation
+hist.op.sga,"Profit & loss: Selling, administration and other expenses"
+hist.op.oi,Profit & loss: Other income
+hist.op.interest,Profit & loss: Interest paid
+hist.op.tax,Profit & loss: Income tax
+hist.op.stockAdj,"Profit & loss: Change in stock (increase = positive, decrease = negative)"
+hist.bs.nw,Balance sheet: Capital and reserves (owner's funds)
+hist.bs.usl,Balance sheet: Unsecured loans from promoters / friends
+hist.bs.tl,"Balance sheet: Term loans, total outstanding incl. current part"
+hist.bs.tlCurr,Balance sheet: Term loan instalments due within one year
+hist.bs.cc,Balance sheet: Cash credit / working-capital bank borrowing
+hist.bs.cred,Balance sheet: Sundry creditors
+hist.bs.ocl,Balance sheet: Other current liabilities and provisions
+hist.bs.nb,Balance sheet: Net fixed assets
+hist.bs.intang,Balance sheet: Intangible assets
+hist.bs.nca,Balance sheet: Other non-current assets
+hist.bs.rm,Balance sheet: Stock: raw material
+hist.bs.wip,Balance sheet: Stock: work in progress
+hist.bs.fg,Balance sheet: Stock: finished goods
+hist.bs.rec,Balance sheet: Debtors / receivables
+hist.bs.oca,Balance sheet: Other current assets
+hist.bs.cash,Balance sheet: Cash and bank balance
+
+,"E. ASSUMPTIONS FOR THE FUTURE YEARS. Ten columns = Year 1 to Year 10. If fewer than ten are given, the last one is repeated"
+drivers.sales,Future: Sales. New project (GF): sales in ₹ lakh. Existing unit: growth % over the previous year
+drivers.rm,Future: Raw material % of sales
+drivers.lab,Future: Labour % of sales
+drivers.pow,Future: Power % of sales
+drivers.omf,Future: Other manufacturing % of sales
+drivers.sga,Future: Selling and admin % of sales
+drivers.oi,Future: Other income ₹ lakh
+drivers.rmD,Future: Raw-material stock days
+drivers.wipD,Future: Work-in-progress days
+drivers.fgD,Future: Finished-goods stock days
+drivers.debD,Future: Debtor days
+drivers.credD,Future: Creditor days
+drivers.oca,Future: Other current assets % of sales
+drivers.ocl,Future: Other current liabilities % of sales
+drivers.draw,"Future: Withdrawals by owners, % of net profit"

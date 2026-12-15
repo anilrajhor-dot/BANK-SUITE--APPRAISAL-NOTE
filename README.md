@@ -1,6 +1,6 @@
 # MSME Credit Appraisal, Bank Suite Appraisal Note & DPR Suite (Banker edition)
 
-**v3.12.0** - New page Input file (Excel / CSV): download one fixed form for the customer, upload the filled Excel or CSV, read the check report, and create a complete case that is calculated at once. Sample form and sample filled files are in the sample folder.
+**v3.13.0** - Menu renamed in plain words and arranged in working order (bank policy library first). Choose Bank officer or Loan consultant on the start page. New page Banks to approach: ranked banks, what to fix, one-page proposal summary to print or copy. Bank benchmark ratios can be filled from a bank in the library. Banks carry interest range, fee, contact and sectors not financed.
 **v3.4.0** - accept or amend each imported Bank Pack figure, with a log.
 
 **v3.3.0** - Bank Pack import shows a preview first, keeps the figures as received, lists changes, can be undone, and stays unverified until you mark it verified.
