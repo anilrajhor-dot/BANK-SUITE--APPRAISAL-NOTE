@@ -1,6 +1,6 @@
 # MSME Credit Appraisal, Bank Suite Appraisal Note & DPR Suite (Banker edition)
 
-**v3.16.0** - A button at the top to choose Bank officer or Loan consultant (also asked on first use). New page Proposal pack for each bank: download the proposal in each bank's own format as Word, web page or ZIP, upload enclosures (KYC, ITR, GST, statements) and share by WhatsApp or email. **v3.15.0** - KYC and registration in the quick form. **v3.14.0** - Quick screening form.
+**v3.16.1** - Bank officer and Loan consultant are both shown side by side at the top of every page and as two large blinking tiles on the Start page until you choose. **v3.16.0** - Proposal pack for each bank. **v3.15.0** - KYC in the quick form.
 **v3.4.0** - accept or amend each imported Bank Pack figure, with a log.
 
 **v3.3.0** - Bank Pack import shows a preview first, keeps the figures as received, lists changes, can be undone, and stays unverified until you mark it verified.
