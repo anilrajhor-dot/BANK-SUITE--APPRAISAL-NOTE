@@ -1,1 +1,1 @@
-{"version": "3.30.0", "date": "2026-12-16", "notes": "New SAMPLE 4: a strong proposal that meets all criteria, to compare with the samples that show defects."}
+{"version": "3.30.2", "date": "2026-12-16", "notes": "Tour no longer stops on a page that cannot be shown; incomplete bank entries no longer break pages; assistant name removed from app text."}
