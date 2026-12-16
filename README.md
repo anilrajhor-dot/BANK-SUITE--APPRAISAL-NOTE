@@ -1,6 +1,6 @@
 # MSME Credit Appraisal, Bank Suite Appraisal Note & DPR Suite (Banker edition)
 
-**v3.29.3** - Leaving the Study-the-sample tour (Finish, Home button on page 1, Exit in the page list, phone Back) now returns to Home. If your Bank library has fewer than 5 banks, the tour says why the bank and proposal pages show only that many and offers a button to load the indicative banks.
+**v3.30.0** - New SAMPLE 4 - Bharat Auto Components: a strong proposal that meets all the criteria (verdict DOABLE, all 25 banks in the indicative library fit). Samples 1 to 3 keep their defects, so you can compare. Load it from Cases and tools, Load sample cases, or choose it in Study the sample.
 
 **v3.20.0** - New menu group "Sample material for testing": 31 demo files in the exact upload formats (banks' norms, consultant full data, quick decision data, bank officer documents, blank bank forms). Each has a heading with its name, why it is needed, where to upload it and what you should see. Some are perfect and some are lacking or wrong on purpose. Includes Try it now, ZIP download and Remove demo data. The files are built into index.html. Fixed: a new unit entered with sales in lakh now gets its capacity worked out; the missing-year error names the year.
 
