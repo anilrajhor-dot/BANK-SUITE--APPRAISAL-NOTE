@@ -1,6 +1,6 @@
 # MSME Credit Appraisal, Bank Suite Appraisal Note & DPR Suite (Banker edition)
 
-**v3.29.0** - New page Study the sample (menu of both consultant and bank officer): choose Sample 1 (new unit) or Sample 2 (existing unit) and start a report tour. Back and Next walk through all 21 reports with a one-line description each; nothing is locked. Bank norms in the library remain indicative and UNVERIFIED.
+**v3.29.1** - Study the sample is a large card on the Home page. One tap starts a tour of every page of a finished sample case (data pages, reports, banks, proposal pack, appraisal note, sanction, tracker: 29 pages) with Back and Next. Nothing is locked. Bank norms in the library remain indicative and UNVERIFIED.
 
 **v3.20.0** - New menu group "Sample material for testing": 31 demo files in the exact upload formats (banks' norms, consultant full data, quick decision data, bank officer documents, blank bank forms). Each has a heading with its name, why it is needed, where to upload it and what you should see. Some are perfect and some are lacking or wrong on purpose. Includes Try it now, ZIP download and Remove demo data. The files are built into index.html. Fixed: a new unit entered with sales in lakh now gets its capacity worked out; the missing-year error names the year.
 
