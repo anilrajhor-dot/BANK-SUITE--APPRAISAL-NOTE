@@ -1,6 +1,6 @@
 # MSME Credit Appraisal, Bank Suite Appraisal Note & DPR Suite (Banker edition)
 
-**v3.26.0** - Business-owner mode for non-bankers: about a dozen plain questions, I don't know defaults marked as estimates, a plain loan report (green/yellow/red, banks to try, what to improve, papers to keep ready) to print or share on WhatsApp, save and resume, a Simple words switch with a glossary, and an optional Excel/CSV bank statement to suggest sales. English only. Earlier: 25 indicative bank norm sets are preloaded and UNVERIFIED.
+**v3.27.0** - Guided walk: one Next button moves from page to page in order and moves only when everything required on the page is filled. Pending items show in red with a list on top. Values the app filled in itself (quick form) come one at a time, most important first, to confirm or change. CIBIL and years in business can be marked Not available. Business-owner mode keeps its own question screens. Bank norms in the library remain indicative and UNVERIFIED.
 
 **v3.20.0** - New menu group "Sample material for testing": 31 demo files in the exact upload formats (banks' norms, consultant full data, quick decision data, bank officer documents, blank bank forms). Each has a heading with its name, why it is needed, where to upload it and what you should see. Some are perfect and some are lacking or wrong on purpose. Includes Try it now, ZIP download and Remove demo data. The files are built into index.html. Fixed: a new unit entered with sales in lakh now gets its capacity worked out; the missing-year error names the year.
 

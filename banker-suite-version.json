@@ -1,1 +1,1 @@
-{"version": "3.26.0", "date": "2026-12-16", "notes": "Business-owner mode: plain questions, I don't know defaults marked as estimates, plain loan report (print/WhatsApp), save and resume, Simple words switch and glossary, optional bank-statement sales suggestion. English only."}
+{"version": "3.27.0", "date": "2026-12-16", "notes": "Guided walk: one Next button moves page to page, only when the page is complete; pending items in red; auto-filled values confirmed one by one, most important first."}
