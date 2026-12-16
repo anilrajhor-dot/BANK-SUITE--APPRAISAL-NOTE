@@ -1,6 +1,6 @@
 # MSME Credit Appraisal, Bank Suite Appraisal Note & DPR Suite (Banker edition)
 
-**v3.30.3** - The Working capital page now shows the full working of the cash budget method: numbered steps and the 12-month table of receipts, payments and cumulative surplus or deficit, with the lowest point marked. Interest, tax, drawings and term-loan instalments are now included in the cash budget.
+**v3.30.4** - Study the sample: the consultant tour now leaves out the pages the bank handles after you send the proposal (Sanction letter and terms, Loan documents checklist, Early warning) and shows LC and bank guarantee only when the case has such limits. The bank officer tour keeps all pages. Every page can still be opened from the list.
 
 **v3.20.0** - New menu group "Sample material for testing": 31 demo files in the exact upload formats (banks' norms, consultant full data, quick decision data, bank officer documents, blank bank forms). Each has a heading with its name, why it is needed, where to upload it and what you should see. Some are perfect and some are lacking or wrong on purpose. Includes Try it now, ZIP download and Remove demo data. The files are built into index.html. Fixed: a new unit entered with sales in lakh now gets its capacity worked out; the missing-year error names the year.
 
