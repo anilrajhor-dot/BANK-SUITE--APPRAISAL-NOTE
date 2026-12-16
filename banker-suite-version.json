@@ -1,1 +1,1 @@
-{"version": "3.28.0", "date": "2026-12-16", "notes": "Friendlier guided walk: step map with jump, reason line per step, green pulsing Next when complete, Essential steps only switch, result summary on Home at the end."}
+{"version": "3.28.1", "date": "2026-12-16", "notes": "Pending items now show the reason and a What to do line (balance sheets with side and amount, projected statements, negative cash, means of finance, rate, tenor, sales, CIBIL, collateral, SWOT, checklist)."}

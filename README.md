@@ -1,6 +1,6 @@
 # MSME Credit Appraisal, Bank Suite Appraisal Note & DPR Suite (Banker edition)
 
-**v3.28.0** - Friendlier guided walk: tap Step x of y to see every step (red / done / open) and jump back; a one-line reason on each step; Next turns green and pulses when the page is complete; an Essential steps only switch skips the study pages; at the end the Home page shows the result (banks that fit, DSCR) with next buttons. Bank norms in the library remain indicative and UNVERIFIED.
+**v3.28.1** - When a step is incomplete or a statement does not tally, the red box gives the reason (which side is larger and by how much) and a What to do line saying where to look first and how to fix it. Bank norms in the library remain indicative and UNVERIFIED.
 
 **v3.20.0** - New menu group "Sample material for testing": 31 demo files in the exact upload formats (banks' norms, consultant full data, quick decision data, bank officer documents, blank bank forms). Each has a heading with its name, why it is needed, where to upload it and what you should see. Some are perfect and some are lacking or wrong on purpose. Includes Try it now, ZIP download and Remove demo data. The files are built into index.html. Fixed: a new unit entered with sales in lakh now gets its capacity worked out; the missing-year error names the year.
 
