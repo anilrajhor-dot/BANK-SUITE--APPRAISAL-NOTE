@@ -1,6 +1,6 @@
 # MSME Credit Appraisal, Bank Suite Appraisal Note & DPR Suite (Banker edition)
 
-**v3.30.2** - During Study the sample, a page that cannot be shown no longer stops the tour: a message appears and Next and Back still work. Bank entries saved with missing parts no longer break the Bank library, policy match and approach pages. The app text no longer names the assistant that wrote the norms.
+**v3.30.3** - The Working capital page now shows the full working of the cash budget method: numbered steps and the 12-month table of receipts, payments and cumulative surplus or deficit, with the lowest point marked. Interest, tax, drawings and term-loan instalments are now included in the cash budget.
 
 **v3.20.0** - New menu group "Sample material for testing": 31 demo files in the exact upload formats (banks' norms, consultant full data, quick decision data, bank officer documents, blank bank forms). Each has a heading with its name, why it is needed, where to upload it and what you should see. Some are perfect and some are lacking or wrong on purpose. Includes Try it now, ZIP download and Remove demo data. The files are built into index.html. Fixed: a new unit entered with sales in lakh now gets its capacity worked out; the missing-year error names the year.
 

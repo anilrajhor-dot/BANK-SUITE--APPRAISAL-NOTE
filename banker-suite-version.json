@@ -1,1 +1,1 @@
-{"version": "3.30.2", "date": "2026-12-16", "notes": "Tour no longer stops on a page that cannot be shown; incomplete bank entries no longer break pages; assistant name removed from app text."}
+{"version": "3.30.3", "date": "2026-12-16", "notes": "Working capital page shows the full working of the cash budget method."}
