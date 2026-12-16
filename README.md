@@ -1,6 +1,10 @@
 # MSME Credit Appraisal, Bank Suite Appraisal Note & DPR Suite (Banker edition)
 
-**v3.16.1** - Bank officer and Loan consultant are both shown side by side at the top of every page and as two large blinking tiles on the Start page until you choose. **v3.16.0** - Proposal pack for each bank. **v3.15.0** - KYC in the quick form.
+**v3.22.1** - Indicative norms of 23 Indian public-sector and private banks, activity-wise, UNVERIFIED (button on Bank policy library, sample/N5 file). Pack, tracker, form filler and benchmark lists show each bank once. Schemes pages merged into one; sample N5 added to Sample material.
+
+**v3.20.0** - New menu group "Sample material for testing": 31 demo files in the exact upload formats (banks' norms, consultant full data, quick decision data, bank officer documents, blank bank forms). Each has a heading with its name, why it is needed, where to upload it and what you should see. Some are perfect and some are lacking or wrong on purpose. Includes Try it now, ZIP download and Remove demo data. The files are built into index.html. Fixed: a new unit entered with sales in lakh now gets its capacity worked out; the missing-year error names the year.
+
+**v3.19.0** - Four additions: load many banks' norms from one Excel or CSV sheet; a follow-up tracker for each bank and borrower; a government scheme check (CGTMSE, MUDRA, PMEGP, Stand-Up India) with editable rules; and filling a bank's own blank form (Excel, Word or CSV). **v3.18.0** - Consultant desk, all-borrowers verdict page, Apply this change with Undo. **v3.17.0** - Instant verdict. **v3.16.1** - user choice visible.
 **v3.4.0** - accept or amend each imported Bank Pack figure, with a log.
 
 **v3.3.0** - Bank Pack import shows a preview first, keeps the figures as received, lists changes, can be undone, and stays unverified until you mark it verified.
