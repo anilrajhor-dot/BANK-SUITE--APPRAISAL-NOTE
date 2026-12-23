@@ -1,5 +1,6 @@
 # MSME Credit Appraisal, Bank Suite Appraisal Note & DPR Suite (Banker edition)
 
+**v3.32.0** - New Beginner journey in the menu: spoken, step-by-step path that opens each page in the right order, with steps for bank officers, consultants and business owners.
 **v3.31.0** - Help now asks Do you want to do this now? after an answer. Tap Yes and the app opens that page with its step-by-step guide.
 
 **v3.30.5** - Home now has Send this case to the bank (consultant) and Received a case from a consultant (bank officer). Both lead to the encrypted case file page, which now begins with simple steps. On one device the case is already shared between the two views; between devices it travels as the encrypted file.
