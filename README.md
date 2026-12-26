@@ -1,5 +1,9 @@
 # MSME Credit Appraisal, Bank Suite Appraisal Note & DPR Suite (Banker edition)
 
+**v3.41.1** - Disclosure and packaging only, no calculation changes. Unverified-norms banner on bank pages, TNW 0 shown as not specified, CGTMSE 500 lakh notes marked historical, sample trial balance and bank pack notes, known limitations on the Help page.
+
+**v3.41.0** - Every working menu of the four sample cases now has sample data (early-warning, visit report, security, NPA/SMA, LC/BG register, document checklist, GST by month, annual review, follow-up tracker). Each menu has a button to restore it; sample cases have a Restore all menus button.
+
 **v3.40.0** - Older cases whose withdrawal figure was entered as an amount are flagged on the Covenants page and when the case opens; until confirmed as a percentage of profit after tax, a figure above 100 is not used (25 is used). Help wording corrected.
 **v3.39.0** - Withdrawal permission is one unit only, a percentage of profit after tax (0 to 100). A backup carrying a check code is refused if it cannot be verified; the app never says verified unless it was. Restores that replace cases warn that enclosure files stay stored; session-only cases erase their files; the move of old files to a case ID is retried. CGTMSE source note names the cgtmse.in home page.
 **v3.38.0** - A limit typed in the sanction letter can never exceed the assessed limit; wrong or imported letter figures fall back to the appraisal. Enclosure files belong to a case ID so a new case with an old name never picks up old files; copies and removals are checked. One-tap restore verifies the check code or says it could not. More number boxes checked (margins, withdrawal, facility days, utilisation, project and history figures); stressed driver values are saved with a warning. Stock statement checks its figures and explains how it differs from the projection. CGTMSE cover uses the fee base in both modes. Restore guidance also on the Cases page.
