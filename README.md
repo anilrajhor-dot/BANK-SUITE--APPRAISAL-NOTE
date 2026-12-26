@@ -1,5 +1,6 @@
 # MSME Credit Appraisal, Bank Suite Appraisal Note & DPR Suite (Banker edition)
 
+**v3.33.0** - Trust fixes: backup now holds bank norms, branch settings and scheme limits with a check code; damaged saved data is kept and warned about, never silently replaced; CSV downloads neutralise spreadsheet formulas.
 **v3.32.2** - Beginner journey: slim guide bar so the page stays visible while it speaks, and the page scrolls to the part for each step.
 **v3.32.1** - Beginner journey fix: Start now opens the first page at once instead of staying on the Start page.
 **v3.32.0** - New Beginner journey in the menu: spoken, step-by-step path that opens each page in the right order, with steps for bank officers, consultants and business owners.

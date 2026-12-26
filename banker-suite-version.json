@@ -1,1 +1,1 @@
-{"version": "3.32.2", "date": "2026-12-24", "notes": "Beginner journey: slim guide bar so the page stays visible while it speaks, and the page scrolls to the part for each step."}
+{"version": "3.33.0", "date": "2026-12-26", "notes": "Trust fixes: backup now holds bank norms, branch settings and scheme limits with a check code; damaged saved data is kept and warned about, never silently replaced; CSV downloads neutralise spreadsheet formulas."}
