@@ -1,5 +1,17 @@
 # MSME Credit Appraisal, Bank Suite Appraisal Note & DPR Suite (Banker edition)
 
+**v3.42.5** - The in-app company-results samples B5 (strong) and B6 (weak) now reconcile: reserves move by the year's profit and the balance sheet still balances. No calculation changed.
+
+**v3.42.4** - Spreadsheets or Word files that expand beyond 60 MB, or hold over 3,000 parts, are refused. The security policy no longer allows eval and the page can reach only Google sign-in and Drive (inline scripts are still allowed). The Samples page hides consultant and bank-officer groups from the owner role. Sample trial balance carries its note inside the file. Sample company results have a reserves note that ties and an inventory split. The embedded bank-officer sample pack matches the Sample Bank Pack. No calculation changed.
+
+**v3.42.3** - Sample Bank Pack and sample CMA file made again from MSME Books 1.34.3, whose demo business now posts depreciation (Rs 6.86 lakh) and income tax (Rs 1.30 lakh). Sales Rs 42 lakh, profit after tax about Rs 2.29 lakh. No calculation changed.
+
+**v3.42.2** - The sample Bank Pack and sample CMA file are made again from one version of MSME Books (1.34.2), so their balance sheet, drawing power and profit agree. Sample notes updated.
+
+**v3.42.1** - The PIN screen makes you wait after five wrong tries (a PIN is a screen lock, not encryption). The install manifest offers sharing only for .json files, which is what the app opens.
+
+**v3.42.0** - Security and sample fixes: imported files cannot carry scripts through photos or ids; backups restore only listed settings and now include the bank norms library; one-tap restore and Drive backup use the same format; files over 30 MB refused; install health warning; stock adjustment sign corrected; Samples 3 and 4 balance; samples fill every menu on first run; withdrawal unit never auto-confirmed; norm notes up to 1,500 characters; EMI accepts 0%.
+
 **v3.41.1** - Disclosure and packaging only, no calculation changes. Unverified-norms banner on bank pages, TNW 0 shown as not specified, CGTMSE 500 lakh notes marked historical, sample trial balance and bank pack notes, known limitations on the Help page.
 
 **v3.41.0** - Every working menu of the four sample cases now has sample data (early-warning, visit report, security, NPA/SMA, LC/BG register, document checklist, GST by month, annual review, follow-up tracker). Each menu has a button to restore it; sample cases have a Restore all menus button.

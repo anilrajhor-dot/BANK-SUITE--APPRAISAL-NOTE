@@ -1,1 +1,1 @@
-{"version": "3.41.1", "date": "2026-12-27", "notes": "Disclosure and packaging only, no calculation changes. Unverified-norms banner on bank pages, TNW 0 shown as not specified, CGTMSE 500 lakh notes marked historical, sample trial balance and bank pack notes, known limitations on the Help page."}
+{"version": "3.42.5", "date": "2026-12-27", "notes": "In-app company-results samples B5 and B6 now reconcile (reserves move by the year profit). No calculation changed."}
