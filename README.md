@@ -1,5 +1,7 @@
 # MSME Credit Appraisal, Bank Suite Appraisal Note & DPR Suite (Banker edition)
 
+**v3.42.6** - Sample Bank Pack, sample CMA file and the embedded sample pack B11 are made again from MSME Books 1.34.4, whose demo books show depreciation of Rs 6.86 lakh and an income tax provision of Rs 0.90 lakh. Sales Rs 42 lakh; profit after tax about Rs 2.69 lakh. No calculation changed.
+
 **v3.42.5** - The in-app company-results samples B5 (strong) and B6 (weak) now reconcile: reserves move by the year's profit and the balance sheet still balances. No calculation changed.
 
 **v3.42.4** - Spreadsheets or Word files that expand beyond 60 MB, or hold over 3,000 parts, are refused. The security policy no longer allows eval and the page can reach only Google sign-in and Drive (inline scripts are still allowed). The Samples page hides consultant and bank-officer groups from the owner role. Sample trial balance carries its note inside the file. Sample company results have a reserves note that ties and an inventory split. The embedded bank-officer sample pack matches the Sample Bank Pack. No calculation changed.

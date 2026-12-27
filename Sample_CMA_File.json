@@ -1,11 +1,11 @@
 {
  "schema": "MSMEPACK-2",
- "appVersion": "1.24.2",
+ "appVersion": "1.34.4",
  "app": {
   "name": "MSME Books & Bank Pack",
-  "version": "1.24.2"
+  "version": "1.34.4"
  },
- "generatedOn": "2026-12-10T07:15:36.320Z",
+ "generatedOn": "2026-12-27T09:27:31.288Z",
  "unit": "INR",
  "annexures": {
   "trialBalance": [
@@ -64,6 +64,15 @@
     "closing": -1087100
    },
    {
+    "code": "1501",
+    "name": "Outstanding Expenses & Provisions",
+    "group": "Other Current Liabilities & Provisions",
+    "opening": 0,
+    "debit": 0,
+    "credit": 90459.14,
+    "closing": -90459.14
+   },
+   {
     "code": "1601",
     "name": "GST Output Payable",
     "group": "Duties & Taxes (GST/TDS)",
@@ -87,8 +96,8 @@
     "group": "Fixed Assets (net block)",
     "opening": 3200000,
     "debit": 0,
-    "credit": 0,
-    "closing": 3200000
+    "credit": 320000,
+    "closing": 2880000
    },
    {
     "code": "2002",
@@ -96,8 +105,8 @@
     "group": "Fixed Assets (net block)",
     "opening": 1850000,
     "debit": 0,
-    "credit": 0,
-    "closing": 1850000
+    "credit": 277500,
+    "closing": 1572500
    },
    {
     "code": "2003",
@@ -105,8 +114,8 @@
     "group": "Fixed Assets (net block)",
     "opening": 220000,
     "debit": 0,
-    "credit": 0,
-    "closing": 220000
+    "credit": 88000,
+    "closing": 132000
    },
    {
     "code": "2302",
@@ -206,6 +215,24 @@
     "debit": 110000,
     "credit": 0,
     "closing": 110000
+   },
+   {
+    "code": "5201",
+    "name": "Depreciation",
+    "group": "Depreciation",
+    "opening": 0,
+    "debit": 685500,
+    "credit": 0,
+    "closing": 685500
+   },
+   {
+    "code": "5301",
+    "name": "Income Tax",
+    "group": "Income Tax",
+    "opening": 0,
+    "debit": 90459.14,
+    "credit": 0,
+    "closing": 90459.14
    },
    {
     "code": "STK-RM",
@@ -374,12 +401,12 @@
    "rows": [
     {
      "t": "Net profit before tax",
-     "v": 1044892.68,
+     "v": 359392.68,
      "k": ""
     },
     {
      "t": "Add: Depreciation",
-     "v": 0,
+     "v": 685500,
      "k": ""
     },
     {
@@ -414,7 +441,7 @@
     },
     {
      "t": "Increase / (decrease) in other current liabilities",
-     "v": 0,
+     "v": 90459.14,
      "k": ""
     },
     {
@@ -424,7 +451,7 @@
     },
     {
      "t": "Less: Income tax paid / provided",
-     "v": 0,
+     "v": -90459.14,
      "k": ""
     },
     {
@@ -510,7 +537,7 @@
    "src": [
     {
      "t": "Funds from operations (PAT + depreciation)",
-     "v": 1044892.68
+     "v": 954433.54
     },
     {
      "t": "Increase in capital & reserves (net of drawings)",
@@ -539,12 +566,12 @@
      "v": 0
     }
    ],
-   "sTot": 1044892.68,
+   "sTot": 954433.54,
    "aTot": 0,
-   "surplus": 1044892.68,
+   "surplus": 954433.54,
    "nwcOpen": 281000,
-   "nwcClose": 1325892.68,
-   "dNwc": 1044892.68,
+   "nwcClose": 1235433.54,
+   "dNwc": 954433.54,
    "diff": 0
   },
   "gstSummary": {
@@ -717,28 +744,28 @@
   "mis": [
    {
     "indicator": "Current ratio",
-    "value": 1.3,
+    "value": 1.26,
     "benchmark": "≥ 1.33",
     "status": "Watch",
     "remark": "Liquidity tight - improve working-capital funding"
    },
    {
     "indicator": "Quick ratio",
-    "value": 1.1,
+    "value": 1.07,
     "benchmark": "≥ 1.00",
     "status": "Good",
     "remark": "Comfortable"
    },
    {
     "indicator": "TOL / TNW",
-    "value": 0.91,
+    "value": 1.1,
     "benchmark": "≤ 3.00",
     "status": "Good",
     "remark": "Leverage within norm"
    },
    {
     "indicator": "DSCR",
-    "value": 2.55,
+    "value": 2.36,
     "benchmark": "≥ 1.25",
     "status": "Good",
     "remark": "Repayment capacity adequate"
@@ -759,14 +786,14 @@
    },
    {
     "indicator": "Net profit %",
-    "value": 24.88,
+    "value": 6.4,
     "benchmark": "≥ 4%",
     "status": "Good",
     "remark": "Healthy"
    },
    {
     "indicator": "Overheads % of sales",
-    "value": 15.71,
+    "value": 32.04,
     "benchmark": "≤ 15%",
     "status": "Watch",
     "remark": "Review overhead items"
@@ -801,10 +828,10 @@
    },
    {
     "indicator": "Break-even % of sales",
-    "value": 56.55,
+    "value": 85.06,
     "benchmark": "≤ 70%",
-    "status": "Good",
-    "remark": "Good margin of safety"
+    "status": "Watch",
+    "remark": "Thin margin of safety"
    }
   ],
   "mfgInventory": {
@@ -913,9 +940,17 @@
      {
       "name": "Interest on CC / OD",
       "v": 110000
+     },
+     {
+      "name": "Depreciation",
+      "v": 685500
+     },
+     {
+      "name": "Income Tax",
+      "v": 90459.14
      }
     ],
-    "total": 180000
+    "total": 955959.14
    },
    {
     "title": "Schedule A - Share Capital & Reserves & Surplus",
@@ -930,10 +965,10 @@
      },
      {
       "name": "Add: profit for the year",
-      "v": 1044892.68
+      "v": 268933.54
      }
     ],
-    "total": 5095892.68
+    "total": 4319933.54
    },
    {
     "title": "Schedule B - Unsecured loans",
@@ -964,27 +999,31 @@
      {
       "name": "Steel Traders (supplier)",
       "v": 1087100
+     },
+     {
+      "name": "Outstanding Expenses & Provisions",
+      "v": 90459.14
      }
     ],
-    "total": 1727100
+    "total": 1817559.14
    },
    {
     "title": "Schedule E - Fixed assets (net block)",
     "rows": [
      {
       "name": "Land & Building",
-      "v": 3200000
+      "v": 2880000
      },
      {
       "name": "Plant & Machinery",
-      "v": 1850000
+      "v": 1572500
      },
      {
       "name": "Furniture, Computers & Vehicles",
-      "v": 220000
+      "v": 132000
      }
     ],
-    "total": 5270000
+    "total": 4584500
    },
    {
     "title": "Schedule F - Investments, intangibles & other non-current",
@@ -1048,6 +1087,11 @@
     "balance": 1995000
    },
    {
+    "group": "Other Current Liabilities & Provisions",
+    "name": "Outstanding Expenses & Provisions",
+    "balance": -90459.14
+   },
+   {
     "group": "Duties & Taxes (GST/TDS)",
     "name": "GST Output Payable",
     "balance": -756000
@@ -1081,23 +1125,23 @@
   "wages": 540000,
   "power": 240000,
   "otherMfg": 160000,
-  "depreciation": 0,
+  "depreciation": 685500,
   "sga": 480000,
   "interest": 180000,
-  "tax": 0,
-  "pat": 1044892.68,
+  "tax": 90459.14,
+  "pat": 268933.54,
   "stockAdj": 116172.68,
   "grossProfit": 1704892.68
  },
  "balanceSheet": {
-  "networth": 5095892.68,
+  "networth": 4319933.54,
   "usl": 0,
   "tl": 1500000,
   "tlCurrent": 300000,
   "cc": 900000,
   "creditors": 1727100,
-  "otherCL": 513900,
-  "netBlock": 5270000,
+  "otherCL": 604359.14,
+  "netBlock": 4584500,
   "intangible": 0,
   "otherNCA": 0,
   "rm": 422065.35,
@@ -1158,16 +1202,16 @@
   }
  },
  "ratios": {
-  "currentRatio": 1.2981379472135668,
-  "tolTnw": 0.91073346609673,
-  "tolAtnw": 0.91073346609673,
+  "currentRatio": 1.2648858444280011,
+  "tolTnw": 1.0952620220135822,
+  "tolAtnw": 1.0952620220135822,
   "gpMargin": 0.40592682770521027,
-  "npMargin": 0.2487839705623531,
+  "npMargin": 0.06403179437187692,
   "interestCover": 6.804959313121572
  },
  "cma": {
   "version": "CMA-1",
-  "generatedOn": "2026-12-10T07:15:36.323Z",
+  "generatedOn": "2026-12-27T09:27:31.291Z",
   "unit": "INR",
   "scenario": "base",
   "projectedYears": 3,
@@ -1185,7 +1229,7 @@
    "dd": 152.6,
    "id": 101.8,
    "cd": 252.65,
-   "dr": 0,
+   "dr": 14.95,
    "capex": 0,
    "loan": 0,
    "rn": 10,
@@ -1208,37 +1252,37 @@
      "cogs": 2495107.32,
      "grossProfit": 1704892.68,
      "opex": 480000,
-     "depreciation": 0,
+     "depreciation": 685500,
      "interest": 180000,
      "otherIncome": 0,
-     "pbt": 1044892.68,
-     "tax": 0,
-     "pat": 1044892.68
+     "pbt": 359392.68,
+     "tax": 90459.14,
+     "pat": 268933.54
     },
     "bs": {
-     "networth": 5095892.68,
+     "networth": 4319933.54,
      "unsecuredLoans": 0,
      "termLoans": 1500000,
      "cashCredit": 900000,
      "creditors": 1727100,
-     "otherCL": 513900,
-     "netBlock": 5270000,
+     "otherCL": 604359.14,
+     "netBlock": 4584500,
      "otherNCA": 0,
      "stock": 695892.68,
      "receivables": 1756000,
      "otherCA": 0,
      "cash": 2015000,
-     "totalAssets": 9736892.68,
-     "totalLiabilities": 9736892.68,
+     "totalAssets": 9051392.68,
+     "totalLiabilities": 9051392.68,
      "tlCurrentMaturity": 300000
     },
     "ratios": {
-     "currentRatio": 1.3,
-     "tolTnw": 0.91,
-     "netWorkingCapital": 1025892.68,
-     "workingCapitalGap": 2225892.68,
-     "tandonMethodI_MPBF": 1669419.51,
-     "tandonMethodII_MPBF": 1669419.51,
+     "currentRatio": 1.26,
+     "tolTnw": 1.1,
+     "netWorkingCapital": 935433.54,
+     "workingCapitalGap": 2135433.54,
+     "tandonMethodI_MPBF": 1601575.15,
+     "tandonMethodII_MPBF": 1601575.15,
      "cashCreditRequired": 900000,
      "sanctionedLimit": 1500000
     }
@@ -1252,34 +1296,34 @@
      "cogs": 2744742,
      "grossProfit": 1875258,
      "opex": 504000,
-     "depreciation": 0,
+     "depreciation": 685382.75,
      "interest": 202500,
      "otherIncome": 0,
-     "pbt": 1168758,
-     "tax": 294176.39,
-     "pat": 874581.61
+     "pbt": 483375.25,
+     "tax": 121665.55,
+     "pat": 361709.7
     },
     "bs": {
-     "networth": 5970474.29,
+     "networth": 4681643.24,
      "unsecuredLoans": 0,
      "termLoans": 1200000,
-     "cashCredit": 397797.41,
+     "cashCredit": 225286.57,
      "creditors": 1899887.85,
-     "otherCL": 513900,
-     "netBlock": 5270000,
+     "otherCL": 604359.14,
+     "netBlock": 3899117.25,
      "otherNCA": 0,
      "stock": 765519.82,
      "receivables": 1931539.73,
      "otherCA": 0,
      "cash": 2015000,
-     "totalAssets": 9982059.55,
-     "totalLiabilities": 9982059.55,
+     "totalAssets": 8611176.8,
+     "totalLiabilities": 8611176.8,
      "tlCurrentMaturity": 300000
     },
     "cashFlow": {
-     "operations": 802202.59,
+     "operations": 974713.43,
      "investing": 0,
-     "financing": -802202.59,
+     "financing": -974713.43,
      "net": 0
     },
     "termLoan": {
@@ -1287,15 +1331,15 @@
      "repaymentNew": 0,
      "drawn": 0
     },
-    "dscr": 2.14,
+    "dscr": 2.49,
     "ratios": {
-     "currentRatio": 1.51,
-     "tolTnw": 0.67,
-     "netWorkingCapital": 1600474.29,
-     "workingCapitalGap": 2298271.7,
-     "tandonMethodI_MPBF": 1723703.78,
-     "tandonMethodII_MPBF": 1723703.78,
-     "cashCreditRequired": 397797.41,
+     "currentRatio": 1.56,
+     "tolTnw": 0.84,
+     "netWorkingCapital": 1682525.99,
+     "workingCapitalGap": 2207812.56,
+     "tandonMethodI_MPBF": 1655859.42,
+     "tandonMethodII_MPBF": 1655859.42,
+     "cashCreditRequired": 225286.57,
      "sanctionedLimit": 1500000
     }
    },
@@ -1308,49 +1352,49 @@
      "cogs": 3019216.2,
      "grossProfit": 2062783.8,
      "opex": 529200,
-     "depreciation": 0,
-     "interest": 129779.74,
+     "depreciation": 582918.03,
+     "interest": 112528.66,
      "otherIncome": 0,
-     "pbt": 1403804.06,
-     "tax": 353337.48,
-     "pat": 1050466.58
+     "pbt": 838137.11,
+     "tax": 210959.11,
+     "pat": 627178
     },
     "bs": {
-     "networth": 7020940.87,
+     "networth": 5308821.24,
      "unsecuredLoans": 0,
      "termLoans": 900000,
      "cashCredit": 0,
      "creditors": 2089876.64,
-     "otherCL": 513900,
-     "netBlock": 5270000,
+     "otherCL": 604359.14,
+     "netBlock": 3316199.22,
      "otherNCA": 0,
      "stock": 842071.81,
      "receivables": 2124693.7,
      "otherCA": 0,
-     "cash": 2287952,
-     "totalAssets": 10524717.5,
-     "totalLiabilities": 10524717.5,
+     "cash": 2620092.29,
+     "totalAssets": 8903057.02,
+     "totalLiabilities": 8903057.02,
      "tlCurrentMaturity": 300000
     },
     "cashFlow": {
-     "operations": 970749.41,
+     "operations": 1130378.86,
      "investing": 0,
-     "financing": -697797.41,
-     "net": 272952
+     "financing": -525286.57,
+     "net": 605092.29
     },
     "termLoan": {
      "repaymentExisting": 300000,
      "repaymentNew": 0,
      "drawn": 0
     },
-    "dscr": 2.75,
+    "dscr": 3.21,
     "ratios": {
-     "currentRatio": 1.81,
-     "tolTnw": 0.5,
-     "netWorkingCapital": 2350940.87,
-     "workingCapitalGap": 2650940.87,
-     "tandonMethodI_MPBF": 1988205.65,
-     "tandonMethodII_MPBF": 1988205.65,
+     "currentRatio": 1.87,
+     "tolTnw": 0.68,
+     "netWorkingCapital": 2592622.02,
+     "workingCapitalGap": 2892622.02,
+     "tandonMethodI_MPBF": 2169466.52,
+     "tandonMethodII_MPBF": 2169466.52,
      "cashCreditRequired": 0,
      "sanctionedLimit": 1500000
     }
@@ -1364,49 +1408,49 @@
      "cogs": 3321137.82,
      "grossProfit": 2269062.18,
      "opex": 555660,
-     "depreciation": 0,
+     "depreciation": 495771.78,
      "interest": 67500,
      "otherIncome": 0,
-     "pbt": 1645902.18,
-     "tax": 414273.58,
-     "pat": 1231628.6
+     "pbt": 1150130.4,
+     "tax": 289487.82,
+     "pat": 860642.58
     },
     "bs": {
-     "networth": 8252569.47,
+     "networth": 6169463.81,
      "unsecuredLoans": 0,
      "termLoans": 600000,
      "cashCredit": 0,
      "creditors": 2298864.3,
-     "otherCL": 513900,
-     "netBlock": 5270000,
+     "otherCL": 604359.14,
+     "netBlock": 2820427.44,
      "otherNCA": 0,
      "stock": 926278.99,
      "receivables": 2337163.07,
      "otherCA": 0,
-     "cash": 3131891.71,
-     "totalAssets": 11665333.77,
-     "totalLiabilities": 11665333.77,
+     "cash": 3588817.76,
+     "totalAssets": 9672687.26,
+     "totalLiabilities": 9672687.26,
      "tlCurrentMaturity": 300000
     },
     "cashFlow": {
-     "operations": 1143939.71,
+     "operations": 1268725.47,
      "investing": 0,
      "financing": -300000,
-     "net": 843939.71
+     "net": 968725.47
     },
     "termLoan": {
      "repaymentExisting": 300000,
      "repaymentNew": 0,
      "drawn": 0
     },
-    "dscr": 3.54,
+    "dscr": 3.87,
     "ratios": {
-     "currentRatio": 2.05,
-     "tolTnw": 0.41,
-     "netWorkingCapital": 3282569.47,
-     "workingCapitalGap": 3582569.47,
-     "tandonMethodI_MPBF": 2686927.1,
-     "tandonMethodII_MPBF": 2686927.1,
+     "currentRatio": 2.14,
+     "tolTnw": 0.57,
+     "netWorkingCapital": 3649036.38,
+     "workingCapitalGap": 3949036.38,
+     "tandonMethodI_MPBF": 2961777.28,
+     "tandonMethodII_MPBF": 2961777.28,
      "cashCreditRequired": 0,
      "sanctionedLimit": 1500000
     }
@@ -1464,9 +1508,9 @@
     0
    ],
    "ocl": [
-    12.24,
-    12.24,
-    12.24
+    14.39,
+    14.39,
+    14.39
    ],
    "draw": [
     0,
