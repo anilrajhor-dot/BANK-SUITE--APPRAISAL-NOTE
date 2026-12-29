@@ -158,3 +158,9 @@ Sample cases can no longer be deleted: the app says **Sample cases cannot be del
 
 ## v3.47.4
 Fixed the screen looking split in two on phones. The red and orange bars (backup reminder, storage warning, case problems) were pinned at the top and slid over the header while you scrolled. They now scroll with the page. On phones the header also scrolls away, so it no longer takes a third of the screen; the **Menu** button stays at the top right. Files changed: index.html, sw.js, banker-suite-version.json, README.md.
+
+
+## v3.48.0
+- **Master benchmark criteria** (page 14b, first card): one standard set of lending norms in the same form as a bank. A "Compare the case with" box (Quick form page, Bank policy match, Banks to approach) lets you choose master benchmark only, all banks only, or both. A case made from the Quick screening form shows its master-benchmark table straight away.
+- **Letters**: choose First letter or Second letter; the blank formats and filled examples are attached automatically when you press Send. Nothing needs to be downloaded. Each enclosure has a tick box; the Quick Screening form can be added to the first letter.
+- Files changed: index.html, sw.js, banker-suite-version.json, README.md.
