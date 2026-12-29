@@ -146,3 +146,7 @@ New tools added; see the in-app Help > What is new.
 
 ## v3.47.1
 Help is now sorted by topic. Open Help > Ask Help, choose a topic, tap a question or type your own. All features of versions 3.43 to 3.47 are added, and the new pages have a This screen guide. No calculation changed. Files changed: index.html, sw.js, banker-suite-version.json, README.md.
+
+
+## v3.47.2
+New menu item **Borrowers: edit or delete**, near the top of the menu. For each borrower: change the name only; delete only GST, ITR and bank statements; delete all data but keep the name; or delete the name and all data (including saved enclosure files). **Delete all my borrowers** needs you to type DELETE. Files changed: index.html, sw.js, banker-suite-version.json, README.md.
