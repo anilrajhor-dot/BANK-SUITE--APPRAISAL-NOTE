@@ -1,5 +1,5 @@
 {
- "version": "3.47.2",
+ "version": "3.47.3",
  "date": "2026-12-29",
- "notes": "New menu item Borrowers: edit or delete (rename only, delete GST/ITR/bank data, delete all data keeping the name, or delete name and all data). No calculation changed."
+ "notes": "Sample cases cannot be deleted. Four new samples: Gupta Plastics eligible (in-principle and final stage) and Kumar Trading Co rejected (both stages). Make my own copy replaces Keep as my own case. No calculation changed."
 }
