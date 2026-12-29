@@ -1,5 +1,7 @@
 # MSME Credit Appraisal, Bank Suite Appraisal Note & DPR Suite (Banker edition)
 
+**v3.43.0** - Several customer input forms (Excel or CSV) can now be uploaded together on the Input file page; each file becomes its own case, and a bad file does not stop the others. New page Group / sister concerns: tick the cases of related firms, choose the year of each, enter the money the firms owe each other, and see the firms side by side, added up, and combined after removing inter-firm items (TOL/TNW, current ratio, interest cover, simple DSCR, debtor/creditor/stock days), with a group checklist. The page warns when a firm's balance sheet does not tally or the years differ. No existing calculation changed.
+
 **v3.42.6** - Sample Bank Pack, sample CMA file and the embedded sample pack B11 are made again from MSME Books 1.34.4, whose demo books show depreciation of Rs 6.86 lakh and an income tax provision of Rs 0.90 lakh. Sales Rs 42 lakh; profit after tax about Rs 2.69 lakh. No calculation changed.
 
 **v3.42.5** - The in-app company-results samples B5 (strong) and B6 (weak) now reconcile: reserves move by the year's profit and the balance sheet still balances. No calculation changed.
