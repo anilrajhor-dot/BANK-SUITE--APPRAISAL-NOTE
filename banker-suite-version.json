@@ -1,5 +1,5 @@
 {
- "version": "3.47.3",
+ "version": "3.47.4",
  "date": "2026-12-29",
- "notes": "Sample cases cannot be deleted. Four new samples: Gupta Plastics eligible (in-principle and final stage) and Kumar Trading Co rejected (both stages). Make my own copy replaces Keep as my own case. No calculation changed."
+ "notes": "Fixed the screen splitting in two on phones: the red and orange bars no longer stay pinned and slide over the header. On phones the header scrolls away and the Menu button stays at the top right. No calculation changed."
 }

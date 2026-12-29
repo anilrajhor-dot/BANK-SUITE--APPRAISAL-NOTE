@@ -154,3 +154,7 @@ New menu item **Borrowers: edit or delete**, near the top of the menu. For each 
 
 ## v3.47.3
 Sample cases can no longer be deleted: the app says **Sample cases cannot be deleted**, and a missing sample is put back. Four new samples: SAMPLE 5 Gupta Plastics (eligible, in-principle stage), SAMPLE 6 Gupta Plastics (eligible, final sanction stage), SAMPLE 7 Kumar Trading Co (rejected, in-principle stage), SAMPLE 8 Kumar Trading Co (rejected, final sanction stage). **Keep as my own case** is now **Make my own copy**, so the sample stays. Files changed: index.html, sw.js, banker-suite-version.json, README.md.
+
+
+## v3.47.4
+Fixed the screen looking split in two on phones. The red and orange bars (backup reminder, storage warning, case problems) were pinned at the top and slid over the header while you scrolled. They now scroll with the page. On phones the header also scrolls away, so it no longer takes a third of the screen; the **Menu** button stays at the top right. Files changed: index.html, sw.js, banker-suite-version.json, README.md.
