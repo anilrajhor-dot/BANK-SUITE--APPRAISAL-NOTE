@@ -41,6 +41,16 @@
 
 ## Banker / Consultant Suite
 
+### 3.54.1 (29 December 2026)
+- Turnover method (Nayak Committee) on every page: requirement 25% of projected turnover, minimum borrower margin 5%. Bank finance = lowest of 20% of turnover, 25% of turnover less the borrower's actual net working capital (not below 5% of turnover), and the gap less the 5% margin; then capped at drawing power. Never the whole gap. Sample 3 limit 26.52 (was 49.20).
+- Appraisal note peer comparison: master benchmark excluded from the bank count and shown separately.
+- TOL/ATNW: unsecured loans counted once on the bank-layout pages and in the fix suggestion, matching the main ratio page.
+- Growth taken from past accounts for an existing unit is kept between -10% and 15% a year.
+- Appraisal note: methods in words (for example Second Method of Lending (Tandon Committee)); empty separators removed from the header; reference number line; date as DD-MM-YYYY; Prepared by, Recommended by and Sanctioned by blocks (new boxes for the recommending officer and reference number).
+- New concerns: security cover below 1, projection period shorter than the loan tenor, borrower margin below 5% of turnover.
+- No e-mail address is printed in the app, its samples or bank packs.
+
+
 ### 3.54.0 (29 December 2026)
 - TOL and TOL/TNW now include unsecured loans everywhere, as the Group page already did.
 - Land is never depreciated. New optional box: land in the existing net block.
