@@ -61,7 +61,14 @@ SWOT, CMA Forms I-VI and bankable DPR for print or PDF.
 
 Decision-support tool: sanction decisions rest with the competent authority under the bank's own policy.
 
-Developed by Anil Sharma, Former General Manager, Central Bank of India. anilrajhor@gmail.com
+Developed by Anil Sharma, Former General Manager, Central Bank of India. 
+
+## v3.44.2 (29 Dec 2026)
+- E-mail address removed from the footer, About and Help.
+- A 'What is new' message appears once when a new version is opened (shown from the app itself, so it also works without internet). The pop-up 'New version available' still needs the app to be opened from the website.
+- If the page cannot start, a message now says to open the app from the website link in Safari or Chrome, not from a file preview.
+- Bank-norm reading no longer uses a feature that older iPhones cannot run.
+- No calculation changed.
 
 ## v3.44.1 (29 Dec 2026)
 - Extra conditions in the bank norms file. Rows with code NEW at the bottom let you add any condition of your own. In column B write: name | min or max | unit | optional measured figure, then each bank's value. The app creates the condition (or reuses one with the same name) and uses it in the bank match.
