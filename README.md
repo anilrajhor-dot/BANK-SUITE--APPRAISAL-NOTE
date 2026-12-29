@@ -181,3 +181,6 @@ Green (favourable) and red (unfavourable) highlights, each with a reason: agains
 
 ## v3.52.0
 The first and second letters now enclose the blank Combined Information Form and its filled example automatically, in the format chosen (Excel, CSV or Word). The combined form holds everything: Part A is the quick-screening data, Part B is the loan, partners, collateral, banking and the full-form details. It uploads from Excel, CSV or Word. The older minimum, full and quick forms can still be ticked as enclosures. The letter text refers to the combined form.
+
+## v3.53.0
+A PDF copy of the combined form can now be uploaded, as well as Excel, CSV and Word. It works for PDF copies made from the combined form with the table layout kept. Scanned papers, photos and PDFs printed from other layouts cannot be read, and the app says so.

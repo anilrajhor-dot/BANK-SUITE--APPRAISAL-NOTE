@@ -1,5 +1,5 @@
 {
- "version": "3.52.0",
+ "version": "3.53.0",
  "date": "2026-12-29",
- "notes": "Letters carry the Combined Information Form and its filled example automatically (Excel, CSV or Word). The combined form holds the quick and full data and uploads from Excel, CSV or Word."
+ "notes": "A PDF copy of the combined form can be uploaded, as well as Excel, CSV and Word."
 }

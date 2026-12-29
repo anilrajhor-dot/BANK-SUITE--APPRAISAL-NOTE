@@ -40,6 +40,7 @@
 - **1.0.0** - First release: books of account, stock, assets, GST, bank drawing-power statement, Bank Pack, built-in help, voice and sample data.
 
 ## Banker / Consultant Suite
+- **3.53.0** - A PDF copy of the combined form can be uploaded, as well as Excel, CSV and Word (table layout must be kept).
 - **3.52.0** - Letters enclose the Combined Information Form and its filled example automatically (Excel, CSV or Word). The combined form holds the quick and full data and uploads from Excel, CSV or Word.
 - **3.51.0** - Green and red favourable/unfavourable highlights with reasons, against norms, earlier years, last accounts and documents. One combined information form (Excel or CSV) carrying the quick-screening data and the loan, partners, collateral and banking details.
 - **3.50.0** - Large year-to-year variations highlighted green (favourable) or red (unfavourable) with the reason, in the in-principle approval, Word/PDF and the appraisal note.
