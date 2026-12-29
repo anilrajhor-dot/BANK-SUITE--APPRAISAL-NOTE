@@ -40,6 +40,12 @@
 - **1.0.0** - First release: books of account, stock, assets, GST, bank drawing-power statement, Bank Pack, built-in help, voice and sample data.
 
 ## Banker / Consultant Suite
+- **3.52.0** - Letters enclose the Combined Information Form and its filled example automatically (Excel, CSV or Word). The combined form holds the quick and full data and uploads from Excel, CSV or Word.
+- **3.51.0** - Green and red favourable/unfavourable highlights with reasons, against norms, earlier years, last accounts and documents. One combined information form (Excel or CSV) carrying the quick-screening data and the loan, partners, collateral and banking details.
+- **3.50.0** - Large year-to-year variations highlighted green (favourable) or red (unfavourable) with the reason, in the in-principle approval, Word/PDF and the appraisal note.
+- **3.49.1** - In-principle approval counts primary security (stock and book debts after drawing-power margin, assets financed after loan margin) plus collateral, against a cover setting (default 100%). CGTMSE-covered MSE cases up to Rs 500 lakh need no collateral. Primary, collateral and total cover shown in the approval, Word file and appraisal note. Sample 4 DSCR corrected (inputs, not formula); warning when any year's DSCR is above 6.
+- **3.48.1** - Excel files made by the app now open with data in phone previews (standard layout).
+- **3.48.0** - Master benchmark criteria with a compare choice (master, all banks, or both); letters carry their enclosures automatically.
 - **3.4.0** - Each imported Bank Pack figure can be accepted or amended one by one on the Cases page. Amending a figure is logged and removes the verified mark.
 - **3.3.0** - Bank Pack import now shows a preview first (figures, balance-sheet difference, what it replaces) and asks for approval. The figures as received are kept, changes are listed, imports can be undone, and imported figures stay unverified until you mark them verified.
 - **3.2.1** - A CMA file from MSME Books can now also set the starting projection drivers (after you confirm). Bank Pack import is unchanged.

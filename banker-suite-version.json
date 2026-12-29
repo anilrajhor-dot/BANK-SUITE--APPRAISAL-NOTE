@@ -1,5 +1,5 @@
 {
- "version": "3.48.1",
+ "version": "3.52.0",
  "date": "2026-12-29",
- "notes": "Excel files made by the app now use the standard Excel layout (shared text, column widths, style sheet), so phone previews no longer show them blank. Content unchanged."
+ "notes": "Letters carry the Combined Information Form and its filled example automatically (Excel, CSV or Word). The combined form holds the quick and full data and uploads from Excel, CSV or Word."
 }

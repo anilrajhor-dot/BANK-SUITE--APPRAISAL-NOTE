@@ -168,3 +168,16 @@ Fixed the screen looking split in two on phones. The red and orange bars (backup
 
 ## v3.48.1
 Excel files made by the app (blank formats, filled examples, downloads) now use the standard Excel layout with shared text, column widths and a style sheet. Before, some phone previews (Files, Quick Look) showed them blank. Content unchanged. Files changed: index.html, sw.js, banker-suite-version.json, README.md.
+
+## v3.49.1
+In-principle approval now counts primary security as well as collateral: stock and book debts after the drawing-power margins, plus assets financed after the loan margin, with collateral added on top. Required cover is a setting (default 100% of the exposure). With CGTMSE cover chosen, an MSE with exposure up to Rs 500 lakh needs no collateral. Primary, collateral and total cover show in the approval, the Word file and the appraisal note.
+Sample 4: its DSCR of 12 to 30 came from the inputs (term loan far too small for the profit), not from the formula. Inputs corrected; DSCR is now about 2.2 to 2.9. A warning appears when any year's DSCR is above 6.
+
+## v3.50.0
+Large year-to-year variations are highlighted green (favourable) or red (unfavourable) with the reason: sales, net profit, DSCR, current ratio, TOL/TNW, debtor days and stock days, and Year 1 sales against the last actual year. Shown in the in-principle approval, its Word and PDF file, and the credit appraisal note.
+
+## v3.51.0
+Green (favourable) and red (unfavourable) highlights, each with a reason: against the norm (master benchmark or chosen bank), year on year, projection against the last accounts, and form figures against GST, ITR and bank documents. Shown on the approval page and its Word and PDF file, the appraisal note, the quick-screening result, and the loan, projection and banks pages. New combined information form (Excel or CSV): Part A quick-screening data, Part B loan, partners, collateral and banking; upload once. Part B may be left empty. The separate forms still work. No Word version of the combined form.
+
+## v3.52.0
+The first and second letters now enclose the blank Combined Information Form and its filled example automatically, in the format chosen (Excel, CSV or Word). The combined form holds everything: Part A is the quick-screening data, Part B is the loan, partners, collateral, banking and the full-form details. It uploads from Excel, CSV or Word. The older minimum, full and quick forms can still be ticked as enclosures. The letter text refers to the combined form.
