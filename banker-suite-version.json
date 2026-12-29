@@ -1,5 +1,5 @@
 {
- "version": "3.47.0",
+ "version": "3.47.1",
  "date": "2026-12-29",
- "notes": "Opens on a guided consultant workflow: send first letter, upload minimum form, in-principle result, detailed letter, full data, processing, and a new editable final proposal to the bank (send, Word, PDF, Excel, CSV). No calculation changed."
+ "notes": "Help is sorted by topic with a topic-wise Ask box. All features added to Help; guides for the new pages. No calculation changed."
 }

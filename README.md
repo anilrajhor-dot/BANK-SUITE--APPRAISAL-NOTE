@@ -142,3 +142,7 @@ New tools added; see the in-app Help > What is new.
 
 ## v3.2.0
 - **Complete ratio set** (Statements → Ratios and CMA annexures), **charts**, director PAN / passport fields, **inter-company balances**.
+
+
+## v3.47.1
+Help is now sorted by topic. Open Help > Ask Help, choose a topic, tap a question or type your own. All features of versions 3.43 to 3.47 are added, and the new pages have a This screen guide. No calculation changed. Files changed: index.html, sw.js, banker-suite-version.json, README.md.
