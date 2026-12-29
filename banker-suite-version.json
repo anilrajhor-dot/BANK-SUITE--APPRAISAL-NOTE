@@ -1,5 +1,5 @@
 {
- "version": "3.44.2",
+ "version": "3.47.0",
  "date": "2026-12-29",
- "notes": "E-mail address removed from the app. A What is new message shows once on opening a new version. A message shows if the page cannot start. No calculation changed."
+ "notes": "Opens on a guided consultant workflow: send first letter, upload minimum form, in-principle result, detailed letter, full data, processing, and a new editable final proposal to the bank (send, Word, PDF, Excel, CSV). No calculation changed."
 }

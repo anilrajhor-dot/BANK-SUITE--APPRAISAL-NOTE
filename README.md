@@ -63,6 +63,46 @@ Decision-support tool: sanction decisions rest with the competent authority unde
 
 Developed by Anil Sharma, Former General Manager, Central Bank of India. 
 
+## v3.47.0 (29 Dec 2026)
+- The app opens on a guided workflow for the consultant: 1 enter the borrower and send the first letter with the Minimum form; 2 upload the form the party returns; 3 read the in-principle result and decide; 4 send the detailed letter with the blank full formats; 5 upload the full form, GST returns, ITR summary and bank statements; 6 process the case; 7 prepare the final proposal and send it to the bank.
+- New page 17, Final proposal to the bank. It is built from the case: covering letter, borrower, partners, proposal, financials, document verification, security, assessment, terms, points to note and enclosures. Every part, every table and the covering letter can be edited, hidden or reset, and you can add sections of your own.
+- The proposal can be sent from the phone share sheet (covering letter with Word, PDF and Excel) or downloaded as Word, PDF, Excel or CSV. A web page cannot press Send for you or attach files to an e-mail by itself.
+- Letters to the borrower are kept separately for each stage, so your edits are not lost when you change stage.
+- The send step is marked done after a successful share. It can also be marked by hand.
+- The PDF is plain English text only (no Hindi or Punjabi).
+- No calculation changed.
+
+## v3.46.2 (29 Dec 2026)
+- Send page: one large button, Send the letter with the enclosures, opens the phone share sheet with the letter and every file of the chosen stage together (2 files for stage 1, 8 for stage 2). The letter is also copied. If the phone cannot share files, the files are saved as one ZIP and the e-mail is opened.
+- A web page cannot press Send for you. You choose Mail or WhatsApp and the person in the share sheet and tap Send there.
+- No calculation changed.
+
+## v3.46.1 (29 Dec 2026)
+- The send page asks whether you are sending as a consultant or as a bank officer. Consultant letters call the first result your own indication, which is not a sanction and does not bind any bank, and the bank to approach is optional.
+- No calculation changed.
+
+## v3.46.0 (29 Dec 2026)
+- Page 16, Full data: ITR, GST returns, bank statements. Upload the three sets (Excel, CSV or Word formats are built in) and see a light for sales against ITR and GST, GSTR-1 against GSTR-3B, late filing, credit claimed against GSTR-2B, cash deposits, round-figure credits, same-day money in and out, returned cheques, loan instalments not declared, overdrawn days and projected growth. It reads the findings aloud and saves them as Excel or Word.
+- Page 1c, Send formats and letter: stage 1 (minimum data for the in-principle approval) or stage 2 (full data). Fill the e-mail and mobile number, then open e-mail or WhatsApp with the letter ready, share the letter and files together from the phone, or save all files as one ZIP.
+- A web page cannot attach files to an e-mail or a WhatsApp message by itself or send for you. The share button does it in one step when the phone allows it.
+- PDF and photo files cannot be read. Use Excel or CSV from the GST portal and net-banking.
+- sample/ has the GST returns, ITR summary and bank statement formats (blank and example, Excel). The CSV and Word versions are downloaded from inside the app.
+- No calculation changed.
+
+## v3.45.1 (29 Dec 2026)
+- Minimum form for an in-principle approval, in Excel, CSV and Word (blank and example): only firm details, three years of accounts, partners with net worth, collateral, existing loans and the loan wanted. Other documents are asked for only after the bank agrees in principle. Buttons are on the Input file page.
+- The upload accepts a form that has only these rows.
+- The interest rate on the approval note now reads the term-loan rate of the case.
+- sample/ has Minimum_Input_Template and Sample_Minimum_Input in the three formats.
+- No calculation changed.
+
+## v3.45.0 (29 Dec 2026)
+- New page '15 · In-principle approval (amount and conditions)'. It works out the largest term loan the case supports (cash flow DSCR, TOL/TNW, current ratio, promoter margin, collateral cover, the chosen bank's norms) and the working-capital limit as assessed, then writes an in-principle approval note in a fixed format with numbered conditions. Print it or download it as Word.
+- The Customer Input file (Excel, CSV and now Word) has a new Section F: firm details, up to five partners / directors with net worth, up to five collateral items, existing bank facilities, and what the borrower wants. Upload one or many files as before. Word forms (.docx) can be uploaded.
+- The result is indicative. A sanction is issued only by the competent authority.
+- sample/ has the new Customer_Input_Template and Sample_Customer_Input in Excel, CSV and Word.
+- No existing calculation changed.
+
 ## v3.44.2 (29 Dec 2026)
 - E-mail address removed from the footer, About and Help.
 - A 'What is new' message appears once when a new version is opened (shown from the app itself, so it also works without internet). The pop-up 'New version available' still needs the app to be opened from the website.

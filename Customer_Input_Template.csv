@@ -34,7 +34,7 @@ project.subAmt,Subsidy amount
 project.subLock,Subsidy lock-in in years
 project.equityPct,Promoter equity share % of own funds (rest is treated as unsecured loans)
 project.collateral,"Collateral security offered, value acceptable to bank"
-project.cgMode,Security structure. CG100 = 100% CGTMSE cover | Hybrid = CGTMSE + collateral | Collateral = 100% collateral
+project.cgMode,Security structure. CG100 = full exposure under CGTMSE guarantee | Hybrid = CGTMSE + collateral | Collateral = 100% collateral
 project.cgFee,Credit-guarantee annual fee %
 project.cgCover,Credit-guarantee cover %
 project.cgMax,"Credit-guarantee ceiling, ₹ lakh"
@@ -67,7 +67,7 @@ hist.op.sga,"Profit & loss: Selling, administration and other expenses"
 hist.op.oi,Profit & loss: Other income
 hist.op.interest,Profit & loss: Interest paid
 hist.op.tax,Profit & loss: Income tax
-hist.op.stockAdj,"Profit & loss: Change in stock (increase = positive, decrease = negative)"
+hist.op.stockAdj,"Profit & loss: Stock adjustment in costs (stock fell = positive, adds to cost; stock rose = negative)"
 hist.bs.nw,Balance sheet: Capital and reserves (owner's funds)
 hist.bs.usl,Balance sheet: Unsecured loans from promoters / friends
 hist.bs.tl,"Balance sheet: Term loans, total outstanding incl. current part"
@@ -101,3 +101,64 @@ drivers.credD,Future: Creditor days
 drivers.oca,Future: Other current assets % of sales
 drivers.ocl,Future: Other current liabilities % of sales
 drivers.draw,"Future: Withdrawals by owners, % of net profit"
+
+,F1. FIRM DETAILS (for the in-principle approval)
+ip.reg,Registration / incorporation / LLPIN number
+ip.since,Year the business started (4 digits)
+ip.biz,"Brief description of the business, main customers and suppliers"
+ip.employees,Number of people employed
+ip.premises,Business premises. Owned | Rented | Leased | Family
+ip.groupCo,Group / sister concerns: names and relationship (write None if none)
+ip.groupExp,"Total bank borrowing of group / sister concerns, ₹ lakh"
+ip.cmr,"CIBIL commercial rank of the firm (1 best to 10), blank if not known"
+ip.litig,Any court case or recovery suit against the firm or promoters? Yes | No
+ip.litigNote,If Yes: nature and amount
+ip.itr,Income-tax returns filed for the last 3 years? Yes | No
+ip.gstReg,GST returns filed regularly? Yes | No
+ip.gstTurn,"GST turnover of the last 12 months, ₹ lakh"
+ip.audit,Accounts audited by a chartered accountant? Yes | No
+ip.insured,Are stock and fixed assets insured? Yes | No
+ip.stmtMonths,Months of bank statements supplied
+ip.bounce,Cheques / EMIs returned unpaid in the last 12 months (number)
+ip.contBG,"Guarantees given for others and other contingent liabilities, ₹ lakh"
+ip.taxDues,"Pending tax, GST, PF or other statutory dues, ₹ lakh"
+
+,"F2. PARTNERS / DIRECTORS / GUARANTORS: up to five people, one in each column (C to G). ₹ lakh"
+ip.pName,Full name
+ip.pRole,Role. Proprietor | Partner | Director | Karta | Guarantor
+ip.pAge,Age in years
+ip.pShare,Share in the firm / shareholding %
+ip.pExp,Years of experience in this line
+ip.pCibil,"CIBIL score (300 to 900), blank if not known"
+ip.pNW,"Net worth (own assets minus own liabilities), ₹ lakh"
+ip.pImm,"Of which land, house and other immovable property, ₹ lakh"
+ip.pLiq,"Of which fixed deposits, shares, gold and other liquid assets, ₹ lakh"
+ip.pLiab,"Personal loans and liabilities, ₹ lakh"
+ip.pIncome,"Annual income as per income-tax return, ₹ lakh"
+ip.pGuar,Willing to give personal guarantee? Yes | No
+
+,"F3. COLLATERAL SECURITY OFFERED: up to five items, one in each column (C to G). ₹ lakh"
+ip.cType,Type. Land | Residential | Commercial | Industrial | FD | LIC | Machinery | Other
+ip.cDesc,"Description and location (plot or khasra number, area)"
+ip.cOwner,Name of the owner as on the title
+ip.cMV,"Market value, ₹ lakh"
+ip.cDV,"Distress / realisable value, ₹ lakh (blank = 80% of market value)"
+ip.cEnc,"Existing loan or charge already on it, ₹ lakh"
+ip.cTitle,Title papers. Clear | Doubtful | Not seen
+ip.cVal,Date of the latest valuation
+
+,"F4. EXISTING BANK FACILITIES: up to five, one in each column (C to G). ₹ lakh"
+ip.fBank,Bank and branch
+ip.fNature,Nature. CC | OD | TL | BG | LC | Other
+ip.fLimit,"Sanctioned limit, ₹ lakh"
+ip.fOut,"Outstanding on the date of the form, ₹ lakh"
+ip.fRate,Interest rate % a year
+ip.fOverdue,"Overdue or irregular amount, ₹ lakh (0 if regular)"
+ip.fSec,Security given to that bank
+
+,F5. WHAT THE BORROWER WANTS (₹ lakh)
+ip.tlWanted,Term loan wanted (blank = as per the project cost in Section B)
+ip.wcWanted,Working-capital limit wanted (blank = as assessed in Section C)
+ip.nfbWanted,Bank guarantee / letter of credit limit wanted
+ip.moratorium,"Moratorium wanted before repayment starts, months"
+ip.repaySource,"Main source of repayment, in words"

@@ -34,10 +34,10 @@ project.subAmt,Subsidy amount,0
 project.subLock,Subsidy lock-in in years,3
 project.equityPct,Promoter equity share % of own funds (rest is treated as unsecured loans),60
 project.collateral,"Collateral security offered, value acceptable to bank",30
-project.cgMode,Security structure. CG100 = 100% CGTMSE cover | Hybrid = CGTMSE + collateral | Collateral = 100% collateral,Hybrid
+project.cgMode,Security structure. CG100 = full exposure under CGTMSE guarantee | Hybrid = CGTMSE + collateral | Collateral = 100% collateral,Hybrid
 project.cgFee,Credit-guarantee annual fee %,1
 project.cgCover,Credit-guarantee cover %,75
-project.cgMax,"Credit-guarantee ceiling, ₹ lakh",500
+project.cgMax,"Credit-guarantee ceiling, ₹ lakh",1000
 existing.rate,Existing term loans: interest rate % a year,9.5
 existing.annualRepay,Existing term loans: principal repaid every year,12
 
@@ -67,7 +67,7 @@ hist.op.sga,"Profit & loss: Selling, administration and other expenses",22.5,25,
 hist.op.oi,Profit & loss: Other income,1,1,1
 hist.op.interest,Profit & loss: Interest paid,14,14,14
 hist.op.tax,Profit & loss: Income tax,5,5,5
-hist.op.stockAdj,"Profit & loss: Change in stock (increase = positive, decrease = negative)",-3,-3,-3
+hist.op.stockAdj,"Profit & loss: Stock adjustment in costs (stock fell = positive, adds to cost; stock rose = negative)",-3,-3,-3
 hist.bs.nw,Balance sheet: Capital and reserves (owner's funds),80,80,80
 hist.bs.usl,Balance sheet: Unsecured loans from promoters / friends,10,10,10
 hist.bs.tl,"Balance sheet: Term loans, total outstanding incl. current part",60,60,60
@@ -101,3 +101,64 @@ drivers.credD,Future: Creditor days,30,30,30,30,30,30,30,30,30,30
 drivers.oca,Future: Other current assets % of sales,2,2,2,2,2,2,2,2,2,2
 drivers.ocl,Future: Other current liabilities % of sales,1,1,1,1,1,1,1,1,1,1
 drivers.draw,"Future: Withdrawals by owners, % of net profit",20,20,20,20,20,20,20,20,20,20
+
+,F1. FIRM DETAILS (for the in-principle approval)
+ip.reg,Registration / incorporation / LLPIN number,U74999HR2015PTC000000 (sample)
+ip.since,Year the business started (4 digits),2015
+ip.biz,"Brief description of the business, main customers and suppliers",Makes made-up textiles for wholesalers in Delhi and Panipat
+ip.employees,Number of people employed,42
+ip.premises,Business premises. Owned | Rented | Leased | Family,Owned
+ip.groupCo,Group / sister concerns: names and relationship (write None if none),None
+ip.groupExp,"Total bank borrowing of group / sister concerns, ₹ lakh",0
+ip.cmr,"CIBIL commercial rank of the firm (1 best to 10), blank if not known",4
+ip.litig,Any court case or recovery suit against the firm or promoters? Yes | No,No
+ip.litigNote,If Yes: nature and amount
+ip.itr,Income-tax returns filed for the last 3 years? Yes | No,Yes
+ip.gstReg,GST returns filed regularly? Yes | No,Yes
+ip.gstTurn,"GST turnover of the last 12 months, ₹ lakh",420
+ip.audit,Accounts audited by a chartered accountant? Yes | No,Yes
+ip.insured,Are stock and fixed assets insured? Yes | No,Yes
+ip.stmtMonths,Months of bank statements supplied,12
+ip.bounce,Cheques / EMIs returned unpaid in the last 12 months (number),0
+ip.contBG,"Guarantees given for others and other contingent liabilities, ₹ lakh",0
+ip.taxDues,"Pending tax, GST, PF or other statutory dues, ₹ lakh",0
+
+,"F2. PARTNERS / DIRECTORS / GUARANTORS: up to five people, one in each column (C to G). ₹ lakh"
+ip.pName,Full name,Sunita Devi,Rakesh Kumar,,,
+ip.pRole,Role. Proprietor | Partner | Director | Karta | Guarantor,Partner,Partner,,,
+ip.pAge,Age in years,48,52,,,
+ip.pShare,Share in the firm / shareholding %,60,40,,,
+ip.pExp,Years of experience in this line,15,20,,,
+ip.pCibil,"CIBIL score (300 to 900), blank if not known",760,735,,,
+ip.pNW,"Net worth (own assets minus own liabilities), ₹ lakh",85,60,,,
+ip.pImm,"Of which land, house and other immovable property, ₹ lakh",70,50,,,
+ip.pLiq,"Of which fixed deposits, shares, gold and other liquid assets, ₹ lakh",12,8,,,
+ip.pLiab,"Personal loans and liabilities, ₹ lakh",10,6,,,
+ip.pIncome,"Annual income as per income-tax return, ₹ lakh",6.5,5.2,,,
+ip.pGuar,Willing to give personal guarantee? Yes | No,Yes,Yes,,,
+
+,"F3. COLLATERAL SECURITY OFFERED: up to five items, one in each column (C to G). ₹ lakh"
+ip.cType,Type. Land | Residential | Commercial | Industrial | FD | LIC | Machinery | Other,Industrial,Residential,,,
+ip.cDesc,"Description and location (plot or khasra number, area)","Factory plot 400 sq yd, Sector 29, Panipat (sample)","House 250 sq yd, Model Town, Panipat (sample)",,,
+ip.cOwner,Name of the owner as on the title,Sunita Devi,Rakesh Kumar,,,
+ip.cMV,"Market value, ₹ lakh",120,90,,,
+ip.cDV,"Distress / realisable value, ₹ lakh (blank = 80% of market value)",100,75,,,
+ip.cEnc,"Existing loan or charge already on it, ₹ lakh",0,0,,,
+ip.cTitle,Title papers. Clear | Doubtful | Not seen,Clear,Clear,,,
+ip.cVal,Date of the latest valuation,10-Nov-2026,10-Nov-2026,,,
+
+,"F4. EXISTING BANK FACILITIES: up to five, one in each column (C to G). ₹ lakh"
+ip.fBank,Bank and branch,"Sample Bank, Panipat",,,,
+ip.fNature,Nature. CC | OD | TL | BG | LC | Other,CC,,,,
+ip.fLimit,"Sanctioned limit, ₹ lakh",50,,,,
+ip.fOut,"Outstanding on the date of the form, ₹ lakh",41,,,,
+ip.fRate,Interest rate % a year,10.5,,,,
+ip.fOverdue,"Overdue or irregular amount, ₹ lakh (0 if regular)",0,,,,
+ip.fSec,Security given to that bank,Stock and debtors,,,,
+
+,F5. WHAT THE BORROWER WANTS (₹ lakh)
+ip.tlWanted,Term loan wanted (blank = as per the project cost in Section B),60
+ip.wcWanted,Working-capital limit wanted (blank = as assessed in Section C),50
+ip.nfbWanted,Bank guarantee / letter of credit limit wanted,0
+ip.moratorium,"Moratorium wanted before repayment starts, months",3
+ip.repaySource,"Main source of repayment, in words",Sales of fabric; cash accruals
