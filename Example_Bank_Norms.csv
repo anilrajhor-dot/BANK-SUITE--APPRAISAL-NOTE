@@ -1,0 +1,49 @@
+﻿BANKER SUITE – BANK NORMS FILE
+"How to fill: one bank in each value column (C, D, E …). Write only in column C onward. Do not change column A. Leave a cell empty if the bank has no such norm. Upload the file on the page ""Bank policies"" in the Banker Suite. Amounts in ₹ lakh. EXTRA CONDITIONS: use the rows whose code is NEW at the bottom. In column B write: condition name | min or max | unit | optional measured figure (growth, gpm, pbditm, pat, accrual, sales, nw, cash, recd, stkd, crdd, intp, dscr, cfo). Example: Years in business | min | years. Then write each bank’s value in its column. Add more NEW rows if you need them."
+"Developed by Anil Sharma, Former General Manager, Central Bank of India"
+SAMPLE ONLY: the three banks below are illustrative and are not any real bank’s norms. Replace them with the bank’s own figures.
+
+Code (do not change),What to enter,Bank 1,Bank 2,Bank 3
+name,Bank name (one bank per column),Illustrative Bank A (strict),Illustrative Bank B (moderate),"Illustrative Bank C (liberal, small loans)"
+date,Norms as on (date or circular reference),,,
+note,"Note, e.g. scheme or circular name",,,
+ut,Count promoters’ unsecured loans as owner’s funds? (Yes or No),Yes,Yes,No
+cap.mode,"Limit on unsecured loans counted: none, loan (% of loan applied) or own (% of owner’s funds)",loan,own,none
+cap.pct,That limit in % (only if the line above is loan or own),10,50,
+lim.avgD,Average DSCR – bank requires at least. Leave empty if the bank has no such norm,1.75,1.5,1.25
+lim.minD,Lowest-year DSCR – bank requires at least. Leave empty if the bank has no such norm,1.5,1.25,1.1
+lim.iscr,Interest cover (lowest year) – bank requires at least. Leave empty if the bank has no such norm,2,1.75,1.5
+lim.cr,Current ratio (lowest year) – bank requires at least. Leave empty if the bank has no such norm,1.33,1.25,1.1
+lim.tol,TOL / TNW (highest year) – bank allows at most. Leave empty if the bank has no such norm,3,4,5
+lim.tolA,TOL / ATNW (highest year) – bank allows at most. Leave empty if the bank has no such norm,3,4,5
+lim.der,Debt-equity (highest year) – bank allows at most. Leave empty if the bank has no such norm,2,3,4
+lim.bexp,Bank exposure / TNW (highest year) – bank allows at most. Leave empty if the bank has no such norm,,,
+lim.acr,"Asset coverage ratio, primary (lowest year) – bank requires at least. Leave empty if the bank has no such norm",1.5,1.33,1.2
+lim.acrE,"Asset coverage ratio, with collateral & guarantee cover (lowest year) – bank requires at least. Leave empty if the bank has no such norm",1.5,,
+lim.facr,"Fixed asset coverage ratio, primary (lowest year) – bank requires at least. Leave empty if the bank has no such norm",1.5,1.25,1.1
+lim.facrE,"Fixed asset coverage ratio, with collateral & guarantee cover (lowest year) – bank requires at least. Leave empty if the bank has no such norm",,,
+lim.nm,Net profit margin (lowest year) – bank requires at least (%). Leave empty if the bank has no such norm,5,,
+lim.bep,Break-even as % of sales (highest year) – bank allows at most (%). Leave empty if the bank has no such norm,80,,
+lim.tnw,"Tangible net worth, Year 1 – bank requires at least (₹ lakh). Leave empty if the bank has no such norm",,,
+lim.own,Owner’s funds as % of loan applied – bank requires at least (%). Leave empty if the bank has no such norm,30,25,20
+lim.marg,Promoter margin as % of project cost – bank requires at least (%). Leave empty if the bank has no such norm,25,20,15
+lim.coll,Collateral cover as % of loan – bank requires at least (%). Leave empty if the bank has no such norm,100,50,0
+lim.maxL,Loan applied (bank’s upper limit) – bank allows at most (₹ lakh). Leave empty if the bank has no such norm,500,300,100
+lim.minL,Loan applied (bank’s lower limit) – bank requires at least (₹ lakh). Leave empty if the bank has no such norm,,,
+lim.ten,Tenor (months) – bank allows at most. Leave empty if the bank has no such norm,84,84,120
+lim.x_cibil,CIBIL score of promoter – bank requires at least (score). Leave empty if the bank has no such norm,,,
+lim.x_vint,Years in business – bank requires at least (years). Leave empty if the bank has no such norm,,,
+info.act,"Activity or sector these norms are for, e.g. Manufacturing, Trading (leave empty for all)",,,
+info.roiMin,"Interest rate, lowest % a year",9,9.5,10
+info.roiMax,"Interest rate, highest % a year",10.5,11,12
+info.fee,Processing fee %,0.5,0.75,1
+info.contact,Contact person / branch,(illustrative contact),(illustrative contact),(illustrative contact)
+info.sectors,Sectors or schemes the bank prefers,,,
+NEW,Years in business | min | years,5,3,2
+NEW,
+NEW,
+NEW,
+NEW,
+NEW,
+NEW,
+NEW,

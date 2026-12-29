@@ -63,6 +63,14 @@ Decision-support tool: sanction decisions rest with the competent authority unde
 
 Developed by Anil Sharma, Former General Manager, Central Bank of India. anilrajhor@gmail.com
 
+## v3.44.1 (29 Dec 2026)
+- Extra conditions in the bank norms file. Rows with code NEW at the bottom let you add any condition of your own. In column B write: name | min or max | unit | optional measured figure, then each bank's value. The app creates the condition (or reuses one with the same name) and uses it in the bank match.
+- No calculation changed.
+
+## v3.44.0 (29 Dec 2026)
+- Bank norms from a file. On the Bank policies page, download a blank or example format (CSV, Excel or Word), write each bank's conditions with one bank per column, and upload one file or many files at once. A bank with the same name and activity is updated; nothing else is deleted. Errors are listed with the bank and column.
+- No calculation changed.
+
 ## v3.43.2 (29 Dec 2026)
 - Excel of the financial statements. After loading a CSV or Excel form (single or many files) press 'Excel of financial statements (check and edit)'. The file has an Input sheet (same layout, can be uploaded again) and a Statements check sheet with liabilities, assets, the DIFFERENCE row and a TALLIES / short-by status. Edit the Input sheet until every year tallies, save and upload it again. Also offered on the Historical page when a balance sheet does not tally.
 - No calculation changed.

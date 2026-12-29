@@ -1,5 +1,5 @@
 {
- "version": "3.43.2",
+ "version": "3.44.1",
  "date": "2026-12-29",
- "notes": "Excel of the financial statements: after a CSV/Excel form is loaded, download an Excel file with an Input sheet (uploadable again) and a Statements check sheet showing the difference and TALLIES status. No calculation changed."
+ "notes": "Extra conditions in the bank norms file: rows with code NEW add any condition of your own. No calculation changed."
 }
