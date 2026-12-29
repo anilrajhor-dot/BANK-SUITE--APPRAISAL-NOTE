@@ -164,3 +164,7 @@ Fixed the screen looking split in two on phones. The red and orange bars (backup
 - **Master benchmark criteria** (page 14b, first card): one standard set of lending norms in the same form as a bank. A "Compare the case with" box (Quick form page, Bank policy match, Banks to approach) lets you choose master benchmark only, all banks only, or both. A case made from the Quick screening form shows its master-benchmark table straight away.
 - **Letters**: choose First letter or Second letter; the blank formats and filled examples are attached automatically when you press Send. Nothing needs to be downloaded. Each enclosure has a tick box; the Quick Screening form can be added to the first letter.
 - Files changed: index.html, sw.js, banker-suite-version.json, README.md.
+
+
+## v3.48.1
+Excel files made by the app (blank formats, filled examples, downloads) now use the standard Excel layout with shared text, column widths and a style sheet. Before, some phone previews (Files, Quick Look) showed them blank. Content unchanged. Files changed: index.html, sw.js, banker-suite-version.json, README.md.
