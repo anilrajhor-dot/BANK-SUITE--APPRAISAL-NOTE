@@ -1,1 +1,5 @@
-{"version": "3.43.0", "date": "2026-12-29", "notes": "Several customer input forms (Excel or CSV) can be uploaded together; each becomes its own case. New page Group / sister concerns: combine cases of related firms, remove inter-firm items, and compare. No existing calculation changed."}
+{
+ "version": "3.43.1",
+ "date": "2026-12-29",
+ "notes": "Balance-sheet difference finder: shows the year, amount, side that is short, likely cause and steps to correct, and reads it aloud. Shown on the upload page, the Historical page and the Health check. No existing calculation changed."
+}

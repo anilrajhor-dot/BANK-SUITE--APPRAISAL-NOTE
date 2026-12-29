@@ -63,6 +63,10 @@ Decision-support tool: sanction decisions rest with the competent authority unde
 
 Developed by Anil Sharma, Former General Manager, Central Bank of India. anilrajhor@gmail.com
 
+## v3.43.1 (29 Dec 2026)
+- Balance-sheet difference finder. If assets and liabilities do not match, the app shows the year, the amount, which side is short, the likely cause and numbered steps to correct it. A Read aloud button speaks it (English, needs a phone voice). Shown on the upload page (single and multiple files), the Historical page and the Health check.
+- No existing calculation changed.
+
 ## Publishing (GitHub Pages)
 1. Upload ALL files (`index.html`, `banker-suite-version.json`, `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png`) to the repository root.
 2. Settings -> Pages -> Deploy from branch `main` / root.
