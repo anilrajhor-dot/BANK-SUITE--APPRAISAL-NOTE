@@ -25,7 +25,7 @@ project.prelim,Preliminary and pre-operative expenses
 project.idc,Interest during construction
 project.wcMargin,Margin money for working capital (promoter share)
 project.tlPct,Term loan as % of project cost
-project.tenorM,Term loan tenor in months (1-360)
+project.tenorM,Term loan tenor in months (0 if only cash credit is sought; otherwise 1-360)
 project.morM,Moratorium in months
 project.rateTL,Term loan interest rate % a year
 project.repay,Repayment method. EMI = equal monthly instalments | EQP = equal monthly principal
@@ -43,7 +43,8 @@ existing.annualRepay,Existing term loans: principal repaid every year
 
 ,C. WORKING CAPITAL AND PROJECTION SETTINGS
 wc.method,Method. Turnover = Nayak 20% turnover | Tandon2 = Tandon second method | Tandon1 = Tandon first method | ABF = assessed bank finance
-wc.nayakPct,Nayak: % of projected turnover
+wc.nayakPct,Nayak: bank limit % of projected turnover (20)
+wc.nayakMgn,"Nayak: borrower margin % of turnover, on top (5)"
 wc.mStk,Assessed bank finance method: margin % on stock
 wc.mRec,Assessed bank finance method: margin % on receivables
 wc.cap,"Cap on working-capital limit, ₹ lakh (0 = no cap)"

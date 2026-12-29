@@ -40,6 +40,18 @@
 - **1.0.0** - First release: books of account, stock, assets, GST, bank drawing-power statement, Bank Pack, built-in help, voice and sample data.
 
 ## Banker / Consultant Suite
+
+### 3.54.0 (29 December 2026)
+- TOL and TOL/TNW now include unsecured loans everywhere, as the Group page already did.
+- Land is never depreciated. New optional box: land in the existing net block.
+- DSCR = (PAT + depreciation + preliminary expenses written off + term-loan interest) / (instalment + term-loan interest), year by year, with average and minimum.
+- In-principle approval values stock net of sundry creditors, then less margin, before counting it as primary security.
+- Existing unit with blank future assumptions is projected from its latest audited accounts (sales growth, cost percentages, holding days).
+- Turnover (Nayak) method: bank limit 20% of turnover, with the borrower's 5% margin on top (25% requirement); limit is the lower of that and drawing power, never the whole gap.
+- Customer form accepts term loan tenor 0 (cash credit only); an existing unit is described as existing.
+- Appraisal note: CGTMSE only when cover is proposed; master benchmark not counted as a bank; sections numbered in sequence; signature block added.
+- Tandon MPBF shown as nil when negative; warning when the projection period is shorter than the loan tenor.
+
 - **3.53.0** - A PDF copy of the combined form can be uploaded, as well as Excel, CSV and Word (table layout must be kept).
 - **3.52.0** - Letters enclose the Combined Information Form and its filled example automatically (Excel, CSV or Word). The combined form holds the quick and full data and uploads from Excel, CSV or Word.
 - **3.51.0** - Green and red favourable/unfavourable highlights with reasons, against norms, earlier years, last accounts and documents. One combined information form (Excel or CSV) carrying the quick-screening data and the loan, partners, collateral and banking details.

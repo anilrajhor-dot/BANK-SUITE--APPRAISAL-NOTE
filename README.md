@@ -184,3 +184,7 @@ The first and second letters now enclose the blank Combined Information Form and
 
 ## v3.53.0
 A PDF copy of the combined form can now be uploaded, as well as Excel, CSV and Word. It works for PDF copies made from the combined form with the table layout kept. Scanned papers, photos and PDFs printed from other layouts cannot be read, and the app says so.
+
+## Version 3.54.0 (29 December 2026)
+
+Nine corrections: (1) total outside liabilities include unsecured loans on every page; (2) land is never depreciated, with an optional box for land inside the existing net block; (3) DSCR adds back preliminary and pre-operative expenses written off; (4) in-principle security counts stock net of sundry creditors, then the margin; (5) an existing unit with blank future assumptions is projected from its latest accounts; (6) Turnover (Nayak) method: bank limit 20% of turnover (25% requirement, 5% borrower margin on top), never above drawing power; (7) the customer form accepts a cash-credit-only case (tenor 0) and calls an existing unit existing; (8) the appraisal note mentions CGTMSE only when cover is proposed, does not count the master benchmark as a bank, numbers sections in sequence and carries the signature block; (9) Tandon MPBF shows nil, and a warning appears when the projection is shorter than the loan tenor.
