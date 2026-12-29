@@ -63,6 +63,10 @@ Decision-support tool: sanction decisions rest with the competent authority unde
 
 Developed by Anil Sharma, Former General Manager, Central Bank of India. anilrajhor@gmail.com
 
+## v3.43.2 (29 Dec 2026)
+- Excel of the financial statements. After loading a CSV or Excel form (single or many files) press 'Excel of financial statements (check and edit)'. The file has an Input sheet (same layout, can be uploaded again) and a Statements check sheet with liabilities, assets, the DIFFERENCE row and a TALLIES / short-by status. Edit the Input sheet until every year tallies, save and upload it again. Also offered on the Historical page when a balance sheet does not tally.
+- No calculation changed.
+
 ## v3.43.1 (29 Dec 2026)
 - Balance-sheet difference finder. If assets and liabilities do not match, the app shows the year, the amount, which side is short, the likely cause and numbered steps to correct it. A Read aloud button speaks it (English, needs a phone voice). Shown on the upload page (single and multiple files), the Historical page and the Health check.
 - No existing calculation changed.
