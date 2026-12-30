@@ -121,6 +121,6 @@ q.gst.12,"GST return, month 12 (month, then the seven figures in rupees and the 
 
 ,"F. INCOME-TAX RETURNS: last 3 assessment years, ONE YEAR IN EACH ROW. AMOUNTS IN RUPEES (not lakh). Columns C to J:"
 ,Column headings (C to J),Assessment year (e.g. 2025-26),Gross receipts / turnover,Net profit as per P&L in the ITR,Total income,Tax paid (advance + TDS + self-assessment),Date of filing (dd-mm-yyyy),Tax audit under 44AB? (Y/N),Presumptive 44AD / 44ADA? (Y/N)
-q.itr.1,"Income-tax return, year 1 (assessment year, then the figures in rupees, filing date, audit Y/N, presumptive Y/N)",2024-25,33000000,6000000,5900000,450000,30-07-2024,N,N
-q.itr.2,"Income-tax return, year 2 (assessment year, then the figures in rupees, filing date, audit Y/N, presumptive Y/N)",2025-26,36000000,6650000,6600000,500000,28-07-2025,N,N
+q.itr.1,"Income-tax return, year 1 (assessment year, then the figures in rupees, filing date, audit Y/N, presumptive Y/N)",2024-25,33000000,6000000,5900000,1840800,30-07-2024,N,N
+q.itr.2,"Income-tax return, year 2 (assessment year, then the figures in rupees, filing date, audit Y/N, presumptive Y/N)",2025-26,36000000,6650000,6600000,2059200,28-07-2025,N,N
 q.itr.3,"Income-tax return, year 3 (assessment year, then the figures in rupees, filing date, audit Y/N, presumptive Y/N)"

@@ -1,5 +1,5 @@
 {
- "version": "3.55.0",
+ "version": "3.55.1",
  "date": "2026-12-30",
- "notes": "GST returns and income-tax returns in the Quick and Combined forms; cross-check of the quick form against the full data and the returns; bank criteria sheet (one row for each bank)."
+ "notes": "Appraisal note corrections restored; tax paid checked against the usual rate for the constitution; realistic tax in the sample ITR; lakh warning shows the total as typed; share target for CSV, text and Excel files restored; more variations highlighted in green or red and spoken; Read this page button."
 }

@@ -203,3 +203,13 @@ Turnover method (Nayak Committee): requirement 25% of projected turnover, borrow
 
 Test files for the four sample borrowers (Mehta approved, Bansal rejected; quick and full forms with GST and ITR), the GST and ITR returns for the cross-check, and the bank criteria sheet are in the sample folder and in the delivery message.
 
+## Version 3.55.1 (30 December 2026)
+
+**Appraisal note corrections restored (they were lost in 3.55.0).** Security cover uses the same total exposure as the proposal. The constitution is written in full words (private limited company, partnership firm, proprietorship concern). The working-capital paragraph shows each step of the turnover method and the limit by every method (turnover, Tandon first and second method, drawing power). Only "Prepared by" carries a date; the Recommended by and Sanctioned by dates stay blank. The CMA signature block shows the date as DD-MM-YYYY.
+
+**Tax paid against income (Full data page).** It is compared with the usual rate for the constitution: company about 25%, partnership firm or LLP about 31.2%, individual or proprietor by the income-tax slab (new regime, indicative, surcharge not included). It is flagged red when tax paid is below half the usual rate and amber when it is below three-quarters. The earlier flat 5% test is removed.
+
+**Samples.** The example ITR in the Quick screening form (Sample_Quick_Screening.csv and .xlsx) now shows tax of Rs 18,40,800 and Rs 20,59,200 for a partnership firm (about 31.2%). The demonstration data on the Full data page uses the usual rate for the constitution.
+
+**Other changes.** The warning for GST or ITR figures typed in lakh shows the total as typed. The manifest share target accepts CSV, text and Excel files again, and a shared file opens on the Quick screening page. Variation highlights now also cover earlier accounts year on year, interest cover, TOL / adjusted TNW and GST months far from the average, each in green or red with a reason, and the card has a Listen button. A "Read this page" button reads any page aloud. Fixed: the demonstration data on the Full data page failed when the last accounts showed a loss.
+

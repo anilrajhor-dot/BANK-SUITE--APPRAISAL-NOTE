@@ -41,6 +41,15 @@
 
 ## Banker / Consultant Suite
 
+### 3.55.1 (30 December 2026)
+- Appraisal note corrections restored: security cover on the same total exposure as the proposal; constitution in full words; each step of the turnover method and the limit by every method in the working-capital paragraph; only Prepared by dated, the other two dates blank; CMA signature date as DD-MM-YYYY.
+- Full data page, tax paid against income: compared with the usual rate for the constitution (company about 25%, firm or LLP about 31.2%, individual by slab) and flagged when below half that rate. The flat 5% test is removed.
+- Example ITR in the Quick screening form (Sample_Quick_Screening.csv and .xlsx) and the demonstration data show realistic tax for a partnership firm (Rs 18,40,800 and Rs 20,59,200).
+- The warning for GST or ITR figures typed in lakh shows the total as typed.
+- The manifest share target accepts CSV, text and Excel files again.
+- More variations are highlighted in green or red with a reason that can be listened to, and a Read this page button reads any page aloud.
+- Fixed: the demonstration data on the Full data page failed when the last accounts showed a loss.
+
 ### 3.55.0 (30 December 2026)
 - GST returns (12 months) and income-tax returns (3 years) added to the Quick screening form and the Combined form (parts E and F, amounts in rupees). They load into the Full data page when the case is created and are checked against the accounts at once. The letters point to parts E and F; the Combined form is the default enclosure.
 - New cross-check on the Full data page: the quick form is recorded with the case and compared with the case figures, with a full-form file, and with the GST and ITR returns uploaded later (identity, project, profit and loss, balance sheet, GST month by month, ITR year by year).

@@ -31,6 +31,14 @@
     {
      "name": "file",
      "accept": [
+      "text/csv",
+      ".csv",
+      "text/plain",
+      ".txt",
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      ".xlsx",
+      "application/vnd.ms-excel",
+      ".xls",
       "application/json",
       ".json",
       "application/octet-stream"
