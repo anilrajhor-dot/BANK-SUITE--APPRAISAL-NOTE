@@ -41,6 +41,12 @@
 
 ## Banker / Consultant Suite
 
+### 3.55.2 (30 December 2026)
+- Variation highlights: stock days assumed lower than in the last accounts are now red, with the reason in words (optimistic, lowers the working-capital need), and can be listened to.
+- Tax paid against income: usual rate includes surcharge (company about 25%; firm or LLP 31.2%, 34.9% above Rs 1 crore; individual by slab with surcharge of 10% above Rs 50 lakh, 15% above Rs 1 crore, 25% above Rs 2 crore). Flagged when below half. The demonstration data follows the same rates.
+- Read this page: moved above the bottom step bar, hidden in the guided journey and when printing, and stops when another page is opened.
+- No appraisal figure changes.
+
 ### 3.55.1 (30 December 2026)
 - Appraisal note corrections restored: security cover on the same total exposure as the proposal; constitution in full words; each step of the turnover method and the limit by every method in the working-capital paragraph; only Prepared by dated, the other two dates blank; CMA signature date as DD-MM-YYYY.
 - Full data page, tax paid against income: compared with the usual rate for the constitution (company about 25%, firm or LLP about 31.2%, individual by slab) and flagged when below half that rate. The flat 5% test is removed.

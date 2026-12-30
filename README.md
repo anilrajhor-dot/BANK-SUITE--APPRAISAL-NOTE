@@ -213,3 +213,13 @@ Test files for the four sample borrowers (Mehta approved, Bansal rejected; quick
 
 **Other changes.** The warning for GST or ITR figures typed in lakh shows the total as typed. The manifest share target accepts CSV, text and Excel files again, and a shared file opens on the Quick screening page. Variation highlights now also cover earlier accounts year on year, interest cover, TOL / adjusted TNW and GST months far from the average, each in green or red with a reason, and the card has a Listen button. A "Read this page" button reads any page aloud. Fixed: the demonstration data on the Full data page failed when the last accounts showed a loss.
 
+## Version 3.55.2 (30 December 2026)
+
+**Variation highlights.** When the projection assumes stock turns faster than in the last accounts (fewer stock days, for example 35 against 52), it is now red, like faster debtor collection, with the reason in words: the assumption lowers the working capital needed and is credible only if purchasing or production has really changed. It can be listened to like the other highlights.
+
+**Tax paid against income.** The usual rate now includes surcharge. Company about 25%. Partnership firm or LLP 31.2%, and 34.9% when income is above Rs 1 crore. Individual or proprietor by the new-regime slab plus 4% cess, with surcharge of 10% above Rs 50 lakh, 15% above Rs 1 crore and 25% above Rs 2 crore (marginal relief is not applied, so the rate is indicative). It is flagged red when tax paid is below half the usual rate. The demonstration data on the Full data page follows the same rates.
+
+**Read this page.** The button now sits above the bottom step bar on guided pages, so the previous-step button is not covered. It is hidden while the guided journey is open and when printing. Reading stops as soon as another page, report view or case is opened.
+
+No appraisal figure changes in this version.
+
