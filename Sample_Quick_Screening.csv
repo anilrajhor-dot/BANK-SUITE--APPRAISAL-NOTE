@@ -68,7 +68,7 @@ q.tl,Term loan wanted (0 if only working capital is needed),28
 q.land,Cost of land (new project / expansion),0
 q.bldg,Cost of building / civil work,0
 q.pm,Cost of machinery and equipment,40
-q.tenorM,Term loan tenor in months (blank = 84),60
+q.tenorM,"Term loan tenor in months (0 = cash credit only, blank = 84)",60
 q.rate,Interest rate % a year (blank = 10),10
 q.collateral,Value of collateral security the borrower can offer (value the bank is likely to accept; 0 if none),30
 q.cgtmse,Will a CGTMSE guarantee cover be taken? Yes | No,Yes
@@ -103,3 +103,24 @@ q.bs.fg,Balance sheet: Stock: finished goods / traded goods,30,30,
 q.bs.rec,Balance sheet: Debtors / receivables,55,55,
 q.bs.oca,Balance sheet: Other current assets,8,8,
 q.bs.cash,Balance sheet: Cash and bank balance,27,27,
+
+,"E. GST RETURNS: the last 12 months, ONE MONTH IN EACH ROW. AMOUNTS IN RUPEES (not lakh). Leave the rows empty if the unit is not GST registered. Columns C to J:"
+,Column headings (C to J),Month (e.g. Apr-2025),GSTR-1 outward taxable value,GSTR-3B outward taxable value,GSTR-3B output tax (IGST+CGST+SGST),ITC claimed in GSTR-3B,ITC available as per GSTR-2B,Tax paid in cash,GSTR-3B filing date (dd-mm-yyyy)
+q.gst.1,"GST return, month 1 (month, then the seven figures in rupees and the filing date)",Apr-2025,3000000,3000000,360000,302400,302400,57600,20-05-2025
+q.gst.2,"GST return, month 2 (month, then the seven figures in rupees and the filing date)",May-2025,2833000,2833000,339960,285566,285566,54394,20-06-2025
+q.gst.3,"GST return, month 3 (month, then the seven figures in rupees and the filing date)",Jun-2025,3167000,3167000,380040,319234,319234,60806,20-07-2025
+q.gst.4,"GST return, month 4 (month, then the seven figures in rupees and the filing date)",Jul-2025,3333000,3333000,399960,335966,335966,63994,20-08-2025
+q.gst.5,"GST return, month 5 (month, then the seven figures in rupees and the filing date)",Aug-2025,3000000,3000000,360000,302400,302400,57600,20-09-2025
+q.gst.6,"GST return, month 6 (month, then the seven figures in rupees and the filing date)",Sep-2025,3333000,3233000,387960,325886,325886,62074,20-10-2025
+q.gst.7,"GST return, month 7 (month, then the seven figures in rupees and the filing date)",Oct-2025,3667000,3667000,440040,369634,369634,70406,20-11-2025
+q.gst.8,"GST return, month 8 (month, then the seven figures in rupees and the filing date)",Nov-2025,3833000,3833000,459960,386366,386366,73594,20-12-2025
+q.gst.9,"GST return, month 9 (month, then the seven figures in rupees and the filing date)",Dec-2025,3333000,3333000,399960,335966,335966,63994,20-01-2026
+q.gst.10,"GST return, month 10 (month, then the seven figures in rupees and the filing date)",Jan-2026,3167000,3167000,380040,319234,319234,60806,20-02-2026
+q.gst.11,"GST return, month 11 (month, then the seven figures in rupees and the filing date)",Feb-2026,3333000,3333000,399960,335966,335966,63994,20-03-2026
+q.gst.12,"GST return, month 12 (month, then the seven figures in rupees and the filing date)",Mar-2026,4000000,4000000,480000,403200,403200,76800,20-04-2026
+
+,"F. INCOME-TAX RETURNS: last 3 assessment years, ONE YEAR IN EACH ROW. AMOUNTS IN RUPEES (not lakh). Columns C to J:"
+,Column headings (C to J),Assessment year (e.g. 2025-26),Gross receipts / turnover,Net profit as per P&L in the ITR,Total income,Tax paid (advance + TDS + self-assessment),Date of filing (dd-mm-yyyy),Tax audit under 44AB? (Y/N),Presumptive 44AD / 44ADA? (Y/N)
+q.itr.1,"Income-tax return, year 1 (assessment year, then the figures in rupees, filing date, audit Y/N, presumptive Y/N)",2024-25,33000000,6000000,5900000,450000,30-07-2024,N,N
+q.itr.2,"Income-tax return, year 2 (assessment year, then the figures in rupees, filing date, audit Y/N, presumptive Y/N)",2025-26,36000000,6650000,6600000,500000,28-07-2025,N,N
+q.itr.3,"Income-tax return, year 3 (assessment year, then the figures in rupees, filing date, audit Y/N, presumptive Y/N)"

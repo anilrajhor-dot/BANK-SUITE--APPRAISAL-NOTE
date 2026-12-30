@@ -68,7 +68,7 @@ q.tl,Term loan wanted (0 if only working capital is needed)
 q.land,Cost of land (new project / expansion)
 q.bldg,Cost of building / civil work
 q.pm,Cost of machinery and equipment
-q.tenorM,Term loan tenor in months (blank = 84)
+q.tenorM,"Term loan tenor in months (0 = cash credit only, blank = 84)"
 q.rate,Interest rate % a year (blank = 10)
 q.collateral,Value of collateral security the borrower can offer (value the bank is likely to accept; 0 if none)
 q.cgtmse,Will a CGTMSE guarantee cover be taken? Yes | No
@@ -103,3 +103,24 @@ q.bs.fg,Balance sheet: Stock: finished goods / traded goods
 q.bs.rec,Balance sheet: Debtors / receivables
 q.bs.oca,Balance sheet: Other current assets
 q.bs.cash,Balance sheet: Cash and bank balance
+
+,"E. GST RETURNS: the last 12 months, ONE MONTH IN EACH ROW. AMOUNTS IN RUPEES (not lakh). Leave the rows empty if the unit is not GST registered. Columns C to J:"
+,Column headings (C to J),Month (e.g. Apr-2025),GSTR-1 outward taxable value,GSTR-3B outward taxable value,GSTR-3B output tax (IGST+CGST+SGST),ITC claimed in GSTR-3B,ITC available as per GSTR-2B,Tax paid in cash,GSTR-3B filing date (dd-mm-yyyy)
+q.gst.1,"GST return, month 1 (month, then the seven figures in rupees and the filing date)"
+q.gst.2,"GST return, month 2 (month, then the seven figures in rupees and the filing date)"
+q.gst.3,"GST return, month 3 (month, then the seven figures in rupees and the filing date)"
+q.gst.4,"GST return, month 4 (month, then the seven figures in rupees and the filing date)"
+q.gst.5,"GST return, month 5 (month, then the seven figures in rupees and the filing date)"
+q.gst.6,"GST return, month 6 (month, then the seven figures in rupees and the filing date)"
+q.gst.7,"GST return, month 7 (month, then the seven figures in rupees and the filing date)"
+q.gst.8,"GST return, month 8 (month, then the seven figures in rupees and the filing date)"
+q.gst.9,"GST return, month 9 (month, then the seven figures in rupees and the filing date)"
+q.gst.10,"GST return, month 10 (month, then the seven figures in rupees and the filing date)"
+q.gst.11,"GST return, month 11 (month, then the seven figures in rupees and the filing date)"
+q.gst.12,"GST return, month 12 (month, then the seven figures in rupees and the filing date)"
+
+,"F. INCOME-TAX RETURNS: last 3 assessment years, ONE YEAR IN EACH ROW. AMOUNTS IN RUPEES (not lakh). Columns C to J:"
+,Column headings (C to J),Assessment year (e.g. 2025-26),Gross receipts / turnover,Net profit as per P&L in the ITR,Total income,Tax paid (advance + TDS + self-assessment),Date of filing (dd-mm-yyyy),Tax audit under 44AB? (Y/N),Presumptive 44AD / 44ADA? (Y/N)
+q.itr.1,"Income-tax return, year 1 (assessment year, then the figures in rupees, filing date, audit Y/N, presumptive Y/N)"
+q.itr.2,"Income-tax return, year 2 (assessment year, then the figures in rupees, filing date, audit Y/N, presumptive Y/N)"
+q.itr.3,"Income-tax return, year 3 (assessment year, then the figures in rupees, filing date, audit Y/N, presumptive Y/N)"

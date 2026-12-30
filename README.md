@@ -192,3 +192,14 @@ Nine corrections: (1) total outside liabilities include unsecured loans on every
 ## Version 3.54.1 (29 December 2026)
 
 Turnover method (Nayak Committee): requirement 25% of projected turnover, borrower's minimum margin 5%. Bank finance is the lowest of (a) 20% of turnover, (b) 25% of turnover less the borrower's actual net working capital (never taken below 5% of turnover), and the working-capital gap less the 5% margin, then capped at drawing power, so the limit is never the whole gap. Appraisal note: the master benchmark is not counted as a bank; methods are written in words; reference number and DD-MM-YYYY date; Prepared by, Recommended by and Sanctioned by blocks; new concerns for security cover below 1, projection shorter than the loan tenor and borrower margin below 5%. TOL/ATNW counts unsecured loans once on the bank-layout pages and in the fix suggestion. Growth taken from past accounts is kept between -10% and 15% a year. No e-mail address is printed.
+
+## Version 3.55.0 (30 December 2026)
+
+**GST and ITR in the Quick form.** The Quick screening form and the Combined Information Form now carry the GST returns (12 months, one month in each row) and the income-tax returns (3 assessment years, one year in each row), parts E and F, in RUPEES. The separate GST and ITR formats are still on the Full data page but are no longer enclosed by default. The first and second letters now ask for the figures in parts E and F, and the default enclosures are the Combined form (blank and example), plus the bank statement format in the second letter. When the case is created, the GST and ITR rows load into the Full data page and are checked against the accounts at once.
+
+**Cross-check of the quick form.** The quick form is recorded with the case. The Full data page compares it with (A) the case figures and the GST and ITR returns held now, month by month and year by year, and (B) any full-form or combined-form file you upload for comparison. Identity (name, constitution, PAN, GSTIN, Udyam, promoters), project cost and collateral, profit and loss and balance sheet for each year are compared. Up to 2% is rounding, up to 10% is "check", more is a problem. For a case not made from the quick form, upload the quick form on that page to record it.
+
+**Bank criteria sheet.** On the Bank policies page: one sheet with one row for each bank and one column for each norm (blank, filled example, and "Your banks now"). Fill it in Excel, upload it, and the banks are added or updated by bank name and activity. The earlier column-wise bank norms file still works.
+
+Test files for the four sample borrowers (Mehta approved, Bansal rejected; quick and full forms with GST and ITR), the GST and ITR returns for the cross-check, and the bank criteria sheet are in the sample folder and in the delivery message.
+

@@ -41,6 +41,12 @@
 
 ## Banker / Consultant Suite
 
+### 3.55.0 (30 December 2026)
+- GST returns (12 months) and income-tax returns (3 years) added to the Quick screening form and the Combined form (parts E and F, amounts in rupees). They load into the Full data page when the case is created and are checked against the accounts at once. The letters point to parts E and F; the Combined form is the default enclosure.
+- New cross-check on the Full data page: the quick form is recorded with the case and compared with the case figures, with a full-form file, and with the GST and ITR returns uploaded later (identity, project, profit and loss, balance sheet, GST month by month, ITR year by year).
+- New bank criteria sheet: one row for each bank, one column for each norm, with blank and filled formats, upload on the Bank policies page, and a download of the banks already saved.
+- Word forms with many columns now print on a landscape page.
+
 ### 3.54.1 (29 December 2026)
 - Turnover method (Nayak Committee) on every page: requirement 25% of projected turnover, minimum borrower margin 5%. Bank finance = lowest of 20% of turnover, 25% of turnover less the borrower's actual net working capital (not below 5% of turnover), and the gap less the 5% margin; then capped at drawing power. Never the whole gap. Sample 3 limit 26.52 (was 49.20).
 - Appraisal note peer comparison: master benchmark excluded from the bank count and shown separately.

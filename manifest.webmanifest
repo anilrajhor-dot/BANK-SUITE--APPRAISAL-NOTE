@@ -33,12 +33,6 @@
      "accept": [
       "application/json",
       ".json",
-      "text/csv",
-      ".csv",
-      "text/plain",
-      ".txt",
-      ".xlsx",
-      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
       "application/octet-stream"
      ]
     }

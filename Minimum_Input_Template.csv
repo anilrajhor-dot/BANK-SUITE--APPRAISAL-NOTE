@@ -1,0 +1,106 @@
+﻿BANKER SUITE – MINIMUM INFORMATION FORM (for in-principle approval)
+How to fill: type only in the value columns (C onward). Do not change column A or the order of rows. Amounts in ₹ lakh. Leave a cell empty if you do not know it. Other documents will be asked for only if the bank agrees in principle.
+"Developed by Anil Sharma, Former General Manager, Central Bank of India"
+
+Code (do not change),What to enter,Value / Year 1,Year 2,Year 3,Year 4,Year 5,Year 6,Year 7,Year 8,Year 9,Year 10
+
+,A. BORROWER
+entity.name,Name of the borrower / unit (required)
+entity.promoter,Promoter / proprietor / partners
+entity.constitution,Constitution. Choose: Proprietorship | Partnership | LLP | Private Limited | Public Limited | Trust / Society / SHG-Federation
+entity.segment,Segment. MSME1 = MSME up to ₹1 crore exposure | MSME2 = MSME above ₹1 crore | OTH = other / corporate
+entity.purpose,Purpose of the loan (words)
+entity.address,Address
+entity.branch,Branch / bank where applying
+entity.product,Products or services
+mode,"Case type. GF = new project, no history | A1 = 1 year of accounts | A1P1 = 1 audited + 1 provisional | A2P1 = 2 audited + 1 provisional"
+
+,B. PROJECT AND TERM LOAN (₹ lakh unless stated). Leave all at 0 if there is no new project
+project.land,Land
+project.bldg,Building / civil work
+project.pm,Plant and machinery
+project.misc,"Misc. fixed assets, furniture, deposits"
+project.tenorM,Term loan tenor in months (0 if only cash credit is sought; otherwise 1-360)
+project.rateTL,Term loan interest rate % a year
+existing.rate,Existing term loans: interest rate % a year
+existing.annualRepay,Existing term loans: principal repaid every year
+
+,"D. PAST ACCOUNTS (₹ lakh). Three columns = oldest year, middle year, latest year. Leave blank if the case type does not need them"
+histLabels,"Names of the three years, e.g. FY 2024-25 (Audited)"
+hist.op.sales,Profit & loss: Sales / turnover
+hist.op.rmc,Profit & loss: Raw material consumed / purchases
+hist.op.lab,Profit & loss: Direct labour / wages
+hist.op.pow,Profit & loss: Power and fuel
+hist.op.omf,Profit & loss: Other manufacturing expenses
+hist.op.dep,Profit & loss: Depreciation
+hist.op.sga,"Profit & loss: Selling, administration and other expenses"
+hist.op.oi,Profit & loss: Other income
+hist.op.interest,Profit & loss: Interest paid
+hist.op.tax,Profit & loss: Income tax
+hist.op.stockAdj,"Profit & loss: Stock adjustment in costs (stock fell = positive, adds to cost; stock rose = negative)"
+hist.bs.nw,Balance sheet: Capital and reserves (owner's funds)
+hist.bs.usl,Balance sheet: Unsecured loans from promoters / friends
+hist.bs.tl,"Balance sheet: Term loans, total outstanding incl. current part"
+hist.bs.tlCurr,Balance sheet: Term loan instalments due within one year
+hist.bs.cc,Balance sheet: Cash credit / working-capital bank borrowing
+hist.bs.cred,Balance sheet: Sundry creditors
+hist.bs.ocl,Balance sheet: Other current liabilities and provisions
+hist.bs.nb,Balance sheet: Net fixed assets
+hist.bs.intang,Balance sheet: Intangible assets
+hist.bs.nca,Balance sheet: Other non-current assets
+hist.bs.rm,Balance sheet: Stock: raw material
+hist.bs.wip,Balance sheet: Stock: work in progress
+hist.bs.fg,Balance sheet: Stock: finished goods
+hist.bs.rec,Balance sheet: Debtors / receivables
+hist.bs.oca,Balance sheet: Other current assets
+hist.bs.cash,Balance sheet: Cash and bank balance
+
+,F1. FIRM DETAILS (for the in-principle approval)
+ip.since,Year the business started (4 digits)
+ip.biz,"Brief description of the business, main customers and suppliers"
+ip.groupCo,Group / sister concerns: names and relationship (write None if none)
+ip.groupExp,"Total bank borrowing of group / sister concerns, ₹ lakh"
+ip.litig,Any court case or recovery suit against the firm or promoters? Yes | No
+ip.litigNote,If Yes: nature and amount
+ip.itr,Income-tax returns filed for the last 3 years? Yes | No
+ip.gstReg,GST returns filed regularly? Yes | No
+ip.bounce,Cheques / EMIs returned unpaid in the last 12 months (number)
+ip.taxDues,"Pending tax, GST, PF or other statutory dues, ₹ lakh"
+
+,"F2. PARTNERS / DIRECTORS / GUARANTORS: up to five people, one in each column (C to G). ₹ lakh"
+ip.pName,Full name
+ip.pRole,Role. Proprietor | Partner | Director | Karta | Guarantor
+ip.pAge,Age in years
+ip.pShare,Share in the firm / shareholding %
+ip.pExp,Years of experience in this line
+ip.pCibil,"CIBIL score (300 to 900), blank if not known"
+ip.pNW,"Net worth (own assets minus own liabilities), ₹ lakh"
+ip.pImm,"Of which land, house and other immovable property, ₹ lakh"
+ip.pLiq,"Of which fixed deposits, shares, gold and other liquid assets, ₹ lakh"
+ip.pLiab,"Personal loans and liabilities, ₹ lakh"
+ip.pIncome,"Annual income as per income-tax return, ₹ lakh"
+ip.pGuar,Willing to give personal guarantee? Yes | No
+
+,"F3. COLLATERAL SECURITY OFFERED: up to five items, one in each column (C to G). ₹ lakh"
+ip.cType,Type. Land | Residential | Commercial | Industrial | FD | LIC | Machinery | Other
+ip.cDesc,"Description and location (plot or khasra number, area)"
+ip.cOwner,Name of the owner as on the title
+ip.cMV,"Market value, ₹ lakh"
+ip.cDV,"Distress / realisable value, ₹ lakh (blank = 80% of market value)"
+ip.cEnc,"Existing loan or charge already on it, ₹ lakh"
+ip.cTitle,Title papers. Clear | Doubtful | Not seen
+ip.cVal,Date of the latest valuation
+
+,"F4. EXISTING BANK FACILITIES: up to five, one in each column (C to G). ₹ lakh"
+ip.fBank,Bank and branch
+ip.fNature,Nature. CC | OD | TL | BG | LC | Other
+ip.fLimit,"Sanctioned limit, ₹ lakh"
+ip.fOut,"Outstanding on the date of the form, ₹ lakh"
+ip.fRate,Interest rate % a year
+ip.fOverdue,"Overdue or irregular amount, ₹ lakh (0 if regular)"
+ip.fSec,Security given to that bank
+
+,F5. WHAT THE BORROWER WANTS (₹ lakh)
+ip.tlWanted,Term loan wanted (blank = as per the project cost in Section B)
+ip.wcWanted,Working-capital limit wanted (blank = as assessed in Section C)
+ip.moratorium,"Moratorium wanted before repayment starts, months"

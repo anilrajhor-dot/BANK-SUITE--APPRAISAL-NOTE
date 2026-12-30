@@ -1,5 +1,5 @@
 {
- "version": "3.54.1",
- "date": "2026-12-29",
- "notes": "Turnover method (Nayak Committee) corrected; appraisal note layout, signatures and concerns; TOL/ATNW counted once; growth from past accounts kept between -10% and 15%."
+ "version": "3.55.0",
+ "date": "2026-12-30",
+ "notes": "GST returns and income-tax returns in the Quick and Combined forms; cross-check of the quick form against the full data and the returns; bank criteria sheet (one row for each bank)."
 }
