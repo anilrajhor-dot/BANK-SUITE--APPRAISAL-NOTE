@@ -1,7 +1,0 @@
-Sample_Trial_Balance.csv - read this first
-
-Closing stock is shown as an asset only (raw material Rs 6 lakh + finished goods Rs 8 lakh = Rs 14 lakh).
-So total debit exceeds total credit by Rs 14 lakh. This is the usual trial balance and is NOT an error.
-When you import it, choose stock treatment (b): opening stock in expenses; closing stock only as an asset.
-Do not add a balancing credit by hand.
-This is a fictional sample, not a real borrower.
