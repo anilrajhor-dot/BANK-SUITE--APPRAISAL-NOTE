@@ -242,3 +242,8 @@ No appraisal figure changes in this version.
 ## Version 3.55.6 (31 December 2026)
 - Upload box: a bank norms file laid out with one bank in each column (Bank_Norms_Template and its Example in Excel, CSV and Word, offered on the Bank policies page) now goes to the Bank policies upload, so every bank and norm is read: the Example loads Bank A with 18 norms, Bank B with 15 and Bank C. The bank criteria sheet still goes to Bank policies, and the N5 and Sample_Bank_Norms sheets still go to the Bank norms import.
 - No appraisal figure changes.
+
+
+## Version 3.55.7 (31 December 2026)
+- The Read this page button no longer covers the Saved indicator at the bottom left of the screen; it sits just above it. It still sits above the step bar on guided pages, and is hidden in the guided journey and when printing.
+- No feature or appraisal figure changed.
