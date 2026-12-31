@@ -232,3 +232,8 @@ No appraisal figure changes in this version.
 ## Version 3.55.4
 - One upload box for the Quick or Combined form, the Full data form, GST returns, ITR summary, bank statements and bank norms. The app recognises each file from its contents (Excel, CSV, Word, text PDF), shows what it found, and loads only after you confirm. No calculation changed.
 - The separate upload buttons on the Quick form, Full form and Full data pages are replaced by this one box. A quick form dropped on the Full data page goes to the cross-check. GST, ITR and bank files in a batch with a form are added to the case when you press Create the case.
+
+## Version 3.55.5
+- Upload box: the Bank criteria sheet (blank and example) now goes to the Bank policies upload, so every norm is read (for example Bank A gets DSCR 1.75 and current ratio 1.33). The N5 and Sample bank norms sheets still go to the Bank norms import.
+- Monitoring: Add Bank Pack snapshot now works on every case. Snapshots and the bank follow-up tracker are saved under separate names, and older snapshots are moved across automatically, so nothing saved is lost.
+- No appraisal figure changes.

@@ -41,6 +41,17 @@
 
 ## Banker / Consultant Suite
 
+### 3.55.5 (31 December 2026)
+- Upload box: the Bank criteria sheet (blank and example) now goes to the Bank policies upload, so every norm is read (for example Bank A gets DSCR 1.75 and current ratio 1.33). The N5 and Sample bank norms sheets still go to the Bank norms import.
+- Monitoring: Add Bank Pack snapshot now works on every case. Snapshots and the bank follow-up tracker are saved under separate names, and older snapshots are moved across automatically, so nothing saved is lost.
+- No appraisal figure changes.
+
+### 3.55.4 (31 December 2026)
+- One upload box for the Quick or Combined form, the Full data form, GST returns, ITR summary, bank statements and bank norms. The app recognises each file from its contents (Excel, CSV, Word, text PDF), shows what it found, and loads only after you confirm. No calculation changed.
+
+### 3.55.3 (30 December 2026)
+- The first letter to the borrower now starts with "As discussed, I will help you with the credit facilities for the firm." No calculation changed.
+
 ### 3.55.2 (30 December 2026)
 - Variation highlights: stock days assumed lower than in the last accounts are now red, with the reason in words (optimistic, lowers the working-capital need), and can be listened to.
 - Tax paid against income: usual rate includes surcharge (company about 25%; firm or LLP 31.2%, 34.9% above Rs 1 crore; individual by slab with surcharge of 10% above Rs 50 lakh, 15% above Rs 1 crore, 25% above Rs 2 crore). Flagged when below half. The demonstration data follows the same rates.
@@ -135,10 +146,3 @@
 - **1.2.0** - Facility, Export & KYC window: MSME category, export finance (PC / FBP), LC / BG limits and fees, KYC and rating metadata, monitoring frequencies, holding-period variance alert, MPBF margin check, withdrawal policy, live key-metrics summary, memo lines in historical accounts (domestic / export sales, employee cost, capital subsidy, CWIP, advances), bank name and sign-off on reports, and borrower statements from the Bank Pack (cash flow, funds flow, GST, TDS, BRS, depreciation, MIS).
 - **1.1.0** - Imports Bank Pack version 2 and shows the borrower's annexures (debtors, creditors, stock, fixed assets, loans) for checking.
 - **1.0.0** - First release: project cost and means, driver-based projections, three-method working capital, monthly term-loan schedule, DSCR, covenants and EWS, rating, SWOT, CMA Forms I-VI, DPR, Bank Pack import, built-in help, voice and sample cases.
-
-### 3.55.3
-- The first letter to the borrower now starts with "As discussed, I will help you with the credit facilities for the firm." No calculation changed.
-
-
-### 3.55.4
-- One upload box for the Quick or Combined form, the Full data form, GST returns, ITR summary, bank statements and bank norms. The app recognises each file from its contents (Excel, CSV, Word, text PDF), shows what it found, and loads only after you confirm. No calculation changed.
