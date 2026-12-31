@@ -244,6 +244,9 @@ No appraisal figure changes in this version.
 - No appraisal figure changes.
 
 
+## Version 3.56.0 (31 December 2026)
+- New page Convert a file (under Cases & tools). Choose a paper received from the party (Excel, CSV, Word or text PDF) and download it as Excel, CSV, Word or PDF. Bank statements, GST returns and ITR summaries can also be downloaded in the Banker Suite format, ready to upload. Scanned PDFs and photos cannot be read. No existing feature or appraisal figure changed.
+
 ## Version 3.55.7 (31 December 2026)
 - The Read this page button no longer covers the Saved indicator at the bottom left of the screen; it sits just above it. It still sits above the step bar on guided pages, and is hidden in the guided journey and when printing.
 - No feature or appraisal figure changed.
