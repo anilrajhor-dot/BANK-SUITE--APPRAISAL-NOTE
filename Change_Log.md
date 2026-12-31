@@ -41,6 +41,10 @@
 
 ## Banker / Consultant Suite
 
+### 3.55.6 (31 December 2026)
+- Upload box: a bank norms file laid out with one bank in each column (Bank_Norms_Template and its Example in Excel, CSV and Word, offered on the Bank policies page) now goes to the Bank policies upload, so every bank and norm is read: the Example loads Bank A with 18 norms, Bank B with 15 and Bank C. The bank criteria sheet still goes to Bank policies, and the N5 and Sample_Bank_Norms sheets still go to the Bank norms import.
+- No appraisal figure changes.
+
 ### 3.55.5 (31 December 2026)
 - Upload box: the Bank criteria sheet (blank and example) now goes to the Bank policies upload, so every norm is read (for example Bank A gets DSCR 1.75 and current ratio 1.33). The N5 and Sample bank norms sheets still go to the Bank norms import.
 - Monitoring: Add Bank Pack snapshot now works on every case. Snapshots and the bank follow-up tracker are saved under separate names, and older snapshots are moved across automatically, so nothing saved is lost.
