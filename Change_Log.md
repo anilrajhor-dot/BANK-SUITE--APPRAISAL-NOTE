@@ -135,3 +135,6 @@
 - **1.2.0** - Facility, Export & KYC window: MSME category, export finance (PC / FBP), LC / BG limits and fees, KYC and rating metadata, monitoring frequencies, holding-period variance alert, MPBF margin check, withdrawal policy, live key-metrics summary, memo lines in historical accounts (domestic / export sales, employee cost, capital subsidy, CWIP, advances), bank name and sign-off on reports, and borrower statements from the Bank Pack (cash flow, funds flow, GST, TDS, BRS, depreciation, MIS).
 - **1.1.0** - Imports Bank Pack version 2 and shows the borrower's annexures (debtors, creditors, stock, fixed assets, loans) for checking.
 - **1.0.0** - First release: project cost and means, driver-based projections, three-method working capital, monthly term-loan schedule, DSCR, covenants and EWS, rating, SWOT, CMA Forms I-VI, DPR, Bank Pack import, built-in help, voice and sample cases.
+
+### 3.55.3
+- The first letter to the borrower now starts with "As discussed, I will help you with the credit facilities for the firm." No calculation changed.

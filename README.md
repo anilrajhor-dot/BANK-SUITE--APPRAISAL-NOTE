@@ -223,3 +223,7 @@ Test files for the four sample borrowers (Mehta approved, Bansal rejected; quick
 
 No appraisal figure changes in this version.
 
+
+
+## Version 3.55.3
+- The first letter to the borrower now starts with "As discussed, I will help you with the credit facilities for the firm." No calculation changed.

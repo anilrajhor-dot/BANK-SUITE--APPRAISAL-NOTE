@@ -1,5 +1,5 @@
 {
- "version": "3.55.2",
+ "version": "3.55.3",
  "date": "2026-12-30",
- "notes": "Stock days assumed faster than in the last accounts shown red; tax check includes surcharge; Read this page button repositioned, hidden in the guided journey and when printing, and stops when another page opens."
+ "notes": "First letter to the borrower now starts with \"As discussed, I will help you with the credit facilities for the firm.\" No calculation changed."
 }
