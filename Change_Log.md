@@ -138,3 +138,7 @@
 
 ### 3.55.3
 - The first letter to the borrower now starts with "As discussed, I will help you with the credit facilities for the firm." No calculation changed.
+
+
+### 3.55.4
+- One upload box for the Quick or Combined form, the Full data form, GST returns, ITR summary, bank statements and bank norms. The app recognises each file from its contents (Excel, CSV, Word, text PDF), shows what it found, and loads only after you confirm. No calculation changed.
