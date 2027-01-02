@@ -1,5 +1,5 @@
 {
- "version": "3.56.0",
- "date": "2026-12-31",
- "notes": "New page Convert a file (under Cases & tools). Choose a paper received from the party (Excel, CSV, Word or text PDF) and download it as Excel, CSV, Word or PDF. Bank statements, GST returns and ITR summaries can also be downloaded in the Banker Suite format, ready to upload. Scanned PDFs and photos cannot be read. No existing feature or appraisal figure changed."
+ "version": "3.57.0",
+ "date": "2027-01-02",
+ "notes": "Income-tax rate by constitution in the projections (firm or LLP 31.2%, company 25.17%, proprietor on the new-regime slabs; Finance Act 2026 rates), shown on the Projection drivers page, with your own rate still possible. Smaller app file (3.14 MB to 2.97 MB) with the same features."
 }

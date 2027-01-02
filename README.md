@@ -250,3 +250,11 @@ No appraisal figure changes in this version.
 ## Version 3.55.7 (31 December 2026)
 - The Read this page button no longer covers the Saved indicator at the bottom left of the screen; it sits just above it. It still sits above the step bar on guided pages, and is hidden in the guided journey and when printing.
 - No feature or appraisal figure changed.
+
+## Version 3.56.1 (2 January 2027)
+
+New warnings in the projections: a term loan that is never repaid (moratorium as long as the tenor, or tenor zero), a term loan above the project cost, an income-tax rate of zero or left blank, and an income-tax rate well below the usual rate for the constitution. On an iPhone the menu search box no longer zooms the page. No figure changes.
+
+## Version 3.57.0 (2 January 2027)
+
+Income tax in the projections now follows the constitution of the unit, at the rates of the Finance Act 2026 (tax year 2026-27): a partnership firm or LLP 31.2% (34.94% in a year with profit above Rs 1 crore), a company 25.17%, a proprietor on the new-regime slabs with the rebate up to Rs 12 lakh. A trust, society or SHG federation keeps the rate entered. The Projection drivers page shows the rate used in each year and why, and you can still enter your own rate. The app file is smaller (3.14 MB to 2.97 MB) with the same features.
