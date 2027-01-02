@@ -41,6 +41,29 @@
 
 ## Banker / Consultant Suite
 
+### 3.57.0 (2 January 2027)
+- Income-tax rate by constitution. Tax in the projections is now worked out for each year on the profit before tax, at the rates of the Finance Act 2026 for tax year 2026-27 (unchanged from 2025-26):
+  - partnership firm or LLP: 30% plus 4% cess = 31.2%; 34.94% in a year with profit above Rs 1 crore (12% surcharge, with marginal relief);
+  - company (private or public limited): 22% concessional regime (section 200 of the Income-tax Act 2025, earlier section 115BAA) plus 10% surcharge and 4% cess = 25.17%;
+  - proprietor: new-regime slabs (nil up to Rs 4 lakh, 5% to 30%), no tax up to Rs 12 lakh after the rebate (with marginal relief), surcharge 10% above Rs 50 lakh, 15% above Rs 1 crore, 25% above Rs 2 crore (with marginal relief), plus 4% cess;
+  - trust, society or SHG federation: no automatic rate, the rate entered is used.
+- The Projection drivers page has a new choice, "Automatic, by constitution" or "I will enter the rate", and a note that says which rate is used in each year and why. The Statements page shows the income-tax rate of each year under the Tax line.
+- A case saved earlier with the old default of 25% (or a blank rate) now uses the automatic rate; a case with any other rate keeps that rate. The two tax warnings of 3.56.1 now apply only when you enter the rate yourself.
+- The same rules are used for the usual-rate check of the ITR summary.
+- Figures change only through tax: Sample 1 (proprietor) average DSCR 3.78 to 4.04; Sample 2 (firm) 2.94 to 2.76; Sample 3 1.84 to 1.83; Sample 4 (company) 2.56 unchanged; Sample 5 4.11 to 3.78; Sample 6 3.64 to 3.39; Sample 7 unchanged (loss); Sample 8 1.44 to 1.53.
+- Smaller app file, 3.14 MB to 2.97 MB, with no change to features, figures, uploads or exports:
+  - the "Borrowers: edit or delete" block had been added twice; it now runs once (the Cases page no longer shows its button twice);
+  - the CSV and JSON sample files inside the app are kept as plain text instead of base64;
+  - the PDF reader and the sample Excel and Word files are compressed tighter; what they contain is unchanged.
+
+### 3.56.1 (2 January 2027)
+- New warnings in the projections (no figure changes):
+  - the new term loan is never repaid because the moratorium is as long as the tenor, or the tenor is zero (before, the loan stayed outstanding and the DSCR left out its instalments without a word);
+  - the term loan is set above 100% of the project cost;
+  - the income-tax rate is zero or blank while the unit makes a profit;
+  - the income-tax rate is well below the usual rate for the constitution, for example 25% for a partnership firm that usually pays about 31.2% (in Sample 2 the average DSCR falls from 2.94 to 2.76 at 31.2%).
+- iPhone: tapping the menu search box no longer zooms the page (its text is now 16 px).
+
 ### 3.56.0 (31 December 2026)
 - New page Convert a file (under Cases & tools). Choose a paper received from the party (Excel, CSV, Word or text PDF) and download it as Excel, CSV, Word or PDF. Bank statements, GST returns and ITR summaries can also be downloaded in the Banker Suite format, ready to upload. Scanned PDFs and photos cannot be read. No existing feature or appraisal figure changed.
 
