@@ -41,6 +41,10 @@
 
 ## Banker / Consultant Suite
 
+### 3.57.1 (2 January 2027)
+- The line under the title that shows the open case with Avg DSCR, Min DSCR, Year-1 CR and Model checks now stays hidden while the case has no figures (no year-1 sales, or every ratio n/a), for example a case that has only been named. It appears as soon as the figures are filled.
+- The red problem bar, the credit line and the version are shown as before. No figure changed.
+
 ### 3.57.0 (2 January 2027)
 - Income-tax rate by constitution. Tax in the projections is now worked out for each year on the profit before tax, at the rates of the Finance Act 2026 for tax year 2026-27 (unchanged from 2025-26):
   - partnership firm or LLP: 30% plus 4% cess = 31.2%; 34.94% in a year with profit above Rs 1 crore (12% surcharge, with marginal relief);

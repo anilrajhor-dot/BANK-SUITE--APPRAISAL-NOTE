@@ -1,5 +1,5 @@
 {
- "version": "3.57.0",
+ "version": "3.57.1",
  "date": "2027-01-02",
- "notes": "Income-tax rate by constitution in the projections (firm or LLP 31.2%, company 25.17%, proprietor on the new-regime slabs; Finance Act 2026 rates), shown on the Projection drivers page, with your own rate still possible. Smaller app file (3.14 MB to 2.97 MB) with the same features."
+ "notes": "The case line under the title (case name, DSCR, current ratio, model checks) stays hidden until the open case has figures. No figure changed."
 }
